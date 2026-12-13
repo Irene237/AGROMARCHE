@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Signaler une récolte</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding: 20px 18px 35px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.back {
+    text-decoration: none;
+    color: var(--green);
+    font-size: 27px;
+}
+
+.header h1 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+/* PROGRESSION */
+
+.progress {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 0 5px 32px;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #d9dfd1;
+    top: 17px;
+    left: 12%;
+    right: 12%;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 25%;
+}
+
+.circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid #cbd3c4;
+    color: #839083;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.step.active .circle,
+.step.done .circle {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.step small {
+    display: block;
+    font-size: 9px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+/* CONTENU */
+
+.page-title {
+    font-size: 19px;
+    color: var(--dark);
+    margin-bottom: 9px;
+}
+
+.description {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #617064;
+    margin-bottom: 20px;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* PRODUITS */
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #e3e4d8;
+    background: white;
+    border-radius: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.product img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product strong {
+    flex: 1;
+    font-size: 12px;
+}
+
+.radio {
+    width: 17px;
+    height: 17px;
+    border: 2px solid #a9b1a6;
+    border-radius: 50%;
+}
+
+.product.selected {
+    border: 2px solid var(--green);
+    background: #f3f8eb;
+}
+
+.product.selected .radio {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 3px white;
+}
+
+/* CHAMPS */
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2d6;
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--green);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.field small {
+    display: block;
+    color: #839083;
+    font-size: 9px;
+    margin-top: 6px;
+}
+
+/* PHOTOS */
+
+.upload {
+    border: 2px dashed #b9c8b3;
+    background: #f4f7eb;
+    border-radius: 14px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload .icon {
+    font-size: 35px;
+}
+
+.upload p {
+    font-size: 11px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.upload small {
+    display: block;
+    font-size: 9px;
+    color: #758276;
+    margin-top: 7px;
+}
+
+#photos {
+    display: none;
+}
+
+.preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.preview img {
+    width: 75px;
+    height: 75px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+/* RÉSUMÉ */
+
+.summary {
+    background: white;
+    padding: 17px;
+    border-radius: 14px;
+    border: 1px solid #e4e7da;
+}
+
+.summary h3 {
+    color: var(--green);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.summary-row span {
+    color: #758276;
+}
+
+.summary-row strong {
+    text-align: right;
+}
+
+/* BOUTONS */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.btn {
+    flex: 1;
+    padding: 15px 10px;
+    border-radius: 25px;
+    border: none;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.error {
+    display: none;
+    color: #c0392b;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <a href="mes-cultures.html" class="back">←</a>
+        <h1>Signaler une récolte</h1>
+    </header>
+
+    <!-- PROGRESSION -->
+    <div class="progress">
+
+        <div class="step active">
+            <div class="circle">1</div>
+            <small>Produit</small>
+        </div>
+
+        <div class="step">
+            <div class="circle">2</div>
+            <small>Quantité</small>
+        </div>
+
+        <div class="step">
+            <div class="circle">3</div>
+            <small>Photos</small>
+        </div>
+
+        <div class="step">
+            <div class="circle">4</div>
+            <small>Résumé</small>
+        </div>
+
+    </div>
+
+    <!-- ÉTAPE 1 -->
+    <div class="panel active" id="panel1">
+
+        <h2 class="page-title">Produit concerné</h2>
+
+        <p class="description">
+            Sélectionnez la culture que vous souhaitez signaler.
+        </p>
+
+        <div class="product" onclick="selectProduct(this, 'Tomates')">
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
+            <strong>Tomates</strong>
+            <span class="radio"></span>
+        </div>
+
+        <div class="product" onclick="selectProduct(this, 'Maïs')">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
+            <strong>Maïs</strong>
+            <span class="radio"></span>
+        </div>
+
+        <div class="product" onclick="selectProduct(this, 'Manioc')">
+            <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
+            <strong>Manioc</strong>
+            <span class="radio"></span>
+        </div>
+
+        <div class="product" onclick="selectProduct(this, 'Haricots')">
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300" alt="Haricots">
+            <strong>Haricots</strong>
+            <span class="radio"></span>
+        </div>
+
+        <div class="product" onclick="selectProduct(this, 'Autre')">
+            <div style="width:55px;height:55px;background:#e4f1d5;border-radius:10px;display:grid;place-items:center;font-size:25px;">🌿</div>
+            <strong>Autre</strong>
+            <span class="radio"></span>
+        </div>
+
+        <div class="field" id="otherField" style="display:none;margin-top:15px;">
+            <label>Précisez le produit</label>
+            <input type="text" id="otherProduct" placeholder="Nom de la culture">
+        </div>
+
+        <p class="error" id="error1">Veuillez sélectionner un produit.</p>
+
+    </div>
+
+    <!-- ÉTAPE 2 -->
+    <div class="panel" id="panel2">
+
+        <h2 class="page-title">Informations de récolte</h2>
+
+        <p class="description">
+            Renseignez les informations concernant votre récolte.
+        </p>
+
+        <div class="field">
+            <label>Quantité estimée (kg)</label>
+            <input type="number" id="quantity" min="1" placeholder="Ex : 500">
+        </div>
+
+        <div class="field">
+            <label>Date prévue de récolte</label>
+            <input type="date" id="harvestDate">
+        </div>
+
+        <div class="field">
+            <label>Lieu de récolte</label>
+            <input type="text" id="location" placeholder="Ex : Bafia, Centre">
+        </div>
+
+        <div class="field">
+            <label>Prix souhaité (FCFA/kg)</label>
+            <input type="number" id="price" min="0" placeholder="Ex : 1500">
+            <small>Facultatif : vous pourrez négocier avec les commerçants.</small>
+        </div>
+
+        <div class="field">
+            <label>Description complémentaire</label>
+            <textarea id="description" placeholder="Informations supplémentaires sur votre récolte..."></textarea>
+        </div>
+
+        <p class="error" id="error2">Veuillez remplir la quantité, la date et le lieu.</p>
+
+    </div>
+
+    <!-- ÉTAPE 3 -->
+    <div class="panel" id="panel3">
+
+        <h2 class="page-title">Photos de la récolte</h2>
+
+        <p class="description">
+            Ajoutez des photos pour permettre aux commerçants
+            de mieux apprécier vos produits.
+        </p>
+
+        <label for="photos" class="upload">
+            <div class="icon">📷</div>
+            <p>Ajouter des photos</p>
+            <small>Formats JPG, PNG ou WEBP. Plusieurs photos possibles.</small>
+        </label>
+
+        <input type="file" id="photos" accept="image/*" multiple>
+
+        <div class="preview" id="preview"></div>
+
+        <p class="error" id="error3">Veuillez ajouter au moins une photo.</p>
+
+    </div>
+
+    <!-- ÉTAPE 4 -->
+    <div class="panel" id="panel4">
+
+        <h2 class="page-title">Résumé du signalement</h2>
+
+        <p class="description">
+            Vérifiez les informations avant de confirmer votre signalement.
+        </p>
+
+        <div class="summary">
+
+            <h3>🌱 Votre récolte</h3>
+
+            <div class="summary-row">
+                <span>Produit</span>
+                <strong id="sumProduct">-</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Quantité</span>
+                <strong id="sumQuantity">-</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Date de récolte</span>
+                <strong id="sumDate">-</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Lieu</span>
+                <strong id="sumLocation">-</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Prix souhaité</span>
+                <strong id="sumPrice">-</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Photos</span>
+                <strong id="sumPhotos">0 photo</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Description</span>
+                <strong id="sumDescription">-</strong>
+            </div>
+
+        </div>
+
+        <p style="font-size:10px;color:#758276;margin-top:15px;line-height:1.6;">
+            Après confirmation, votre signalement sera prêt à être transmis
+            aux commerçants lorsque le serveur sera connecté.
+        </p>
+
+    </div>
+
+    <!-- NAVIGATION DES ÉTAPES -->
+    <div class="actions">
+
+        <button class="btn secondary" id="previousBtn"
+                onclick="previousStep()" style="display:none;">
+            ← Retour
+        </button>
+
+        <button class="btn" id="nextBtn" onclick="nextStep()">
+            Suivant →
+        </button>
+
+        <button class="btn" id="submitBtn"
+                onclick="confirmReport()" style="display:none;">
+            Confirmer le signalement ✓
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+let currentStep = 1;
+let selectedProduct = '';
+let selectedFiles = [];
+
+function selectProduct(element, product) {
+
+    document.querySelectorAll('.product').forEach(item => {
+        item.classList.remove('selected');
+    });
+
+    element.classList.add('selected');
+    selectedProduct = product;
+
+    document.getElementById('otherField').style.display =
+        product === 'Autre' ? 'block' : 'none';
+
+    document.getElementById('error1').style.display = 'none';
+}
+
+document.getElementById('photos').addEventListener('change', function() {
+
+    const files = Array.from(this.files);
+
+    if (files.some(file => !file.type.startsWith('image/'))) {
+        alert('Veuillez sélectionner uniquement des images.');
+        this.value = '';
+        return;
+    }
+
+    if (files.length > 5) {
+        alert('Vous pouvez sélectionner au maximum 5 photos.');
+        this.value = '';
+        return;
+    }
+
+    selectedFiles = files;
+
+    const preview = document.getElementById('preview');
+    preview.innerHTML = '';
+
+    selectedFiles.forEach(file => {
+
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+
+        preview.appendChild(img);
+    });
+
+    document.getElementById('error3').style.display = 'none';
+});
+
+function validateStep() {
+
+    if (currentStep === 1) {
+
+        if (!selectedProduct) {
+            document.getElementById('error1').style.display = 'block';
+            return false;
+        }
+
+        if (selectedProduct === 'Autre' &&
+            !document.getElementById('otherProduct').value.trim()) {
+            alert('Veuillez préciser le produit.');
+            return false;
+        }
+    }
+
+    if (currentStep === 2) {
+
+        const quantity = document.getElementById('quantity').value;
+        const date = document.getElementById('harvestDate').value;
+        const location = document.getElementById('location').value.trim();
+
+        if (!quantity || Number(quantity) <= 0 || !date || !location) {
+            document.getElementById('error2').style.display = 'block';
+            return false;
+        }
+
+        if (new Date(date + 'T00:00:00') < new Date(new Date().toDateString())) {
+            alert('La date de récolte doit être aujourd’hui ou dans le futur.');
+            return false;
+        }
+    }
+
+    if (currentStep === 3) {
+
+        if (selectedFiles.length === 0) {
+            document.getElementById('error3').style.display = 'block';
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function updateSummary() {
+
+    const product = selectedProduct === 'Autre'
+        ? document.getElementById('otherProduct').value
+        : selectedProduct;
+
+    document.getElementById('sumProduct').textContent = product;
+    document.getElementById('sumQuantity').textContent =
+        document.getElementById('quantity').value + ' kg';
+
+    const date = document.getElementById('harvestDate').value;
+
+    document.getElementById('sumDate').textContent =
+        new Date(date + 'T00:00:00').toLocaleDateString('fr-FR');
+
+    document.getElementById('sumLocation').textContent =
+        document.getElementById('location').value;
+
+    const price = document.getElementById('price').value;
+
+    document.getElementById('sumPrice').textContent =
+        price ? Number(price).toLocaleString('fr-FR') + ' FCFA/kg' : 'Non précisé';
+
+    document.getElementById('sumPhotos').textContent =
+        selectedFiles.length + (selectedFiles.length > 1 ? ' photos' : ' photo');
+
+    document.getElementById('sumDescription').textContent =
+        document.getElementById('description').value || 'Aucune';
+}
+
+function showStep() {
+
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    document.getElementById('panel' + currentStep).classList.add('active');
+
+    document.querySelectorAll('.step').forEach((step, index) => {
+
+        step.classList.remove('active', 'done');
+
+        if (index + 1 < currentStep) {
+            step.classList.add('done');
+        }
+
+        if (index + 1 === currentStep) {
+            step.classList.add('active');
+        }
+    });
+
+    document.getElementById('previousBtn').style.display =
+        currentStep === 1 ? 'none' : 'block';
+
+    document.getElementById('nextBtn').style.display =
+        currentStep === 4 ? 'none' : 'block';
+
+    document.getElementById('submitBtn').style.display =
+        currentStep === 4 ? 'block' : 'none';
+
+    if (currentStep === 4) updateSummary();
+
+    window.scrollTo(0, 0);
+}
+
+function nextStep() {
+
+    if (!validateStep()) return;
+
+    if (currentStep < 4) {
+        currentStep++;
+        showStep();
+    }
+}
+
+function previousStep() {
+
+    if (currentStep > 1) {
+        currentStep--;
+        showStep();
+    }
+}
+
+function confirmReport() {
+
+    alert(
+        'Votre interface de signalement fonctionne !\n\n' +
+        'Le signalement est prêt. Il ne sera réellement enregistré ' +
+        'dans MariaDB qu’après le branchement de notre API C++.'
+    );
+}
+</script>
+
+</body>
+</html>

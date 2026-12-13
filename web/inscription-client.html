@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Client - AgroMarché</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f5f2e9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            color: #183c25;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: #fffdf7;
+            padding: 25px 22px 35px;
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .back {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: #edf3e9;
+            color: #24633b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 800;
+            color: #24633b;
+        }
+
+        .brand span {
+            color: #e6ad32;
+        }
+
+        .illustration {
+            width: 78px;
+            height: 78px;
+            background: #eaf3e8;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: 0 auto 15px;
+        }
+
+        .badge {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 12px;
+            background: #edf5e9;
+            color: #347346;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #778477;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #31553a;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #e0e8dc;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            background: #fff;
+            color: #183c25;
+        }
+
+        input:focus {
+            border-color: #39824c;
+            box-shadow: 0 0 0 3px rgba(57,130,76,0.10);
+        }
+
+        input::placeholder {
+            color: #a7b0a5;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 20px 0;
+            font-size: 10px;
+            color: #687568;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            accent-color: #2e7042;
+        }
+
+        .terms label {
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .submit {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 14px;
+            background: #24633b;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 7px 16px rgba(36,99,59,0.18);
+        }
+
+        .login {
+            text-align: center;
+            font-size: 11px;
+            color: #7c877b;
+            margin-top: 22px;
+        }
+
+        .login a {
+            color: #24633b;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .security {
+            text-align: center;
+            font-size: 10px;
+            color: #899387;
+            margin-top: 24px;
+        }
+
+        .message {
+            display: none;
+            background: #edf7eb;
+            color: #24633b;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 350px) {
+            .app {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="top">
+        <a href="choix-compte.html" class="back" aria-label="Retour">‹</a>
+        <div class="brand">AGRO<span>MARCHÉ</span></div>
+    </div>
+
+    <div class="illustration">🛒</div>
+
+    <span class="badge">ESPACE CLIENT</span>
+
+    <h1>Créer mon compte</h1>
+
+    <p class="subtitle">
+        Achetez facilement des produits agricoles frais
+        auprès des cultivateurs et commerçants.
+    </p>
+
+    <div class="message" id="message"></div>
+
+    <form id="registrationForm">
+
+        <div class="form-group">
+            <label for="nom">Nom et prénom *</label>
+            <input type="text" id="nom" name="nom"
+                   placeholder="Ex. : Marie Dupont" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telephone">Numéro de téléphone *</label>
+            <input type="tel" id="telephone" name="telephone"
+                   placeholder="Ex. : 6XXXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Ex. : marie@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="adresse">Adresse / Localisation *</label>
+            <input type="text" id="adresse" name="adresse"
+                   placeholder="Ex. : Yaoundé, Cameroun" required>
+        </div>
+
+        <div class="form-group">
+            <label for="motdepasse">Mot de passe *</label>
+            <input type="password" id="motdepasse" name="motdepasse"
+                   placeholder="Minimum 8 caractères"
+                   minlength="8" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmation">Confirmer le mot de passe *</label>
+            <input type="password" id="confirmation" name="confirmation"
+                   placeholder="Saisissez à nouveau le mot de passe"
+                   minlength="8" required>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" id="conditions" required>
+            <label for="conditions">
+                J'accepte les conditions d'utilisation et la politique
+                de confidentialité d'AgroMarché.
+            </label>
+        </div>
+
+        <button type="submit" class="submit">
+            CRÉER MON COMPTE →
+        </button>
+
+    </form>
+
+    <p class="login">
+        Vous avez déjà un compte ?
+        <a href="connexion.html">Se connecter</a>
+    </p>
+
+    <p class="security">
+        🔒 Vos informations sont protégées.
+    </p>
+
+</div>
+
+<script>
+    const form = document.getElementById('registrationForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const motdepasse = document.getElementById('motdepasse').value;
+        const confirmation = document.getElementById('confirmation').value;
+
+        if (motdepasse !== confirmation) {
+            message.style.display = 'block';
+            message.style.background = '#fff0ed';
+            message.style.color = '#b33b2e';
+            message.textContent =
+                'Les deux mots de passe ne correspondent pas.';
+            return;
+        }
+
+        message.style.display = 'block';
+        message.style.background = '#edf7eb';
+        message.style.color = '#24633b';
+        message.textContent =
+            'Formulaire vérifié ! La connexion au serveur sera ajoutée prochainement.';
+    });
+</script>
+
+</body>
+</html>

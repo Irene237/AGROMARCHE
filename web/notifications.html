@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - AgroMarché</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e8ece8;
+            color: #26352a;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* CADRE DE L'APPLICATION MOBILE */
+        .app-shell {
+            width: 100%;
+            max-width: 390px;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            background: #f5f7f1;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+            overflow-x: hidden;
+            padding-bottom: 85px;
+        }
+
+        header {
+            background: #174d32;
+            color: white;
+            padding: 18px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+        }
+
+        header h1 {
+            font-size: 19px;
+        }
+
+        .mark-all {
+            border: none;
+            background: transparent;
+            color: #f4d27b;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px 15px;
+        }
+
+        .intro {
+            margin-bottom: 18px;
+        }
+
+        .intro h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .intro p {
+            color: #718075;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notification-summary {
+            background: #174d32;
+            color: white;
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .notification-summary p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .notification-summary strong {
+            font-size: 27px;
+        }
+
+        .summary-icon {
+            font-size: 36px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 13px;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            border: 1px solid #dce5dc;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 12px;
+            cursor: pointer;
+            color: #526257;
+            flex-shrink: 0;
+        }
+
+        .filter-btn.active {
+            background: #174d32;
+            color: white;
+            border-color: #174d32;
+        }
+
+        .date-heading {
+            color: #718075;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+
+        .notification {
+            display: flex;
+            gap: 11px;
+            background: white;
+            border-radius: 12px;
+            padding: 13px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px #00000008;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .notification.unread {
+            background: #f0f7ee;
+            border-color: #dcebdc;
+        }
+
+        .notification-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .icon-green {
+            background: #e0f4e5;
+        }
+
+        .icon-yellow {
+            background: #fff0d6;
+        }
+
+        .icon-blue {
+            background: #e2edff;
+        }
+
+        .icon-red {
+            background: #fde5e5;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .notification-content p {
+            color: #718075;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .notification-time {
+            color: #9aa69c;
+            font-size: 10px;
+            margin-top: 7px;
+            display: block;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #e9b949;
+            border-radius: 50%;
+            position: absolute;
+            top: 13px;
+            right: 12px;
+        }
+
+        .notification.read .unread-dot {
+            display: none;
+        }
+
+        .empty {
+            display: none;
+            background: white;
+            padding: 35px 15px;
+            border-radius: 12px;
+            text-align: center;
+            color: #718075;
+        }
+
+        .empty div {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            font-size: 13px;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 390px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 11px 3px;
+            border-top: 1px solid #e8eee8;
+            z-index: 20;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #829087;
+            font-size: 10px;
+            text-align: center;
+            flex: 1;
+        }
+
+        nav a span {
+            display: block;
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        nav a.active {
+            color: #174d32;
+            font-weight: bold;
+        }
+
+        @media (max-width: 360px) {
+            header h1 {
+                font-size: 16px;
+            }
+
+            .notification {
+                padding: 11px;
+                gap: 8px;
+            }
+
+            .notification-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header>
+        <div class="header-left">
+            <a href="profil-cultivateur.html" class="back">‹</a>
+            <h1>Notifications</h1>
+        </div>
+
+        <button class="mark-all" onclick="markAllAsRead()">
+            Tout lire
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Vos actualités 🔔</h2>
+            <p>Restez informé de l'activité de vos cultures et de vos récoltes.</p>
+        </section>
+
+        <section class="notification-summary">
+            <div>
+                <p>Notifications non lues</p>
+                <strong id="unreadCount">4</strong>
+            </div>
+
+            <div class="summary-icon">🔔</div>
+        </section>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterNotifications('all', this)">
+                Toutes
+            </button>
+
+            <button class="filter-btn" onclick="filterNotifications('unread', this)">
+                Non lues
+            </button>
+
+            <button class="filter-btn" onclick="filterNotifications('read', this)">
+                Lues
+            </button>
+        </div>
+
+        <section id="notificationList">
+
+            <p class="date-heading">AUJOURD'HUI</p>
+
+            <article class="notification unread" data-read="false">
+                <div class="notification-icon icon-green">🌱</div>
+
+                <div class="notification-content">
+                    <h3>Récolte validée</h3>
+                    <p>
+                        Votre signalement de tomates fraîches a été validé.
+                        Votre récolte est maintenant visible par les commerçants.
+                    </p>
+                    <span class="notification-time">Il y a 30 minutes</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification unread" data-read="false">
+                <div class="notification-icon icon-yellow">🛒</div>
+
+                <div class="notification-content">
+                    <h3>Nouveau commerçant intéressé</h3>
+                    <p>
+                        Un commerçant souhaite acheter votre maïs jaune.
+                        Consultez vos demandes.
+                    </p>
+                    <span class="notification-time">Il y a 2 heures</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <p class="date-heading">HIER</p>
+
+            <article class="notification unread" data-read="false">
+                <div class="notification-icon icon-blue">💬</div>
+
+                <div class="notification-content">
+                    <h3>Nouveau message</h3>
+                    <p>
+                        Ibrahim vous a envoyé un message concernant
+                        la disponibilité de vos récoltes.
+                    </p>
+                    <span class="notification-time">Hier à 15:40</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification unread" data-read="false">
+                <div class="notification-icon icon-red">⚠️</div>
+
+                <div class="notification-content">
+                    <h3>Signalement à vérifier</h3>
+                    <p>
+                        Votre signalement de haricots a été refusé.
+                        Consultez les détails pour connaître la raison.
+                    </p>
+                    <span class="notification-time">Hier à 10:20</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <p class="date-heading">CETTE SEMAINE</p>
+
+            <article class="notification read" data-read="true">
+                <div class="notification-icon icon-green">⭐</div>
+
+                <div class="notification-content">
+                    <h3>Nouvel avis reçu</h3>
+                    <p>
+                        Un client vous a attribué une note de 5 étoiles
+                        après une transaction.
+                    </p>
+                    <span class="notification-time">Il y a 3 jours</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification read" data-read="true">
+                <div class="notification-icon icon-blue">📦</div>
+
+                <div class="notification-content">
+                    <h3>Récolte enregistrée</h3>
+                    <p>
+                        Votre signalement de manioc a bien été enregistré.
+                    </p>
+                    <span class="notification-time">Il y a 5 jours</span>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+        </section>
+
+        <div class="empty" id="emptyMessage">
+            <div>🔔</div>
+            <p>Aucune notification dans cette catégorie.</p>
+        </div>
+
+    </main>
+
+    <nav>
+        <a href="accueil-cultivateur.html">
+            <span>⌂</span>Accueil
+        </a>
+
+        <a href="mes-cultures.html">
+            <span>🌱</span>Cultures
+        </a>
+
+        <a href="signaler-recolte.html">
+            <span>＋</span>Signaler
+        </a>
+
+        <a href="messagerie.html">
+            <span>✉</span>Messages
+        </a>
+
+        <a href="profil-cultivateur.html">
+            <span>👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script>
+    function updateUnreadCount() {
+        const unread = document.querySelectorAll(
+            '.notification[data-read="false"]'
+        ).length;
+
+        document.getElementById("unreadCount").textContent = unread;
+    }
+
+    function markAllAsRead() {
+        document.querySelectorAll(".notification").forEach(notification => {
+            notification.classList.remove("unread");
+            notification.classList.add("read");
+            notification.dataset.read = "true";
+        });
+
+        updateUnreadCount();
+        filterNotifications("all",
+            document.querySelector(".filter-btn"));
+    }
+
+    function filterNotifications(type, button) {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const notifications = document.querySelectorAll(".notification");
+        let visibleCount = 0;
+
+        notifications.forEach(notification => {
+            const isRead = notification.dataset.read === "true";
+
+            let show = true;
+
+            if (type === "unread") {
+                show = !isRead;
+            } else if (type === "read") {
+                show = isRead;
+            }
+
+            notification.style.display = show ? "flex" : "none";
+
+            if (show) {
+                visibleCount++;
+            }
+        });
+
+        document.querySelectorAll(".date-heading").forEach(heading => {
+            let next = heading.nextElementSibling;
+            let hasVisible = false;
+
+            while (next && !next.classList.contains("date-heading")) {
+                if (next.classList.contains("notification") &&
+                    next.style.display !== "none") {
+                    hasVisible = true;
+                }
+                next = next.nextElementSibling;
+            }
+
+            heading.style.display = hasVisible ? "block" : "none";
+        });
+
+        document.getElementById("emptyMessage").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll(".notification").forEach(notification => {
+        notification.addEventListener("click", () => {
+            notification.classList.remove("unread");
+            notification.classList.add("read");
+            notification.dataset.read = "true";
+
+            updateUnreadCount();
+        });
+    });
+
+    updateUnreadCount();
+</script>
+
+</body>
+</html>

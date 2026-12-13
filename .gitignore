@@ -1,0 +1,26 @@
+﻿# Fichiers de compilation
+build/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.dll
+
+# Qt Creator
+.qtcreator/
+*.user
+*.user.*
+
+# Configuration sensible
+.env
+.env.*
+!.env.example
+config/secrets.*
+
+# Système Windows
+Thumbs.db
+Desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/

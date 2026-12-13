@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Profil cultivateur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding-bottom: 90px;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.settings {
+    text-decoration: none;
+    font-size: 23px;
+}
+
+/* PROFIL */
+
+.profile {
+    background: linear-gradient(135deg, #075b35, #0d7847);
+    padding: 28px 18px;
+    text-align: center;
+    color: white;
+}
+
+.avatar-container {
+    position: relative;
+    width: 95px;
+    margin: auto;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+}
+
+.edit-avatar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #f2c94c;
+    color: var(--dark);
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.profile h2 {
+    font-size: 19px;
+    margin-top: 13px;
+}
+
+.profile p {
+    font-size: 11px;
+    margin-top: 6px;
+    opacity: .9;
+}
+
+.verified {
+    display: inline-block;
+    margin-top: 11px;
+    background: #e4f1d5;
+    color: var(--green);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* STATISTIQUES */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    margin: -1px 15px 20px;
+    border-radius: 0 0 14px 14px;
+    padding: 17px 5px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid #e8eae1;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat strong {
+    display: block;
+    color: var(--green);
+    font-size: 19px;
+}
+
+.stat span {
+    display: block;
+    color: #758276;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* SECTIONS */
+
+.section {
+    margin: 0 15px 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.section-header h3 {
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.section-header a {
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* INFORMATIONS */
+
+.info-card {
+    background: white;
+    border-radius: 14px;
+    padding: 7px 14px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0e8;
+    font-size: 10px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span {
+    color: #718075;
+}
+
+.info-row strong {
+    text-align: right;
+    color: var(--text);
+}
+
+/* PRODUITS */
+
+.products {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.product {
+    min-width: 125px;
+    width: 125px;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.product img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 9px;
+}
+
+.product-info strong {
+    font-size: 11px;
+    display: block;
+}
+
+.product-info small {
+    display: block;
+    font-size: 9px;
+    color: #738075;
+    margin-top: 5px;
+}
+
+/* AVIS */
+
+.rating-card {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.rating-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.stars {
+    color: #e7ad16;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.rating-summary small {
+    display: block;
+    color: #758276;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.review {
+    padding-top: 14px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-header strong {
+    font-size: 10px;
+}
+
+.review p {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #647368;
+    margin-top: 8px;
+}
+
+.review small {
+    font-size: 9px;
+    color: #89948b;
+}
+
+/* PARAMÈTRES */
+
+.menu-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #edf0e8;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item span:first-child {
+    font-size: 19px;
+}
+
+.menu-item .arrow {
+    margin-left: auto;
+    color: #89948b;
+}
+
+/* DÉCONNEXION */
+
+.logout {
+    margin: 0 15px 20px;
+    width: calc(100% - 30px);
+    background: white;
+    color: #c43d35;
+    border: 1px solid #efd8d5;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 3px 13px;
+    box-shadow: 0 -3px 12px #00000012;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 9px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: 800;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <h1>Mon profil</h1>
+        <a href="parametres.html" class="settings">⚙️</a>
+    </header>
+
+    <!-- PROFIL -->
+    <div class="profile">
+
+        <div class="avatar-container">
+            <img class="avatar"
+                 src="https://i.pravatar.cc/200?img=12"
+                 alt="Photo du cultivateur">
+
+            <button class="edit-avatar"
+                    onclick="document.getElementById('avatarInput').click()">
+                ✎
+            </button>
+
+            <input type="file" id="avatarInput"
+                   accept="image/*" hidden
+                   onchange="changeAvatar(event)">
+        </div>
+
+        <h2>Jean Dupont</h2>
+        <p>🌿 Cultivateur • Bafia, Centre</p>
+        <span class="verified">✓ Profil vérifié</span>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+    <div class="stats">
+
+        <div class="stat">
+            <strong>12</strong>
+            <span>Cultures</span>
+        </div>
+
+        <div class="stat">
+            <strong>28</strong>
+            <span>Récoltes</span>
+        </div>
+
+        <div class="stat">
+            <strong>4.8</strong>
+            <span>Note moyenne</span>
+        </div>
+
+    </div>
+
+    <!-- INFORMATIONS PERSONNELLES -->
+    <section class="section">
+
+        <div class="section-header">
+            <h3>Informations personnelles</h3>
+            <a href="modifier-profil.html">Modifier ✎</a>
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-row">
+                <span>👤 Nom complet</span>
+                <strong>Jean Dupont</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📞 Téléphone</span>
+                <strong>+237 6XX XXX XXX</strong>
+            </div>
+
+            <div class="info-row">
+                <span>✉️ Email</span>
+                <strong>jean@email.com</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📍 Localisation</span>
+                <strong>Bafia, Centre</strong>
+            </div>
+
+            <div class="info-row">
+                <span>🌾 Exploitation</span>
+                <strong>Ferme Dupont</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUITS -->
+    <section class="section">
+
+        <div class="section-header">
+            <h3>Mes produits</h3>
+            <a href="mes-cultures.html">Voir tout →</a>
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
+                <div class="product-info">
+                    <strong>Tomates</strong>
+                    <small>500 kg disponibles</small>
+                </div>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
+                <div class="product-info">
+                    <strong>Maïs</strong>
+                    <small>800 kg en croissance</small>
+                </div>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
+                <div class="product-info">
+                    <strong>Manioc</strong>
+                    <small>600 kg en croissance</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AVIS -->
+    <section class="section">
+
+        <div class="section-header">
+            <h3>Avis des commerçants</h3>
+            <a href="#" onclick="showAllReviews(event)">Voir tout →</a>
+        </div>
+
+        <div class="rating-card">
+
+            <div class="rating-summary">
+                <div class="rating-number">4.8</div>
+
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <small>Note moyenne sur 18 avis</small>
+                </div>
+            </div>
+
+            <div class="review">
+
+                <div class="review-header">
+                    <strong>M. Ibrahim</strong>
+                    <span class="stars">★★★★★</span>
+                </div>
+
+                <p>
+                    Très bons produits, tomates fraîches et livraison
+                    respectée. Je recommande ce cultivateur.
+                </p>
+
+                <small>Commerçant • 10 décembre 2026</small>
+
+            </div>
+
+            <div class="review">
+
+                <div class="review-header">
+                    <strong>Mme Sali</strong>
+                    <span class="stars">★★★★☆</span>
+                </div>
+
+                <p>
+                    Bonne qualité des produits et très bon accueil.
+                </p>
+
+                <small>Commerçante • 5 décembre 2026</small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PARAMÈTRES -->
+    <section class="section">
+
+        <div class="section-header">
+            <h3>Mon compte</h3>
+        </div>
+
+        <div class="menu-card">
+
+            <a href="parametres.html" class="menu-item">
+                <span>⚙️</span>
+                Paramètres du compte
+                <span class="arrow">›</span>
+            </a>
+
+            <a href="notifications.html" class="menu-item">
+                <span>🔔</span>
+                Notifications
+                <span class="arrow">›</span>
+            </a>
+
+            <a href="historique-signalements.html" class="menu-item">
+                <span>📋</span>
+                Historique des signalements
+                <span class="arrow">›</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <button class="logout" onclick="logout()">
+        ↪ Déconnexion
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-cultivateur.html" class="nav-item">
+            <span>🏠</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html" class="nav-item">
+            <span>🌱</span>
+            Mes cultures
+        </a>
+
+        <a href="historique-signalements.html" class="nav-item">
+            <span>♡</span>
+            Signalements
+        </a>
+
+        <a href="messagerie.html" class="nav-item">
+            <span>💬</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="nav-item active">
+            <span>♙</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+function changeAvatar(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Veuillez choisir une image.');
+        return;
+    }
+
+    document.querySelector('.avatar').src =
+        URL.createObjectURL(file);
+}
+
+function showAllReviews(event) {
+    event.preventDefault();
+    alert('La liste complète des avis sera disponible après connexion à la base de données.');
+}
+
+function logout() {
+    if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+        window.location.href = 'connexion.html';
+    }
+}
+</script>
+
+</body>
+</html>

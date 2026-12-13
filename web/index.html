@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Votre marché agricole à portée de main !</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #eef1ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #155328;
+        }
+
+        /* Conteneur format mobile centré (s'adapte aussi sur desktop) */
+        .app-screen {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffffff 0%, #f9fbf9 55%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (min-width: 500px) {
+            .app-screen {
+                min-height: 860px;
+                border-radius: 36px;
+                margin: 20px;
+            }
+        }
+
+        /* Section haute : Logo + Slogan + Titre */
+        .top-section {
+            padding: 48px 24px 10px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .logo-icon {
+            width: 155px;
+            height: auto;
+            margin: 0 auto 6px;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 33px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .brand-title .agro {
+            color: #165529;
+        }
+
+        .brand-title .marche {
+            color: #65b32e;
+        }
+
+        .tagline {
+            font-size: 14.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #165529;
+            margin-bottom: 6px;
+        }
+
+        .swoosh-line {
+            width: 165px;
+            height: 12px;
+            margin: 0 auto 28px;
+            display: block;
+        }
+
+        .main-heading {
+            font-size: 22px;
+            font-weight: 700;
+            color: #165529;
+            line-height: 1.3;
+        }
+
+        /* Section centrale : Scène agricole + feuilles flottantes + vague verte */
+        .visual-scene {
+            position: relative;
+            width: 100%;
+            height: 330px;
+            margin-top: -10px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* Fond paysage + récoltes (remplace l'URL par ton image locale de légumes/panier si tu l'as) */
+        .harvest-bg {
+            position: absolute;
+            inset: 25px 0 18px 0;
+            background-image: 
+                linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.75) 22%, rgba(255,255,255,0) 48%),
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85');
+            background-size: cover;
+            background-position: center bottom;
+            z-index: 1;
+        }
+
+        /* Feuilles flottantes gauche et droite */
+        .leaf-left {
+            position: absolute;
+            top: 4px;
+            left: 16px;
+            width: 46px;
+            transform: rotate(-18deg);
+            z-index: 3;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+        }
+
+        .leaf-right {
+            position: absolute;
+            top: 48px;
+            right: 22px;
+            width: 48px;
+            transform: rotate(38deg) scaleX(-1);
+            z-index: 3;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+        }
+
+        /* Vague verte au bas de l'image */
+        .bottom-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65px;
+            z-index: 4;
+            display: block;
+        }
+
+        /* Section basse : Bouton Commencer + Barre de progression */
+        .bottom-section {
+            padding: 18px 32px 34px;
+            background: #ffffff;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .cta-btn {
+            width: 100%;
+            max-width: 340px;
+            background-color: #165529;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 18px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(22, 85, 41, 0.22);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .cta-btn {
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background-color: #10421f;
+            transform: translateY(-1px);
+        }
+
+        .cta-btn:active {
+            transform: scale(0.98);
+        }
+
+        .cta-btn svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Indicateur de progression en bas */
+        .progress-track {
+            width: 225px;
+            height: 7px;
+            background-color: #d4e3d7;
+            border-radius: 999px;
+            margin: 26px auto 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 38%;
+            height: 100%;
+            background-color: #165529;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- Haut : Logo SVG + Titre + Slogan -->
+        <section class="top-section">
+            <svg class="logo-icon" viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="sunGrad" x1="110" y1="15" x2="110" y2="62" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFB703"/>
+                        <stop offset="100%" stop-color="#F77F00"/>
+                    </linearGradient>
+                    <linearGradient id="cartGrad" x1="55" y1="55" x2="165" y2="120" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#165529"/>
+                        <stop offset="55%" stop-color="#489C2A"/>
+                        <stop offset="100%" stop-color="#84CC16"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Rayons du soleil -->
+                <g stroke="#FBB016" stroke-width="4" stroke-linecap="round">
+                    <line x1="110" y1="8" x2="110" y2="17"/>
+                    <line x1="91" y1="12" x2="94" y2="20"/>
+                    <line x1="129" y1="12" x2="126" y2="20"/>
+                    <line x1="75" y1="22" x2="81" y2="29"/>
+                    <line x1="145" y1="22" x2="139" y2="29"/>
+                    <line x1="65" y1="36" x2="73" y2="41"/>
+                    <line x1="155" y1="36" x2="147" y2="41"/>
+                </g>
+
+                <!-- Demi-soleil -->
+                <path d="M82 50C82 34.536 94.536 22 110 22C125.464 22 138 34.536 138 50C125 46 95 46 82 50Z" fill="url(#sunGrad)"/>
+
+                <!-- Feuille gauche dans le panier -->
+                <path d="M72 52C92 48 112 58 115 76C95 79 76 69 72 52Z" fill="#165529"/>
+                <path d="M76 55C90 60 102 66 112 74" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+                <!-- Feuille droite dans le panier -->
+                <path d="M156 41C134 40 116 53 116 72C136 73 153 60 156 41Z" fill="#5CB12B"/>
+                <path d="M151 45C138 52 127 60 119 69" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+                <!-- Corps et poignée du caddie -->
+                <path d="M44 43H61C65 43 68 46 69 50L81 103C82 107 85 109 89 109H148C152 109 155 107 157 103L171 67C142 66 116 74 96 88L84 95L75 50C73 41 66 35 57 35H44C41.8 35 40 36.8 40 39C40 41.2 41.8 43 44 43Z" fill="url(#cartGrad)"/>
+
+                <!-- Sillons agricoles stylisés dans le panier -->
+                <path d="M106 86C125 76 146 72 167 73L163 82C143 81 124 85 106 94V86Z" fill="#7AC928"/>
+                <path d="M98 99C119 91 140 89 159 91L156 99C137 98 117 100 98 106V99Z" fill="#8CD62E"/>
+
+                <!-- Roues du caddie -->
+                <circle cx="96" cy="126" r="10" stroke="#165529" stroke-width="5.5" fill="#ffffff"/>
+                <circle cx="144" cy="126" r="10" stroke="#165529" stroke-width="5.5" fill="#ffffff"/>
+            </svg>
+
+            <h1 class="brand-title">
+                <span class="agro">AGRO</span><span class="marche">MARCHÉ</span>
+            </h1>
+
+            <p class="tagline">Achetez &bull; Vendez &bull; Cultivez ensemble</p>
+
+            <!-- Arc vert sous le slogan -->
+            <svg class="swoosh-line" viewBox="0 0 180 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 11C55 2 125 2 176 11C125 6 55 6 4 11Z" fill="#165529"/>
+            </svg>
+
+            <h2 class="main-heading">
+                Votre marché agricole<br>à portée de main !
+            </h2>
+        </section>
+
+        <!-- Milieu : Scène produits agricoles + Feuilles + Vague -->
+        <section class="visual-scene">
+            <!-- Feuille flottante gauche -->
+            <svg class="leaf-left" viewBox="0 0 60 40" fill="none">
+                <path d="M2 8C24 2 48 12 58 34C36 38 12 28 2 8Z" fill="#5DB22B"/>
+                <path d="M6 10C24 16 40 23 55 32" stroke="#2D7A1E" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Feuille flottante droite -->
+            <svg class="leaf-right" viewBox="0 0 60 40" fill="none">
+                <path d="M2 8C24 2 48 12 58 34C36 38 12 28 2 8Z" fill="#5DB22B"/>
+                <path d="M6 10C24 16 40 23 55 32" stroke="#2D7A1E" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Image des produits agricoles -->
+            <div class="harvest-bg" role="img" aria-label="Produits agricoles frais : tomates, carottes, salade, poivrons, bananes plantains et manioc"></div>
+
+            <!-- Vague bicolore en bas de la scène -->
+            <svg class="bottom-wave" viewBox="0 0 430 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Accent vert foncé à gauche -->
+                <path d="M0 15C35 28 65 36 95 40L0 52V15Z" fill="#165529"/>
+                <!-- Ruban vert clair -->
+                <path d="M0 36C95 20 175 22 255 35C325 46 380 42 430 26V70H0V36Z" fill="#65B32E"/>
+                <!-- Courbe blanche inférieure -->
+                <path d="M0 54C95 30 180 34 260 46C330 56 385 52 430 38V70H0V54Z" fill="#FFFFFF"/>
+            </svg>
+        </section>
+
+        <!-- Bas : Bouton CTA + Barre de progression -->
+        <section class="bottom-section">
+            <a href="choix-compte.html" class="cta-btn" aria-label="Commencer et choisir un type de compte">
+                <span>Commencer</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <polyline points="14 6 20 12 14 18"></polyline>
+                </svg>
+            </a>
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

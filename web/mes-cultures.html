@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Mes cultures</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding-bottom: 85px;
+}
+
+/* EN-TÊTE */
+
+.header {
+    background: white;
+    padding: 19px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    font-size: 25px;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.header h1 {
+    font-size: 18px;
+    color: var(--dark);
+}
+
+.add-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 25px;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+}
+
+/* FILTRES */
+
+.filters {
+    display: flex;
+    gap: 8px;
+    padding: 18px 15px;
+    overflow-x: auto;
+}
+
+.filter {
+    border: 1px solid #e0e4d5;
+    border-radius: 22px;
+    padding: 10px 15px;
+    background: transparent;
+    color: #526557;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+/* LISTE DES CULTURES */
+
+.cultures {
+    padding: 0 15px;
+}
+
+.crop-card {
+    background: white;
+    border: 1px solid #eae9dd;
+    border-radius: 15px;
+    padding: 10px;
+    display: flex;
+    gap: 11px;
+    margin-bottom: 13px;
+    box-shadow: 0 2px 7px #00000008;
+}
+
+.crop-card img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 11px;
+}
+
+.crop-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.crop-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.crop-top h3 {
+    font-size: 13px;
+    color: var(--dark);
+}
+
+.menu {
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    cursor: pointer;
+    color: #59675e;
+}
+
+.crop-info p {
+    font-size: 9px;
+    margin-top: 7px;
+    color: #657368;
+}
+
+.crop-info strong {
+    color: #304b39;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 15px;
+    background: #d9efcf;
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.status.ready {
+    background: #e6f3d8;
+    color: #28763d;
+}
+
+.status.pending {
+    background: #fff0c9;
+    color: #a66b00;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 35px 15px;
+    color: #728073;
+    font-size: 12px;
+}
+
+/* BOUTON AJOUTER */
+
+.add-culture {
+    margin: 12px 15px 25px;
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 3px 13px;
+    box-shadow: 0 -3px 12px #00000012;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 9px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: 800;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <div class="header-left">
+            <a href="accueil-cultivateur.html" class="back">←</a>
+            <h1>Mes cultures</h1>
+        </div>
+
+        <a href="signaler-recolte.html" class="add-btn">+</a>
+    </header>
+
+    <!-- FILTRES -->
+    <div class="filters">
+        <button class="filter active" onclick="filterCrops('all', this)">
+            En croissance
+        </button>
+
+        <button class="filter" onclick="filterCrops('ready', this)">
+            Prêtes à signaler
+        </button>
+
+        <button class="filter" onclick="filterCrops('all', this)">
+            Toutes
+        </button>
+    </div>
+
+    <!-- CULTURES -->
+    <main class="cultures">
+
+        <article class="crop-card" data-status="ready">
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
+
+            <div class="crop-info">
+                <div class="crop-top">
+                    <h3>Tomates</h3>
+                    <button class="menu" onclick="showMenu('Tomates')">⋮</button>
+                </div>
+
+                <p>Quantité estimée : <strong>500 kg</strong></p>
+                <p>Date de récolte : <strong>12 déc. 2026</strong></p>
+                <span class="status ready">Prêt à signaler</span>
+            </div>
+        </article>
+
+        <article class="crop-card" data-status="growth">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
+
+            <div class="crop-info">
+                <div class="crop-top">
+                    <h3>Maïs</h3>
+                    <button class="menu" onclick="showMenu('Maïs')">⋮</button>
+                </div>
+
+                <p>Quantité estimée : <strong>800 kg</strong></p>
+                <p>Date de récolte : <strong>20 déc. 2026</strong></p>
+                <span class="status">En croissance</span>
+            </div>
+        </article>
+
+        <article class="crop-card" data-status="growth">
+            <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
+
+            <div class="crop-info">
+                <div class="crop-top">
+                    <h3>Manioc</h3>
+                    <button class="menu" onclick="showMenu('Manioc')">⋮</button>
+                </div>
+
+                <p>Quantité estimée : <strong>600 kg</strong></p>
+                <p>Date de récolte : <strong>28 déc. 2026</strong></p>
+                <span class="status">En croissance</span>
+            </div>
+        </article>
+
+        <article class="crop-card" data-status="growth">
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300" alt="Haricots">
+
+            <div class="crop-info">
+                <div class="crop-top">
+                    <h3>Haricots</h3>
+                    <button class="menu" onclick="showMenu('Haricots')">⋮</button>
+                </div>
+
+                <p>Quantité estimée : <strong>300 kg</strong></p>
+                <p>Date de récolte : <strong>15 déc. 2026</strong></p>
+                <span class="status">En croissance</span>
+            </div>
+        </article>
+
+        <div class="empty" id="empty">
+            Aucune culture dans cette catégorie.
+        </div>
+
+    </main>
+
+    <a href="signaler-recolte.html" class="add-culture">
+        + Ajouter une culture
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-cultivateur.html" class="nav-item">
+            <span>🏠</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html" class="nav-item active">
+            <span>🌱</span>
+            Mes cultures
+        </a>
+
+        <a href="historique-signalements.html" class="nav-item">
+            <span>♡</span>
+            Signalements
+        </a>
+
+        <a href="messagerie.html" class="nav-item">
+            <span>💬</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="nav-item">
+            <span>♙</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+function filterCrops(status, button) {
+    const cards = document.querySelectorAll('.crop-card');
+    const filters = document.querySelectorAll('.filter');
+    let visible = 0;
+
+    filters.forEach(filter => filter.classList.remove('active'));
+    button.classList.add('active');
+
+    cards.forEach(card => {
+        const show = status === 'all' || card.dataset.status === status;
+
+        card.style.display = show ? 'flex' : 'none';
+
+        if (show) visible++;
+    });
+
+    document.getElementById('empty').style.display =
+        visible === 0 ? 'block' : 'none';
+}
+
+function showMenu(crop) {
+    const choice = confirm(
+        'Que souhaitez-vous faire avec la culture : ' + crop + ' ?'
+        + '\n\nOK : Signaler la récolte'
+        + '\nAnnuler : Fermer'
+    );
+
+    if (choice) {
+        window.location.href = 'signaler-recolte.html';
+    }
+}
+</script>
+
+</body>
+</html>

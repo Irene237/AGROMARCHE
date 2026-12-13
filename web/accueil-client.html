@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Espace Client</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #174d35;
+    --green-dark: #103b29;
+    --green-light: #e8f1e9;
+    --yellow: #f2bd43;
+    --cream: #f8f7f0;
+    --text: #26352c;
+    --muted: #89928b;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8ece8;
+    color: var(--text);
+}
+
+button, input {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    box-shadow: 0 0 25px rgba(0,0,0,.08);
+}
+
+/* HEADER */
+
+.header {
+    background: var(--green);
+    padding: 25px 20px 23px;
+    color: white;
+    border-radius: 0 0 25px 25px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--yellow);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.logo-text span {
+    color: var(--yellow);
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-btn {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.13);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    position: relative;
+    transition: .2s;
+}
+
+.header-btn:active {
+    transform: scale(.92);
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+}
+
+.welcome h1 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    font-size: 12px;
+    color: #dce9df;
+    line-height: 1.6;
+}
+
+.location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 13px;
+    font-size: 11px;
+    color: #f5e4b8;
+}
+
+/* SEARCH */
+
+.search-area {
+    padding: 19px 18px 5px;
+}
+
+.search-box {
+    background: white;
+    border: 1px solid #e9e9df;
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.search-box span {
+    font-size: 19px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+}
+
+.search-box input::placeholder {
+    color: #a5aaa4;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 19px 18px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--green-dark);
+}
+
+.see-all {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.category {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 4px;
+    text-align: center;
+    border: 1px solid #efeee6;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:active {
+    transform: scale(.96);
+}
+
+.category-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 8px;
+    border-radius: 13px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.category p {
+    font-size: 9px;
+    font-weight: 700;
+    color: #435148;
+}
+
+/* PROMOTION */
+
+.promo {
+    margin: 21px 18px 0;
+    min-height: 150px;
+    border-radius: 18px;
+    background:
+        linear-gradient(110deg, rgba(15,59,39,.96), rgba(29,91,57,.78)),
+        url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=800') center/cover;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-label {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--green-dark);
+    font-size: 9px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.promo h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    max-width: 230px;
+    margin-bottom: 7px;
+}
+
+.promo p {
+    font-size: 10px;
+    color: #e1eee4;
+    margin-bottom: 14px;
+}
+
+.promo a {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+/* PRODUCTS */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eeeee7;
+    position: relative;
+}
+
+.product-image {
+    height: 125px;
+    position: relative;
+    background: #e8eee7;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    border: none;
+    background: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.product-info {
+    padding: 11px;
+}
+
+.product-category {
+    font-size: 9px;
+    color: #89958b;
+    margin-bottom: 5px;
+}
+
+.product-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+}
+
+.product-seller {
+    font-size: 9px;
+    color: #858d86;
+    margin-bottom: 9px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.product-price {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.product-unit {
+    font-size: 8px;
+    color: #929992;
+}
+
+.add-btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.add-btn:active {
+    transform: scale(.92);
+}
+
+/* SELLER BANNER */
+
+.seller-banner {
+    margin: 20px 18px 0;
+    background: #f1e9d5;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seller-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #fff9e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.seller-text {
+    flex: 1;
+}
+
+.seller-text h3 {
+    font-size: 11px;
+    color: var(--green-dark);
+    margin-bottom: 5px;
+}
+
+.seller-text p {
+    font-size: 9px;
+    color: #777d70;
+    line-height: 1.5;
+}
+
+.seller-banner a {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    height: 76px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #eeeeea;
+    box-shadow: 0 -4px 15px rgba(0,0,0,.05);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #929b93;
+    font-size: 9px;
+    font-weight: 600;
+    min-width: 55px;
+}
+
+.nav-item span:first-child {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+}
+
+.nav-item.active span:first-child {
+    transform: translateY(-2px);
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 11px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 200;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@media (min-width: 411px) {
+    .bottom-nav {
+        border-radius: 15px 15px 0 0;
+    }
+}
+
+@media (max-width: 350px) {
+    .header-actions {
+        gap: 5px;
+    }
+
+    .header-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .categories {
+        gap: 6px;
+    }
+
+    .category p {
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-top">
+
+            <a href="accueil-client.html" class="logo">
+                <div class="logo-icon">🌱</div>
+                <div class="logo-text">Agro<span>Marché</span></div>
+            </a>
+
+            <div class="header-actions">
+
+                <a href="notifications-client.html"
+                   class="header-btn"
+                   aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </a>
+
+                <!-- ACCÈS À LA MESSAGERIE -->
+                <a href="messagerie-client.html"
+                   class="header-btn"
+                   aria-label="Messagerie"
+                   title="Messagerie">
+                    💬
+                </a>
+
+                <a href="panier.html"
+                   class="header-btn"
+                   aria-label="Mon panier">
+                    🛒
+                </a>
+
+                <a href="profil-client.html"
+                   class="header-btn"
+                   aria-label="Mon profil">
+                    👤
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="welcome">
+            <h1>Bonjour, Marie ! 👋</h1>
+            <p>Découvrez les meilleurs produits agricoles près de chez vous.</p>
+            <div class="location">📍 Yaoundé, Cameroun</div>
+        </div>
+
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-area">
+
+        <a href="recherche-produits.html" class="search-box">
+            <span>🔍</span>
+            <input
+                type="text"
+                placeholder="Que recherchez-vous aujourd'hui ?"
+                readonly
+            >
+            <span>☰</span>
+        </a>
+
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>Catégories</h2>
+            <a href="recherche-produits.html" class="see-all">Voir tout →</a>
+        </div>
+
+        <div class="categories">
+
+            <a href="recherche-produits.html?categorie=legumes" class="category">
+                <div class="category-icon">🥬</div>
+                <p>Légumes</p>
+            </a>
+
+            <a href="recherche-produits.html?categorie=fruits" class="category">
+                <div class="category-icon">🍍</div>
+                <p>Fruits</p>
+            </a>
+
+            <a href="recherche-produits.html?categorie=cereales" class="category">
+                <div class="category-icon">🌽</div>
+                <p>Céréales</p>
+            </a>
+
+            <a href="recherche-produits.html?categorie=tubercules" class="category">
+                <div class="category-icon">🥔</div>
+                <p>Tubercules</p>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- PROMOTION -->
+    <section class="promo">
+
+        <span class="promo-label">OFFRES DU MOMENT</span>
+
+        <h2>Le meilleur de nos récoltes dans votre panier !</h2>
+
+        <p>Des produits frais sélectionnés pour vous.</p>
+
+        <a href="recherche-produits.html">
+            Découvrir les produits →
+        </a>
+
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>Produits populaires 🔥</h2>
+            <a href="recherche-produits.html" class="see-all">Voir tout →</a>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- TOMATES -->
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500"
+                        alt="Tomates fraîches"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Ajouter aux favoris"
+                        aria-pressed="false"
+                        onclick="toggleFavorite(this, 'Tomates fraîches')">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">Légumes</p>
+
+                    <h3 class="product-name">Tomates fraîches</h3>
+
+                    <p class="product-seller">👨‍🌾 Koffi Yao</p>
+
+                    <div class="product-bottom">
+
+                        <div>
+                            <div class="product-price">1 200 FCFA</div>
+                            <div class="product-unit">Par kilogramme</div>
+                        </div>
+
+                        <button class="add-btn"
+                                onclick="addToCart('Tomates fraîches')"
+                                aria-label="Ajouter les tomates au panier">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- MAÏS -->
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500"
+                        alt="Maïs jaune"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Ajouter aux favoris"
+                        aria-pressed="false"
+                        onclick="toggleFavorite(this, 'Maïs jaune')">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">Céréales</p>
+
+                    <h3 class="product-name">Maïs jaune</h3>
+
+                    <p class="product-seller">👨‍🌾 Jean Mballa</p>
+
+                    <div class="product-bottom">
+
+                        <div>
+                            <div class="product-price">800 FCFA</div>
+                            <div class="product-unit">Par kilogramme</div>
+                        </div>
+
+                        <button class="add-btn"
+                                onclick="addToCart('Maïs jaune')"
+                                aria-label="Ajouter le maïs au panier">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- POMMES DE TERRE -->
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500"
+                        alt="Pommes de terre"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Ajouter aux favoris"
+                        aria-pressed="false"
+                        onclick="toggleFavorite(this, 'Pommes de terre')">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">Tubercules</p>
+
+                    <h3 class="product-name">Pommes de terre</h3>
+
+                    <p class="product-seller">👨‍🌾 Alice Mbarga</p>
+
+                    <div class="product-bottom">
+
+                        <div>
+                            <div class="product-price">1 500 FCFA</div>
+                            <div class="product-unit">Par kilogramme</div>
+                        </div>
+
+                        <button class="add-btn"
+                                onclick="addToCart('Pommes de terre')"
+                                aria-label="Ajouter les pommes de terre au panier">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- ANANAS -->
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500"
+                        alt="Ananas frais"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Ajouter aux favoris"
+                        aria-pressed="false"
+                        onclick="toggleFavorite(this, 'Ananas frais')">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">Fruits</p>
+
+                    <h3 class="product-name">Ananas frais</h3>
+
+                    <p class="product-seller">👨‍🌾 Paul Ngono</p>
+
+                    <div class="product-bottom">
+
+                        <div>
+                            <div class="product-price">700 FCFA</div>
+                            <div class="product-unit">Par pièce</div>
+                        </div>
+
+                        <button class="add-btn"
+                                onclick="addToCart('Ananas frais')"
+                                aria-label="Ajouter les ananas au panier">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- SELLER BANNER -->
+    <div class="seller-banner">
+
+        <div class="seller-icon">🌾</div>
+
+        <div class="seller-text">
+            <h3>Des produits de qualité</h3>
+            <p>Découvrez les produits proposés par nos commerçants partenaires.</p>
+        </div>
+
+        <a href="recherche-produits.html">Voir →</a>
+
+    </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-client.html" class="nav-item active">
+        <span>⌂</span>
+        <span>Accueil</span>
+    </a>
+
+    <a href="recherche-produits.html" class="nav-item">
+        <span>🔍</span>
+        <span>Explorer</span>
+    </a>
+
+    <a href="panier.html" class="nav-item">
+        <span>🛒</span>
+        <span>Panier</span>
+    </a>
+
+    <a href="favoris.html" class="nav-item">
+        <span>♡</span>
+        <span>Favoris</span>
+    </a>
+
+    <a href="profil-client.html" class="nav-item">
+        <span>♙</span>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// AFFICHER UN MESSAGE
+function showToast(message) {
+
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+
+}
+
+// AJOUTER AU PANIER
+function addToCart(product) {
+
+    showToast(product + ' : ajout provisoire au panier.');
+
+}
+
+// GESTION DES FAVORIS
+function toggleFavorite(button, product) {
+
+    const isFavorite = button.getAttribute('aria-pressed') === 'true';
+
+    if (!isFavorite) {
+
+        button.textContent = '♥';
+        button.style.color = '#d94b4b';
+        button.setAttribute('aria-pressed', 'true');
+
+        showToast(product + ' ajouté aux favoris.');
+
+    } else {
+
+        button.textContent = '♡';
+        button.style.color = '#26352c';
+        button.setAttribute('aria-pressed', 'false');
+
+        showToast(product + ' retiré des favoris.');
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

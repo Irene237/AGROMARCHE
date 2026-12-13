@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Détails du signalement</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding-bottom: 35px;
+}
+
+/* EN-TÊTE */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 18px;
+    background: white;
+}
+
+.back {
+    color: var(--green);
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.header h1 {
+    font-size: 16px;
+    color: var(--dark);
+}
+
+/* STATUT */
+
+.notice {
+    margin: 17px 15px;
+    background: #dceecf;
+    border-radius: 13px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.notice-icon {
+    font-size: 26px;
+}
+
+.notice strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.notice p {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* PRODUIT */
+
+.card {
+    margin: 0 15px 16px;
+    background: white;
+    border: 1px solid #e6e7da;
+    border-radius: 15px;
+    padding: 13px;
+}
+
+.product-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.product-header img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-name {
+    flex: 1;
+}
+
+.product-name h2 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.status {
+    background: #d9efcf;
+    color: var(--green);
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* INFORMATIONS */
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0e8;
+    font-size: 10px;
+}
+
+.info-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #536b5b;
+}
+
+.info-value {
+    font-weight: 700;
+    text-align: right;
+}
+
+/* PHOTOS */
+
+.photos-title {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 16px 0 10px;
+}
+
+.photos {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.photos img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.add-photo {
+    width: 65px;
+    height: 65px;
+    border-radius: 9px;
+    background: var(--light);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: var(--green);
+    cursor: pointer;
+}
+
+/* BOUTON MODIFIER */
+
+.edit-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--green);
+    border-radius: 9px;
+    background: white;
+    color: var(--green);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 17px;
+    cursor: pointer;
+}
+
+/* COMMERCANTS */
+
+.section-title {
+    font-size: 13px;
+    margin: 20px 15px 12px;
+    color: var(--dark);
+}
+
+.merchant {
+    margin: 0 15px 12px;
+    padding: 13px;
+    background: white;
+    border: 1px solid #e6e7da;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.merchant img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.merchant-info {
+    flex: 1;
+}
+
+.merchant-info strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.merchant-info small {
+    font-size: 9px;
+    color: #66756a;
+}
+
+.rating {
+    color: #e5a600;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.contact-btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 3px 13px;
+    box-shadow: 0 -3px 12px #00000012;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 9px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: 800;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="historique-signalements.html" class="back">←</a>
+        <h1>Détails du signalement</h1>
+    </header>
+
+    <!-- NOTIFICATION -->
+    <div class="notice">
+        <div class="notice-icon">🌿</div>
+
+        <div>
+            <strong>Signalement en attente</strong>
+            <p>Votre récolte a été signalée aux commerçants près de chez vous.</p>
+        </div>
+    </div>
+
+    <!-- DÉTAILS DU PRODUIT -->
+    <div class="card">
+
+        <div class="product-header">
+
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
+
+            <div class="product-name">
+                <h2>Tomates</h2>
+                <span class="status">En attente</span>
+            </div>
+
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                🌾 Quantité estimée
+            </div>
+            <div class="info-value">500 kg</div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                📅 Date de récolte
+            </div>
+            <div class="info-value">12 déc. 2026</div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                📍 Lieu
+            </div>
+            <div class="info-value">Bafia, Centre</div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                💰 Prix souhaité
+            </div>
+            <div class="info-value">1 500 FCFA / kg</div>
+        </div>
+
+        <!-- PHOTOS -->
+        <h3 class="photos-title">Photos (3)</h3>
+
+        <div class="photos">
+
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Photo de tomates">
+
+            <img src="https://images.unsplash.com/photo-1561136594-7f68413baa99?w=300" alt="Récolte de tomates">
+
+            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300" alt="Tomates fraîches">
+
+            <div class="add-photo" onclick="alert('Ajout de photos disponible après connexion au serveur.')">
+                +
+            </div>
+
+        </div>
+
+        <button class="edit-btn" onclick="editReport()">
+            Modifier le signalement
+        </button>
+
+    </div>
+
+    <!-- COMMERCANTS INTÉRESSÉS -->
+    <h2 class="section-title">Commerçants intéressés</h2>
+
+    <div class="merchant">
+
+        <img src="https://i.pravatar.cc/100?img=12" alt="M. Ibrahim">
+
+        <div class="merchant-info">
+            <strong>M. Ibrahim</strong>
+            <small>Commerçant</small>
+
+            <div class="rating">
+                ★★★★★ <span style="color:#183c2b;">4,7 (18 avis)</span>
+            </div>
+        </div>
+
+        <button class="contact-btn" onclick="contactMerchant('M. Ibrahim')">
+            Contacter
+        </button>
+
+    </div>
+
+    <div class="merchant">
+
+        <img src="https://i.pravatar.cc/100?img=47" alt="Mme Sali">
+
+        <div class="merchant-info">
+            <strong>Mme Sali</strong>
+            <small>Commerçante</small>
+
+            <div class="rating">
+                ★★★★☆ <span style="color:#183c2b;">4,5 (12 avis)</span>
+            </div>
+        </div>
+
+        <button class="contact-btn" onclick="contactMerchant('Mme Sali')">
+            Contacter
+        </button>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-cultivateur.html" class="nav-item">
+            <span>🏠</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html" class="nav-item">
+            <span>🌱</span>
+            Mes cultures
+        </a>
+
+        <a href="historique-signalements.html" class="nav-item active">
+            <span>♡</span>
+            Signalements
+        </a>
+
+        <a href="messagerie.html" class="nav-item">
+            <span>💬</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="nav-item">
+            <span>♙</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+function editReport() {
+    window.location.href = 'signaler-recolte.html';
+}
+
+function contactMerchant(name) {
+    alert(
+        'Vous souhaitez contacter ' + name +
+        '. La messagerie sera activée après le branchement au serveur.'
+    );
+}
+</script>
+
+</body>
+</html>

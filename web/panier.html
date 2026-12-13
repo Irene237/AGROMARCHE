@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Mon panier</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174d35;
+            --dark: #103b29;
+            --yellow: #f2bd43;
+            --cream: #f8f7f0;
+            --text: #26352c;
+            --muted: #89928b;
+            --white: #fff;
+            --green-light: #e8f1e9;
+            --red: #d94b4b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8ece8;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 105px;
+            box-shadow: 0 0 25px rgba(0,0,0,.08);
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--green);
+            color: white;
+            padding: 20px 18px 24px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-btn,
+        .header-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 19px;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .cart-count {
+            margin-top: 17px;
+            font-size: 11px;
+            color: #dce9df;
+        }
+
+        .cart-count strong {
+            color: var(--yellow);
+        }
+
+        /* CONTENU */
+        .content {
+            padding: 20px 17px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-size: 14px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .clear-btn {
+            border: none;
+            background: transparent;
+            color: var(--red);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* PRODUITS */
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 14px;
+            padding: 11px;
+            display: flex;
+            gap: 11px;
+            position: relative;
+        }
+
+        .product-image {
+            width: 88px;
+            height: 95px;
+            border-radius: 11px;
+            object-fit: cover;
+            background: #e8eee7;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-category {
+            font-size: 8px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .seller-name {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .product-price {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--green-light);
+            padding: 4px 6px;
+            border-radius: 8px;
+        }
+
+        .quantity-control button {
+            border: none;
+            background: transparent;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: 800;
+            width: 17px;
+            height: 20px;
+        }
+
+        .quantity-control span {
+            font-size: 10px;
+            font-weight: 800;
+            min-width: 12px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            border: none;
+            background: transparent;
+            color: var(--red);
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* LIVRAISON */
+        .delivery-card {
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 22px;
+        }
+
+        .delivery-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eeeeea;
+            cursor: pointer;
+        }
+
+        .delivery-option:last-child {
+            border-bottom: none;
+        }
+
+        .delivery-option input {
+            accent-color: var(--green);
+            width: 15px;
+            height: 15px;
+        }
+
+        .delivery-details {
+            flex: 1;
+        }
+
+        .delivery-details strong {
+            display: block;
+            font-size: 10px;
+            color: var(--dark);
+        }
+
+        .delivery-details span {
+            display: block;
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .delivery-price {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        /* ADRESSE */
+        .address-card {
+            margin-top: 14px;
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .address-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .address-heading strong {
+            font-size: 11px;
+            color: var(--dark);
+        }
+
+        .edit-address {
+            font-size: 9px;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .address-text {
+            font-size: 10px;
+            color: #69746b;
+            line-height: 1.7;
+        }
+
+        /* RÉCAPITULATIF */
+        .summary-card {
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 14px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-title {
+            font-size: 13px;
+            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 10px;
+            color: #69746b;
+        }
+
+        .summary-row strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: #eeeeea;
+            margin: 13px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-row span {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .total-row strong {
+            font-size: 17px;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* COMMANDE */
+        .checkout-area {
+            margin-top: 16px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .checkout-btn:hover {
+            background: var(--dark);
+        }
+
+        .checkout-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* PANIER VIDE */
+        .empty-cart {
+            display: none;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h2 {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 9px;
+        }
+
+        .empty-cart p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* NAVIGATION */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 410px;
+            height: 76px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eeeeea;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #929b93;
+            font-size: 9px;
+            font-weight: 600;
+            min-width: 55px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--green);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 200;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (min-width: 411px) {
+            .bottom-nav {
+                border-radius: 15px 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="details-produit.html" class="back-btn" aria-label="Retour">←</a>
+
+            <div class="header-title">Mon panier</div>
+
+            <a href="notifications-client.html" class="header-icon" aria-label="Notifications">♧</a>
+        </div>
+
+        <p class="cart-count">
+            Vous avez <strong id="headerCount">4 produits</strong> dans votre panier
+        </p>
+    </header>
+
+    <main class="content">
+
+        <!-- LISTE DU PANIER -->
+        <section id="cartSection">
+
+            <div class="section-heading">
+                <h2>Mes articles</h2>
+                <button class="clear-btn" id="clearCartBtn" type="button">
+                    Tout supprimer
+                </button>
+            </div>
+
+            <div class="cart-list" id="cartList">
+
+                <!-- PRODUIT 1 -->
+                <article class="cart-item" data-id="1" data-price="1200">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300"
+                        alt="Tomates fraîches">
+
+                    <div class="product-info">
+                        <p class="product-category">LÉGUMES</p>
+                        <h3 class="product-name">Tomates fraîches</h3>
+                        <p class="seller-name">Vendu par Koffi Yao</p>
+                        <p class="product-price">1 200 FCFA / kg</p>
+
+                        <div class="item-bottom">
+                            <div class="quantity-control">
+                                <button class="minus-btn" type="button">−</button>
+                                <span class="quantity">2</span>
+                                <button class="plus-btn" type="button">+</button>
+                            </div>
+
+                            <button class="remove-btn" type="button">Supprimer</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUIT 2 -->
+                <article class="cart-item" data-id="2" data-price="800">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300"
+                        alt="Maïs frais">
+
+                    <div class="product-info">
+                        <p class="product-category">CÉRÉALES</p>
+                        <h3 class="product-name">Maïs frais</h3>
+                        <p class="seller-name">Vendu par Paul Mbiya</p>
+                        <p class="product-price">800 FCFA / kg</p>
+
+                        <div class="item-bottom">
+                            <div class="quantity-control">
+                                <button class="minus-btn" type="button">−</button>
+                                <span class="quantity">1</span>
+                                <button class="plus-btn" type="button">+</button>
+                            </div>
+
+                            <button class="remove-btn" type="button">Supprimer</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUIT 3 -->
+                <article class="cart-item" data-id="3" data-price="1500">
+
+                    <img
+                        class="product-image"
+                        src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300"
+                        alt="Pommes">
+
+                    <div class="product-info">
+                        <p class="product-category">FRUITS</p>
+                        <h3 class="product-name">Pommes fraîches</h3>
+                        <p class="seller-name">Vendu par Alice Market</p>
+                        <p class="product-price">1 500 FCFA / kg</p>
+
+                        <div class="item-bottom">
+                            <div class="quantity-control">
+                                <button class="minus-btn" type="button">−</button>
+                                <span class="quantity">1</span>
+                                <button class="plus-btn" type="button">+</button>
+                            </div>
+
+                            <button class="remove-btn" type="button">Supprimer</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- LIVRAISON -->
+            <section class="delivery-card">
+                <h2 class="delivery-title">Mode de livraison</h2>
+
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="1500" checked>
+
+                    <div class="delivery-details">
+                        <strong>Livraison à domicile</strong>
+                        <span>Recevez vos produits à votre adresse</span>
+                    </div>
+
+                    <span class="delivery-price">1 500 FCFA</span>
+                </label>
+
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="0">
+
+                    <div class="delivery-details">
+                        <strong>Retrait sur place</strong>
+                        <span>Récupérez votre commande chez le commerçant</span>
+                    </div>
+
+                    <span class="delivery-price">Gratuit</span>
+                </label>
+            </section>
+
+            <!-- ADRESSE -->
+            <section class="address-card">
+                <div class="address-heading">
+                    <strong>Adresse de livraison</strong>
+                    <a href="#" class="edit-address" id="editAddressBtn">Modifier</a>
+                </div>
+
+                <p class="address-text" id="addressText">
+                    📍 Quartier : Bastos<br>
+                    Yaoundé, Cameroun<br>
+                    📞 +237 6XX XXX XXX
+                </p>
+            </section>
+
+            <!-- RÉCAPITULATIF -->
+            <section class="summary-card">
+
+                <h2 class="summary-title">Résumé de la commande</h2>
+
+                <div class="summary-row">
+                    <span>Sous-total des articles</span>
+                    <strong id="subtotal">4 700 FCFA</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Frais de livraison</span>
+                    <strong id="deliveryCost">1 500 FCFA</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="total-row">
+                    <span>Total à payer</span>
+                    <strong id="grandTotal">6 200 FCFA</strong>
+                </div>
+
+            </section>
+
+            <!-- VALIDATION -->
+            <div class="checkout-area">
+                <button class="checkout-btn" id="checkoutBtn" type="button">
+                    Procéder à la commande →
+                </button>
+
+                <p class="checkout-note">
+                    Votre commande sera confirmée à l'étape suivante.
+                    Les informations de paiement seront demandées lors de la validation.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PANIER VIDE -->
+        <section class="empty-cart" id="emptyCart">
+
+            <div class="empty-icon">🛒</div>
+
+            <h2>Votre panier est vide</h2>
+
+            <p>
+                Vous n'avez pas encore ajouté de produits.
+                Découvrez les produits disponibles sur AgroMarché.
+            </p>
+
+            <a href="recherche-produits.html" class="explore-btn">
+                Découvrir les produits
+            </a>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-client.html" class="nav-item">
+        <span>⌂</span>
+        <span>Accueil</span>
+    </a>
+
+    <a href="recherche-produits.html" class="nav-item">
+        <span>🔍</span>
+        <span>Explorer</span>
+    </a>
+
+    <a href="panier.html" class="nav-item active">
+        <span>🛒</span>
+        <span>Panier</span>
+    </a>
+
+    <a href="favoris.html" class="nav-item">
+        <span>♡</span>
+        <span>Favoris</span>
+    </a>
+
+    <a href="profil-client.html" class="nav-item">
+        <span>♙</span>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const cartList = document.getElementById('cartList');
+    const headerCount = document.getElementById('headerCount');
+    const subtotalElement = document.getElementById('subtotal');
+    const deliveryCostElement = document.getElementById('deliveryCost');
+    const grandTotalElement = document.getElementById('grandTotal');
+
+    const cartSection = document.getElementById('cartSection');
+    const emptyCart = document.getElementById('emptyCart');
+
+    const deliveryInputs = document.querySelectorAll('input[name="delivery"]');
+
+    let toastTimer;
+
+    // FORMATTER LES PRIX
+    function formatPrice(value) {
+        return value.toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    // NOTIFICATION
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // CALCULER LE PANIER
+    function updateCart() {
+        const items = document.querySelectorAll('.cart-item');
+
+        let subtotal = 0;
+        let totalQuantity = 0;
+
+        items.forEach(item => {
+            const price = Number(item.dataset.price);
+            const quantity = Number(item.querySelector('.quantity').textContent);
+
+            subtotal += price * quantity;
+            totalQuantity += quantity;
+        });
+
+        const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+        const deliveryCost = selectedDelivery ? Number(selectedDelivery.value) : 0;
+
+        const grandTotal = subtotal + deliveryCost;
+
+        subtotalElement.textContent = formatPrice(subtotal);
+        deliveryCostElement.textContent = formatPrice(deliveryCost);
+        grandTotalElement.textContent = formatPrice(grandTotal);
+
+        headerCount.textContent = totalQuantity + (
+            totalQuantity > 1 ? ' produits' : ' produit'
+        );
+
+        if (items.length === 0) {
+            cartSection.style.display = 'none';
+            emptyCart.style.display = 'block';
+        } else {
+            cartSection.style.display = 'block';
+            emptyCart.style.display = 'none';
+        }
+    }
+
+    // MODIFIER LES QUANTITÉS ET SUPPRIMER UN ARTICLE
+    cartList.addEventListener('click', event => {
+        const item = event.target.closest('.cart-item');
+
+        if (!item) return;
+
+        const quantityElement = item.querySelector('.quantity');
+        let quantity = Number(quantityElement.textContent);
+
+        if (event.target.classList.contains('minus-btn')) {
+            if (quantity > 1) {
+                quantityElement.textContent = quantity - 1;
+                updateCart();
+            } else {
+                showToast('La quantité minimale est de 1.');
+            }
+        }
+
+        if (event.target.classList.contains('plus-btn')) {
+            if (quantity < 85) {
+                quantityElement.textContent = quantity + 1;
+                updateCart();
+            } else {
+                showToast('Quantité maximale atteinte.');
+            }
+        }
+
+        if (event.target.classList.contains('remove-btn')) {
+            item.remove();
+            updateCart();
+            showToast('Produit supprimé du panier.');
+        }
+    });
+
+    // CHANGER LE MODE DE LIVRAISON
+    deliveryInputs.forEach(input => {
+        input.addEventListener('change', updateCart);
+    });
+
+    // TOUT SUPPRIMER
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+        if (document.querySelectorAll('.cart-item').length === 0) return;
+
+        const confirmation = confirm('Voulez-vous vraiment vider votre panier ?');
+
+        if (confirmation) {
+            cartList.innerHTML = '';
+            updateCart();
+            showToast('Votre panier a été vidé.');
+        }
+    });
+
+    // MODIFIER L'ADRESSE
+    document.getElementById('editAddressBtn').addEventListener('click', event => {
+        event.preventDefault();
+
+        const currentAddress = 'Bastos, Yaoundé';
+
+        const newAddress = prompt(
+            'Entrez votre quartier et votre ville :',
+            currentAddress
+        );
+
+        if (newAddress && newAddress.trim() !== '') {
+            document.getElementById('addressText').innerHTML =
+                '📍 ' + newAddress.trim() +
+                '<br>📞 Adresse à compléter avec votre numéro de téléphone.';
+
+            showToast('Adresse modifiée provisoirement.');
+        }
+    });
+
+    // PASSER À LA COMMANDE
+    // Le bouton conduit maintenant vers la page de suivi.
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const items = document.querySelectorAll('.cart-item');
+
+        if (items.length === 0) {
+            showToast('Votre panier est vide.');
+            return;
+        }
+
+        window.location.href = 'suivi-commande.html';
+    });
+
+    // INITIALISATION
+    updateCart();
+</script>
+
+</body>
+</html>

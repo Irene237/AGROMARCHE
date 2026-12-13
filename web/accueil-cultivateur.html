@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Accueil cultivateur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --yellow: #f2c94c;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding-bottom: 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* EN-TÊTE */
+
+.header {
+    background: white;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo-text strong {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.logo-text small {
+    display: block;
+    font-size: 8px;
+    font-style: italic;
+}
+
+.notification {
+    position: relative;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    font-size: 9px;
+    padding: 3px 5px;
+}
+
+/* BANNIÈRE */
+
+.hero {
+    min-height: 220px;
+    padding: 35px 20px;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(0,40,20,.75), rgba(0,40,20,.05)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900')
+    center/cover;
+}
+
+.hero h1 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 230px;
+}
+
+/* CULTURES */
+
+.culture-summary {
+    margin: -15px 16px 22px;
+    background: white;
+    border-radius: 17px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.summary-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--light);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.summary-content {
+    flex: 1;
+}
+
+.summary-content strong {
+    font-size: 13px;
+}
+
+.summary-content p {
+    font-size: 10px;
+    margin: 5px 0 10px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 10px 19px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    border: none;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 0 16px;
+    margin-bottom: 23px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.section-title h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.section-title a {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+}
+
+/* CARTES RÉCOLTES */
+
+.harvest-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.harvest-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 7px #00000010;
+    padding-bottom: 9px;
+}
+
+.harvest-card img {
+    width: 100%;
+    height: 85px;
+    object-fit: cover;
+}
+
+.harvest-info {
+    padding: 7px;
+}
+
+.harvest-info strong {
+    font-size: 11px;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.harvest-info p {
+    font-size: 9px;
+    margin-bottom: 7px;
+}
+
+.status {
+    display: inline-block;
+    background: #d9efcf;
+    color: var(--green);
+    padding: 5px 7px;
+    border-radius: 12px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.status.ready {
+    background: var(--green);
+    color: white;
+}
+
+/* COMMERCANTS */
+
+.merchant-box {
+    margin: 0 16px 20px;
+    padding: 17px;
+    border-radius: 17px;
+    background: #e8efd1;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.merchant-icon {
+    font-size: 30px;
+}
+
+.merchant-content h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.merchant-content p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 11px;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 3px 13px;
+    box-shadow: 0 -3px 12px #00000012;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 9px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: 800;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/628/628324.png" alt="Logo AgroMarché">
+
+            <div class="logo-text">
+                <strong>AGROMARCHÉ</strong>
+                <small>Cultiver • Échanger • Prospérer</small>
+            </div>
+        </div>
+
+        <a href="notifications.html" class="notification">
+            🔔
+            <span class="badge">3</span>
+        </a>
+
+    </header>
+
+    <!-- BANNIÈRE -->
+    <div class="hero">
+        <h1>Bonjour Jean !</h1>
+        <p>Votre terre produit, nous vous aidons à la valoriser.</p>
+    </div>
+
+    <!-- RÉSUMÉ CULTURES -->
+    <div class="culture-summary">
+
+        <div class="summary-icon">🌿</div>
+
+        <div class="summary-content">
+            <strong>Vos cultures</strong>
+            <p>3 produits en attente de signalement</p>
+
+            <a href="mes-cultures.html" class="btn">
+                Voir mes cultures →
+            </a>
+        </div>
+
+    </div>
+
+    <!-- PROCHAINES RÉCOLTES -->
+    <section>
+
+        <div class="section-title">
+            <h2>Prochaines récoltes</h2>
+            <a href="mes-cultures.html">Voir tout →</a>
+        </div>
+
+        <div class="harvest-list">
+
+            <div class="harvest-card">
+                <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
+
+                <div class="harvest-info">
+                    <strong>Tomates</strong>
+                    <p>Dans 5 jours</p>
+                    <span class="status ready">Prêt à signaler</span>
+                </div>
+            </div>
+
+            <div class="harvest-card">
+                <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
+
+                <div class="harvest-info">
+                    <strong>Maïs</strong>
+                    <p>Dans 12 jours</p>
+                    <span class="status">En croissance</span>
+                </div>
+            </div>
+
+            <div class="harvest-card">
+                <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
+
+                <div class="harvest-info">
+                    <strong>Manioc</strong>
+                    <p>Dans 20 jours</p>
+                    <span class="status">En croissance</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ESPACE COMMERCANT -->
+    <div class="merchant-box">
+
+        <div class="merchant-icon">🤝</div>
+
+        <div class="merchant-content">
+            <h3>Besoin d'un commerçant ?</h3>
+
+            <p>
+                Trouvez des commerçants près de chez vous
+                pour écouler vos récoltes.
+            </p>
+
+            <a href="commercants.html" class="btn">
+                Rechercher un commerçant
+            </a>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-cultivateur.html" class="nav-item active">
+            <span>🏠</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html" class="nav-item">
+            <span>🌱</span>
+            Mes cultures
+        </a>
+
+        <a href="historique-signalements.html" class="nav-item">
+            <span>♡</span>
+            Signalements
+        </a>
+
+        <a href="messagerie.html" class="nav-item">
+            <span>💬</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="nav-item">
+            <span>♙</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+</body>
+</html>

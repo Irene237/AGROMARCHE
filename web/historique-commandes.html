@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Historique des commandes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174d35;
+            --dark: #103b29;
+            --yellow: #f2bd43;
+            --cream: #f8f7f0;
+            --text: #26352c;
+            --muted: #89928b;
+            --white: #fff;
+            --red: #d94b4b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8ece8;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 105px;
+            box-shadow: 0 0 25px rgba(0,0,0,.08);
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--green);
+            color: white;
+            padding: 20px 18px 24px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-btn,
+        .header-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 19px;
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            color: #dce9df;
+            margin-top: 15px;
+        }
+
+        /* CONTENU */
+        .content {
+            padding: 20px 16px;
+        }
+
+        /* STATISTIQUES */
+        .stats-card {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .stat-box {
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 13px;
+            padding: 13px 7px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .stat-label {
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* RECHERCHE */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            border: 1px solid #e9ece5;
+            border-radius: 11px;
+            padding: 12px;
+            margin-bottom: 17px;
+        }
+
+        .search-box span {
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-family: inherit;
+            font-size: 10px;
+            color: var(--text);
+        }
+
+        .search-box input::placeholder {
+            color: #a3aaa3;
+        }
+
+        /* FILTRES */
+        .filter-title {
+            font-size: 12px;
+            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 7px;
+            margin-bottom: 17px;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+            border: 1px solid #e3e8df;
+            background: white;
+            color: #68746b;
+            border-radius: 20px;
+            padding: 9px 13px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .filter-btn.active {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+
+        /* TITRE LISTE */
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px;
+        }
+
+        .list-heading h2 {
+            font-size: 13px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .result-count {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* COMMANDES */
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .order-card {
+            background: white;
+            border: 1px solid #eceee7;
+            border-radius: 15px;
+            padding: 14px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .order-number {
+            font-size: 11px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .order-date {
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: 20px;
+            padding: 7px 9px;
+            font-size: 8px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status.delivery {
+            background: #fff3df;
+            color: #c27a17;
+        }
+
+        .status.preparation {
+            background: #eaf2fb;
+            color: #4285a5;
+        }
+
+        .status.delivered {
+            background: #e7f3e8;
+            color: #27834a;
+        }
+
+        .status.cancelled {
+            background: #fdeaea;
+            color: var(--red);
+        }
+
+        /* PRODUITS */
+        .order-products {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            border-top: 1px solid #f0f0eb;
+            border-bottom: 1px solid #f0f0eb;
+        }
+
+        .product-thumbnails {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .product-thumbnails img {
+            width: 43px;
+            height: 43px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 2px solid white;
+            margin-right: -9px;
+        }
+
+        .products-description {
+            flex: 1;
+            min-width: 0;
+            padding-left: 6px;
+        }
+
+        .products-description strong {
+            display: block;
+            font-size: 9px;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .products-description span {
+            display: block;
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* TOTAL */
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .order-total span {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .order-total strong {
+            font-size: 13px;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* BOUTONS */
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .details-btn,
+        .reorder-btn {
+            flex: 1;
+            border-radius: 9px;
+            padding: 11px 7px;
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .details-btn {
+            background: var(--green);
+            color: white;
+            border: 1px solid var(--green);
+        }
+
+        .reorder-btn {
+            background: white;
+            color: var(--green);
+            border: 1px solid #d9e3d9;
+        }
+
+        .reorder-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        /* BOUTON ÉVALUATION */
+        .review-btn {
+            flex-basis: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #fff8e7;
+            color: #98660c;
+            border: 1px solid #f0d58d;
+            border-radius: 9px;
+            padding: 12px 8px;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .review-btn:hover {
+            background: #ffefc4;
+        }
+
+        /* AUCUNE COMMANDE */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #eceee7;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: var(--dark);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        /* NAVIGATION */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 410px;
+            height: 76px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eeeeea;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #929b93;
+            font-size: 9px;
+            font-weight: 600;
+            min-width: 55px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--green);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 200;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (min-width: 411px) {
+            .bottom-nav {
+                border-radius: 15px 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="accueil-client.html" class="back-btn" aria-label="Retour">←</a>
+
+            <div class="header-title">Mes commandes</div>
+
+            <a href="notifications-client.html" class="header-icon" aria-label="Notifications">🔔</a>
+        </div>
+
+        <p class="header-subtitle">
+            Retrouvez toutes vos commandes AgroMarché.
+        </p>
+    </header>
+
+    <main class="content">
+
+        <!-- STATISTIQUES -->
+        <section class="stats-card">
+            <div class="stat-box">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number" id="totalOrders">4</div>
+                <div class="stat-label">Commandes</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">🚚</div>
+                <div class="stat-number" id="activeOrders">2</div>
+                <div class="stat-label">En cours</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">✓</div>
+                <div class="stat-number" id="deliveredOrders">1</div>
+                <div class="stat-label">Livrées</div>
+            </div>
+        </section>
+
+        <!-- RECHERCHE -->
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Rechercher par numéro de commande..."
+            >
+        </div>
+
+        <!-- FILTRES -->
+        <h2 class="filter-title">Filtrer mes commandes</h2>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="active">En cours</button>
+            <button class="filter-btn" data-filter="delivered">Livrées</button>
+            <button class="filter-btn" data-filter="cancelled">Annulées</button>
+        </div>
+
+        <!-- LISTE -->
+        <div class="list-heading">
+            <h2>Mes commandes</h2>
+            <span class="result-count" id="resultCount">4 commandes</span>
+        </div>
+
+        <section class="orders-list" id="ordersList">
+
+            <!-- COMMANDE 1 -->
+            <article class="order-card"
+                     data-status="active"
+                     data-search="AGM-2026-0048 tomates mais pommes">
+
+                <div class="order-top">
+                    <div>
+                        <h3 class="order-number">Commande #AGM-2026-0048</h3>
+                        <p class="order-date">13 décembre 2026</p>
+                    </div>
+
+                    <span class="status delivery">En livraison</span>
+                </div>
+
+                <div class="order-products">
+                    <div class="product-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=100" alt="Tomates">
+                        <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=100" alt="Maïs">
+                        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100" alt="Pommes">
+                    </div>
+
+                    <div class="products-description">
+                        <strong>Tomates, Maïs, Pommes</strong>
+                        <span>3 produits • 4 kg au total</span>
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <span>Montant total</span>
+                    <strong>6 200 FCFA</strong>
+                </div>
+
+                <div class="order-actions">
+                    <a href="suivi-commande.html" class="details-btn">Suivre la commande →</a>
+                    <button class="reorder-btn" type="button" disabled>Racheter</button>
+                </div>
+            </article>
+
+            <!-- COMMANDE 2 -->
+            <article class="order-card"
+                     data-status="active"
+                     data-search="AGM-2026-0042 pommes bananes">
+
+                <div class="order-top">
+                    <div>
+                        <h3 class="order-number">Commande #AGM-2026-0042</h3>
+                        <p class="order-date">11 décembre 2026</p>
+                    </div>
+
+                    <span class="status preparation">En préparation</span>
+                </div>
+
+                <div class="order-products">
+                    <div class="product-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100" alt="Pommes">
+                        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=100" alt="Bananes">
+                    </div>
+
+                    <div class="products-description">
+                        <strong>Pommes, Bananes</strong>
+                        <span>2 produits • 3 kg au total</span>
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <span>Montant total</span>
+                    <strong>4 500 FCFA</strong>
+                </div>
+
+                <div class="order-actions">
+                    <a href="suivi-commande.html" class="details-btn">Suivre la commande →</a>
+                    <button class="reorder-btn" type="button" disabled>Racheter</button>
+                </div>
+            </article>
+
+            <!-- COMMANDE 3 : LIVRÉE -->
+            <article class="order-card"
+                     data-status="delivered"
+                     data-search="AGM-2026-0035 carottes pommes de terre">
+
+                <div class="order-top">
+                    <div>
+                        <h3 class="order-number">Commande #AGM-2026-0035</h3>
+                        <p class="order-date">8 décembre 2026</p>
+                    </div>
+
+                    <span class="status delivered">Livrée</span>
+                </div>
+
+                <div class="order-products">
+                    <div class="product-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=100" alt="Carottes">
+                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=100" alt="Pommes de terre">
+                    </div>
+
+                    <div class="products-description">
+                        <strong>Carottes, Pommes de terre</strong>
+                        <span>2 produits • 5 kg au total</span>
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <span>Montant total</span>
+                    <strong>5 800 FCFA</strong>
+                </div>
+
+                <div class="order-actions">
+                    <a href="suivi-commande.html" class="details-btn">Voir la commande →</a>
+
+                    <button class="reorder-btn" type="button" data-reorder="carottes">
+                        Racheter
+                    </button>
+
+                    <!-- BOUTON POUR ÉVALUER LE VENDEUR -->
+                    <a href="evaluation-vendeur.html" class="review-btn">
+                        ⭐ Évaluer le vendeur
+                    </a>
+                </div>
+            </article>
+
+            <!-- COMMANDE 4 -->
+            <article class="order-card"
+                     data-status="cancelled"
+                     data-search="AGM-2026-0028 tomates haricots">
+
+                <div class="order-top">
+                    <div>
+                        <h3 class="order-number">Commande #AGM-2026-0028</h3>
+                        <p class="order-date">5 décembre 2026</p>
+                    </div>
+
+                    <span class="status cancelled">Annulée</span>
+                </div>
+
+                <div class="order-products">
+                    <div class="product-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=100" alt="Tomates">
+                        <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=100" alt="Haricots">
+                    </div>
+
+                    <div class="products-description">
+                        <strong>Tomates, Haricots</strong>
+                        <span>2 produits • 3 kg au total</span>
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <span>Montant total</span>
+                    <strong>3 200 FCFA</strong>
+                </div>
+
+                <div class="order-actions">
+                    <a href="suivi-commande.html" class="details-btn">Voir la commande →</a>
+
+                    <button class="reorder-btn" type="button" data-reorder="tomates">
+                        Racheter
+                    </button>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- AUCUN RÉSULTAT -->
+        <section class="empty-state" id="emptyState">
+            <div class="empty-icon">📦</div>
+            <h3>Aucune commande trouvée</h3>
+            <p>
+                Aucune commande ne correspond à votre recherche.
+                Essayez un autre numéro ou modifiez le filtre.
+            </p>
+            <a href="recherche-produits.html" class="explore-btn">
+                Découvrir les produits
+            </a>
+        </section>
+
+    </main>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-client.html" class="nav-item">
+        <span>⌂</span>
+        <span>Accueil</span>
+    </a>
+
+    <a href="recherche-produits.html" class="nav-item">
+        <span>🔍</span>
+        <span>Explorer</span>
+    </a>
+
+    <a href="panier.html" class="nav-item">
+        <span>🛒</span>
+        <span>Panier</span>
+    </a>
+
+    <a href="favoris.html" class="nav-item">
+        <span>♡</span>
+        <span>Favoris</span>
+    </a>
+
+    <a href="profil-client.html" class="nav-item active">
+        <span>♙</span>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const orderCards = document.querySelectorAll('.order-card');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    const ordersList = document.getElementById('ordersList');
+
+    let currentFilter = 'all';
+    let toastTimer;
+
+    // AFFICHER UN MESSAGE
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // RECHERCHER ET FILTRER LES COMMANDES
+    function filterOrders() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        orderCards.forEach(card => {
+            const status = card.dataset.status;
+            const searchText = card.dataset.search.toLowerCase();
+
+            const matchesSearch = searchText.includes(searchValue);
+
+            let matchesFilter = true;
+
+            if (currentFilter === 'active') {
+                matchesFilter = status === 'active';
+            } else if (currentFilter === 'delivered') {
+                matchesFilter = status === 'delivered';
+            } else if (currentFilter === 'cancelled') {
+                matchesFilter = status === 'cancelled';
+            }
+
+            const visible = matchesSearch && matchesFilter;
+
+            card.style.display = visible ? 'block' : 'none';
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        resultCount.textContent = visibleCount +
+            (visibleCount > 1 ? ' commandes' : ' commande');
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        ordersList.style.display = visibleCount === 0 ? 'none' : 'flex';
+    }
+
+    // RECHERCHE
+    searchInput.addEventListener('input', filterOrders);
+
+    // FILTRES
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+
+            button.classList.add('active');
+            currentFilter = button.dataset.filter;
+
+            filterOrders();
+        });
+    });
+
+    // RACHETER
+    document.querySelectorAll('[data-reorder]').forEach(button => {
+        button.addEventListener('click', () => {
+            showToast('Fonction de rachat à connecter au panier.');
+        });
+    });
+
+    // INITIALISATION
+    filterOrders();
+</script>
+
+</body>
+</html>

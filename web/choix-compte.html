@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Choisissez votre compte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #efede6;
+            color: #124622;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Écran mobile centré */
+        .app-screen {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #faf9ee 0%, #f5f2dc 55%, #f3efd4 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 500px) {
+            .app-screen {
+                min-height: 880px;
+                border-radius: 38px;
+                margin: 20px;
+            }
+        }
+
+        /* Feuillages décoratifs dans les coins supérieurs */
+        .corner-leaves-left {
+            position: absolute;
+            top: 8px;
+            left: -6px;
+            width: 95px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .corner-leaves-right {
+            position: absolute;
+            top: 28px;
+            right: -8px;
+            width: 68px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Bouton retour discret en haut à gauche */
+        .back-btn {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #124622;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.06);
+            background: #ffffff;
+        }
+
+        /* En-tête : Logo + Slogan + Titre */
+        .header-section {
+            padding: 36px 20px 14px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo-svg {
+            width: 168px;
+            height: auto;
+            margin: 0 auto 2px;
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        .brand-name .agro {
+            color: #124923;
+        }
+
+        .brand-name .marche {
+            color: #6b4214;
+        }
+
+        .tagline-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tagline-line {
+            width: 32px;
+            height: 1px;
+            background-color: #7c8c78;
+        }
+
+        .tagline-text {
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 500;
+            color: #1c3d24;
+        }
+
+        .main-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #103e1e;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            font-weight: 500;
+            color: #3f5944;
+        }
+
+        /* Liste des cartes de profils */
+        .cards-container {
+            padding: 8px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .account-card {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, #f9f7ea 0%, #fcfbf3 100%);
+            border: 1.5px solid #e2dec5;
+            border-radius: 26px;
+            padding: 6px 14px 6px 6px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 5px 14px rgba(45, 65, 35, 0.06);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .account-card:hover {
+            transform: translateY(-2px);
+            border-color: #5ca632;
+            box-shadow: 0 8px 20px rgba(22, 85, 41, 0.12);
+        }
+
+        /* Zone illustration à gauche de la carte (remplace les <img> par tes illustrations locales si tu les as détourées) */
+        .card-avatar {
+            width: 112px;
+            height: 112px;
+            min-width: 112px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at 50% 45%, #d9edbe 0%, #a5cf73 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contenu central de la carte */
+        .card-body {
+            flex: 1;
+            padding: 6px 10px 6px 14px;
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .card-role-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #103e1e;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            line-height: 1.38;
+            color: #2c3e2e;
+            font-weight: 500;
+        }
+
+        /* Bouton flèche circulaire vert foncé à droite */
+        .card-arrow-btn {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 50%;
+            background-color: #0f4620;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .account-card:hover .card-arrow-btn {
+            background-color: #1b6b33;
+            transform: translateX(2px);
+        }
+
+        /* Pied de page : Lien connexion + Paysage agricole */
+        .footer-section {
+            position: relative;
+            padding-top: 14px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .login-prompt {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1a2e1e;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .login-prompt::before {
+            content: "";
+            width: 45px;
+            height: 1px;
+            background: #d2cfb8;
+            margin-right: 4px;
+        }
+
+        .login-prompt a {
+            color: #2d7a31;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 700;
+        }
+
+        .login-prompt a:hover {
+            color: #103e1e;
+        }
+
+        .landscape-svg {
+            width: 100%;
+            height: 82px;
+            display: block;
+            margin-top: -4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-screen">
+
+    <!-- Bouton Retour (lien vers index.html) -->
+    <a href="index.html" class="back-btn" title="Retour à l'accueil" aria-label="Retour">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </a>
+
+    <!-- Feuilles décoratives haut gauche -->
+    <svg class="corner-leaves-left" viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-5 110C15 80 45 55 85 45" stroke="#458B24" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M2 10C18 18 22 38 10 54C-2 42 -4 24 2 10Z" fill="#58A62B"/>
+        <path d="M35 28C45 42 40 60 24 68C18 52 22 36 35 28Z" fill="#469322"/>
+        <path d="M58 46C74 44 88 52 94 64C78 68 64 60 58 46Z" fill="#63B330"/>
+        <path d="M28 72C46 70 62 78 68 92C50 96 34 86 28 72Z" fill="#499623"/>
+        <path d="M-2 78C14 75 28 84 32 98C16 102 2 92 -2 78Z" fill="#3B811B"/>
+    </svg>
+
+    <!-- Feuilles décoratives haut droite -->
+    <svg class="corner-leaves-right" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M78 14C56 12 36 22 28 40C48 44 68 32 78 14Z" fill="#58A62B"/>
+        <path d="M74 17C58 24 44 31 32 39" stroke="#2F6E17" stroke-width="1.6"/>
+        <path d="M80 42C60 40 42 52 38 72C58 74 75 60 80 42Z" fill="#438E20"/>
+        <path d="M76 46C62 54 50 62 41 70" stroke="#296114" stroke-width="1.6"/>
+    </svg>
+
+    <!-- En-tête avec Logo AGROMARCHÉ et titres -->
+    <header class="header-section">
+        <svg class="brand-logo-svg" viewBox="0 0 240 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="sunOrange" x1="158" y1="18" x2="158" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDB813"/>
+                    <stop offset="100%" stop-color="#F37021"/>
+                </linearGradient>
+                <linearGradient id="letterAGrad" x1="75" y1="15" x2="145" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E6B2B"/>
+                    <stop offset="100%" stop-color="#489A2A"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Soleil derrière à droite -->
+            <circle cx="158" cy="48" r="24" fill="url(#sunOrange)"/>
+            <circle cx="158" cy="48" r="20" fill="#FFD15C" opacity="0.55"/>
+
+            <!-- Petit tracteur sur la colline droite -->
+            <g transform="translate(148, 52)">
+                <rect x="6" y="6" width="14" height="9" rx="1.5" fill="#175224"/>
+                <rect x="13" y="1" width="7" height="6" rx="1" fill="#175224"/>
+                <rect x="8" y="2" width="2.2" height="5" fill="#175224"/>
+                <circle cx="9" cy="16" r="3.5" fill="#175224"/>
+                <circle cx="9" cy="16" r="1.4" fill="#faf9ee"/>
+                <circle cx="18" cy="15" r="5" fill="#175224"/>
+                <circle cx="18" cy="15" r="2.1" fill="#faf9ee"/>
+            </g>
+
+            <!-- Feuille extérieure gauche -->
+            <path d="M36 74C52 72 68 80 74 96C56 98 42 88 36 74Z" fill="#4C9D29"/>
+            <!-- Feuille extérieure droite -->
+            <path d="M204 74C188 72 172 80 166 96C184 98 198 88 204 74Z" fill="#4C9D29"/>
+
+            <!-- Lettre A stylisée -->
+            <path d="M111 18C115 12 125 12 129 18L174 102L152 106L120 42L88 106L66 102L111 18Z" fill="url(#letterAGrad)"/>
+
+            <!-- Collines et sillons agricoles au centre du A -->
+            <path d="M62 105C85 78 125 72 178 96C155 118 92 124 62 105Z" fill="#59A82C"/>
+            <path d="M74 108C98 88 134 86 168 103" stroke="#faf9ee" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 115C110 99 138 99 158 111" stroke="#faf9ee" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M78 96C98 81 128 79 154 90" stroke="#faf9ee" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <h1 class="brand-name">
+            <span class="agro">AGRO</span><span class="marche">MARCHÉ</span>
+        </h1>
+
+        <div class="tagline-row">
+            <span class="tagline-line"></span>
+            <span class="tagline-text">Cultiver &bull; Échanger &bull; Prospérer</span>
+            <span class="tagline-line"></span>
+        </div>
+
+        <h2 class="main-title">Choisissez votre compte</h2>
+        <p class="subtitle">Rejoignez notre communauté agricole</p>
+    </header>
+
+    <!-- Les 3 cartes de choix de compte -->
+    <main class="cards-container">
+
+        <!-- Carte 1 : Cultivateur -->
+        <a href="inscription-cultivateur.html" class="account-card">
+            <div class="card-avatar">
+                <!-- Illustration Cultivateur (remplace src par ton image locale si besoin) -->
+                <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="120" height="120" fill="#cbe4a8"/>
+                    <!-- Champs arrière-plan -->
+                    <path d="M0 78 Q40 65 80 78 T120 75 V120 H0 Z" fill="#9bc768"/>
+                    <path d="M0 92 Q60 80 120 95 V120 H0 Z" fill="#7cb048"/>
+                    <!-- Manche et lame de houe -->
+                    <line x1="22" y1="30" x2="72" y2="115" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M12 36 L28 24 L35 34 L18 45 Z" fill="#5a656e"/>
+                    <!-- Chapeau de paille -->
+                    <ellipse cx="64" cy="40" rx="34" ry="10" fill="#d9a14a"/>
+                    <path d="M44 38 C44 20 84 20 84 38 Z" fill="#e6b45c"/>
+                    <rect x="44" y="34" width="40" height="4" fill="#9e5b24"/>
+                    <!-- Tête -->
+                    <circle cx="64" cy="52" r="14" fill="#5c3621"/>
+                    <path d="M56 56 Q64 63 72 56" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Chemise à carreaux verts -->
+                    <path d="M38 120 C38 82 90 82 90 120 Z" fill="#2d6e32"/>
+                    <path d="M45 86 L45 120 M64 82 L64 120 M82 86 L82 120 M40 98 L88 98 M39 110 L89 110" stroke="#1b471f" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="card-body">
+                <div class="card-header-row">
+                    <!-- Icône double pousse verte -->
+                    <svg class="card-role-icon" viewBox="0 0 32 32" fill="none">
+                        <path d="M15 27V15" stroke="#397D22" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M15 19C9 19 5 14 5 8C11 8 15 12 15 19Z" fill="#468D28"/>
+                        <path d="M16 17C22 17 27 12 27 6C21 6 16 10 16 17Z" fill="#5AA332"/>
+                    </svg>
+                    <h3 class="card-title">Cultivateur</h3>
+                </div>
+                <p class="card-desc">
+                    Signalez vos récoltes à maturité et vendez directement vos cultures.
+                </p>
+            </div>
+
+            <div class="card-arrow-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </div>
+        </a>
+
+        <!-- Carte 2 : Commerçant -->
+        <a href="inscription-commercant.html" class="account-card">
+            <div class="card-avatar">
+                <!-- Illustration Commerçant -->
+                <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="120" height="120" fill="#e6f0c8"/>
+                    <!-- Auvent jaune et blanc -->
+                    <path d="M0 0 H120 V26 Q105 36 90 26 Q75 36 60 26 Q45 36 30 26 Q15 36 0 26 Z" fill="#f3b733"/>
+                    <path d="M30 0 H60 V26 Q45 36 30 26 Z M90 0 H120 V26 Q105 36 90 26 Z" fill="#fae29c"/>
+                    <!-- Étals fruits/légumes -->
+                    <rect x="4" y="54" width="32" height="66" rx="4" fill="#b97a45"/>
+                    <circle cx="14" cy="64" r="6" fill="#e03c28"/><circle cx="26" cy="66" r="6" fill="#54a332"/>
+                    <rect x="86" y="56" width="30" height="64" rx="4" fill="#b97a45"/>
+                    <circle cx="96" cy="66" r="6" fill="#f29f24"/><circle cx="108" cy="68" r="6" fill="#f5c936"/>
+                    <!-- Casquette et tête -->
+                    <path d="M46 42 C46 28 74 28 74 42 Z" fill="#9e998a"/>
+                    <rect x="52" y="39" width="28" height="4" rx="2" fill="#7d786b"/>
+                    <circle cx="60" cy="52" r="13" fill="#5c3621"/>
+                    <path d="M53 56 Q60 62 67 56" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- T-shirt blanc et tablier vert -->
+                    <path d="M34 120 C34 80 86 80 86 120 Z" fill="#ffffff"/>
+                    <path d="M44 82 H76 V120 H44 Z" fill="#215e2b"/>
+                </svg>
+            </div>
+
+            <div class="card-body">
+                <div class="card-header-row">
+                    <!-- Icône étal de marché vert -->
+                    <svg class="card-role-icon" viewBox="0 0 32 32" fill="none">
+                        <path d="M5 12L7.5 6H24.5L27 12C27 14.2 25.2 16 23 16C21.3 16 19.9 15 19.3 13.5C18.7 15 17.3 16 15.6 16C13.9 16 12.5 15 11.9 13.5C11.3 15 9.9 16 8.2 16C6.4 16 5 14.2 5 12Z" fill="#3B8324"/>
+                        <path d="M8 17V26H24V17" stroke="#3B8324" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="13" y="20" width="6" height="6" fill="#3B8324"/>
+                    </svg>
+                    <h3 class="card-title">Commerçant</h3>
+                </div>
+                <p class="card-desc">
+                    Achetez les produits des cultivateurs et revendez-les sur le marché.
+                </p>
+            </div>
+
+            <div class="card-arrow-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </div>
+        </a>
+
+        <!-- Carte 3 : Client -->
+        <a href="inscription-client.html" class="account-card">
+            <div class="card-avatar">
+                <!-- Illustration Cliente -->
+                <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="120" height="120" fill="#d9ebb8"/>
+                    <!-- Étal à gauche -->
+                    <rect x="0" y="38" width="28" height="82" fill="#b97a45"/>
+                    <circle cx="10" cy="48" r="6" fill="#e03c28"/><circle cx="20" cy="52" r="6" fill="#54a332"/>
+                    <circle cx="12" cy="72" r="6" fill="#f5a623"/><circle cx="21" cy="76" r="6" fill="#e03c28"/>
+                    <!-- Tresses et visage -->
+                    <path d="M40 44 C38 24 78 24 76 44 L82 82 H34 Z" fill="#2b1810"/>
+                    <circle cx="58" cy="48" r="14" fill="#6b3e26"/>
+                    <circle cx="43" cy="54" r="4" stroke="#f5c936" stroke-width="1.8" fill="none"/>
+                    <path d="M51 53 Q58 59 65 53" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Haut jaune -->
+                    <path d="M32 120 C34 78 82 78 84 120 Z" fill="#f4b731"/>
+                    <!-- Panier de légumes -->
+                    <path d="M30 96 H76 L70 120 H36 Z" fill="#c68642"/>
+                    <circle cx="44" cy="94" r="7" fill="#56a832"/><circle cx="58" cy="93" r="7" fill="#e3422b"/><circle cx="68" cy="95" r="6" fill="#f7d038"/>
+                    <!-- Smartphone en main -->
+                    <rect x="82" y="64" width="15" height="26" rx="3" transform="rotate(14 82 64)" fill="#22282a"/>
+                </svg>
+            </div>
+
+            <div class="card-body">
+                <div class="card-header-row">
+                    <!-- Icône communauté / clients verts -->
+                    <svg class="card-role-icon" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="11" r="4" fill="#3B8324"/>
+                        <path d="M9 24C9 19.8 12.1 17 16 17C19.9 17 23 19.8 23 24H9Z" fill="#3B8324"/>
+                        <circle cx="7.5" cy="13" r="3" fill="#4E9933"/>
+                        <path d="M2.5 24C2.5 20.8 4.7 18.5 7.5 18.5C8.6 18.5 9.6 18.9 10.4 19.5" fill="#4E9933"/>
+                        <circle cx="24.5" cy="13" r="3" fill="#4E9933"/>
+                        <path d="M29.5 24C29.5 20.8 27.3 18.5 24.5 18.5C23.4 18.5 22.4 18.9 21.6 19.5" fill="#4E9933"/>
+                    </svg>
+                    <h3 class="card-title">Client</h3>
+                </div>
+                <p class="card-desc">
+                    Achetez facilement des produits agricoles frais et de qualité.
+                </p>
+            </div>
+
+            <div class="card-arrow-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </div>
+        </a>
+
+    </main>
+
+    <!-- Pied de page : Se connecter + Collines vertes avec maisonnettes -->
+    <footer class="footer-section">
+        <div class="login-prompt">
+            <span>Déjà un compte ?</span>
+            <a href="connexion.html">Se connecter</a>
+        </div>
+
+        <svg class="landscape-svg" viewBox="0 0 430 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Colline arrière claire -->
+            <path d="M0 35C75 18 145 48 235 42C315 36 375 24 430 32V90H0V35Z" fill="#a7cf63"/>
+            <!-- Colline intermédiaire droite -->
+            <path d="M150 56C235 38 335 28 430 38V90H150V56Z" fill="#6fb336"/>
+            <!-- Grande colline gauche -->
+            <path d="M0 40C95 36 175 56 265 78L0 90V40Z" fill="#5da62d"/>
+            <!-- Sillons sur la colline gauche -->
+            <path d="M0 54C75 52 140 66 205 86" stroke="#7bc244" stroke-width="3" fill="none"/>
+            <path d="M0 68C60 66 110 76 155 90" stroke="#478b20" stroke-width="4" fill="none"/>
+            <!-- Sillons sur la colline droite -->
+            <path d="M180 76C255 56 340 46 430 52" stroke="#89c949" stroke-width="2.5" fill="none"/>
+            <path d="M235 86C305 68 370 60 430 64" stroke="#539726" stroke-width="3" fill="none"/>
+
+            <!-- Deux petites maisons sur la colline droite -->
+            <g fill="#2b6b22">
+                <!-- Maison 1 -->
+                <path d="M300 37L309 29L318 37V46H300V37Z"/>
+                <rect x="307" y="40" width="4" height="6" fill="#a7cf63"/>
+                <!-- Maison 2 -->
+                <path d="M322 39L329 33L336 39V46H322V39Z"/>
+                <rect x="327" y="41" width="3" height="5" fill="#a7cf63"/>
+            </g>
+
+            <!-- Arbre à droite -->
+            <g>
+                <rect x="366" y="26" width="4" height="16" fill="#3a6b24"/>
+                <circle cx="368" cy="18" r="11" fill="#4f9928"/>
+                <circle cx="360" cy="22" r="8" fill="#5da832"/>
+                <circle cx="376" cy="22" r="8" fill="#438720"/>
+            </g>
+        </svg>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - AgroMarché</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #eef1ed;
+            color: #122b1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-screen {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 500px) {
+            .app-screen {
+                min-height: 890px;
+                border-radius: 38px;
+                margin: 20px;
+            }
+        }
+
+        /* Bouton retour discret */
+        .back-link {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 15;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            color: #14532d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease;
+        }
+
+        .back-link:hover {
+            transform: scale(1.06);
+        }
+
+        /* Section haute : Logo + Champ cultivé découpé en vague */
+        .hero-top {
+            position: relative;
+            width: 100%;
+            height: 325px;
+            padding-top: 28px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Forme organique vert très pâle en haut à droite */
+        .top-right-blob {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 185px;
+            height: 140px;
+            background: #e5f1e2;
+            border-bottom-left-radius: 120px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Feuille flottante en haut à gauche */
+        .top-left-leaf {
+            position: absolute;
+            top: 48px;
+            left: -6px;
+            width: 54px;
+            transform: rotate(-18deg);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .logo-header {
+            position: relative;
+            z-index: 4;
+            padding: 0 20px;
+        }
+
+        .logo-svg {
+            width: 132px;
+            height: auto;
+            margin: 0 auto 2px;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 3px;
+        }
+
+        .brand-title .agro {
+            color: #14532d;
+        }
+
+        .brand-title .marche {
+            color: #65b32e;
+        }
+
+        .tagline {
+            font-size: 12.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #1c4a2b;
+        }
+
+        /* Photo du champ agricole à droite et en bas du logo */
+        .field-photo-wrapper {
+            position: absolute;
+            inset: 65px 0 0 0;
+            z-index: 2;
+        }
+
+        .field-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        /* Dégradé blanc en haut et à gauche pour fondre le logo dans le paysage */
+        .field-fade-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 38% 22%, #ffffff 34%, rgba(255, 255, 255, 0.82) 52%, rgba(255, 255, 255, 0) 76%);
+        }
+
+        /* Vague blanche découpant le bas du champ */
+        .hero-wave-cut {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 115px;
+            z-index: 3;
+            display: block;
+        }
+
+        /* Section centrale : Formulaire de connexion */
+        .main-content {
+            padding: 0 24px;
+            margin-top: -32px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #111814;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .wave-emoji {
+            font-size: 24px;
+        }
+
+        .welcome-subtitle {
+            font-size: 14px;
+            font-weight: 500;
+            color: #3f4f44;
+            margin-bottom: 18px;
+        }
+
+        .message-box {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 19px;
+            height: 19px;
+            color: #184d29;
+            pointer-events: none;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 49px;
+            background: #ffffff;
+            border: 1.4px solid #dfe7de;
+            border-radius: 14px;
+            padding: 0 44px 0 45px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: #15301f;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-field:focus {
+            border-color: #1d6b37;
+            box-shadow: 0 0 0 3px rgba(29, 107, 55, 0.12);
+        }
+
+        .input-field::placeholder {
+            color: #859188;
+            font-weight: 400;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #4f5c53;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        /* Ligne Se souvenir de moi / Mot de passe oublié */
+        .options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 2px 18px;
+            font-size: 12.5px;
+        }
+
+        .remember-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #1e2e23;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-label input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 4px;
+            border: 1.6px solid #165529;
+            background-color: #ffffff;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .remember-label input:checked {
+            background-color: #165529;
+        }
+
+        .remember-label input:checked::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .forgot-link {
+            color: #217835;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Bouton Se connecter -> */
+        .btn-submit {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #1b6835 0%, #124a24 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(18, 74, 36, 0.24);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Séparateur "Ou continuer avec" */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #46544b;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #e4eae3;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .social-btn {
+            height: 45px;
+            background: #ffffff;
+            border: 1.3px solid #e2e8e1;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-1px);
+            border-color: #b5c8b6;
+        }
+
+        /* Encart bas : Pas encore de compte ? Créer un compte -> */
+        .footer-area {
+            position: relative;
+            padding: 16px 24px 26px;
+            z-index: 4;
+        }
+
+        .signup-banner {
+            background-color: #e6f2e2;
+            border-radius: 18px;
+            padding: 13px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .signup-banner:hover {
+            background-color: #d9ebd3;
+            transform: translateY(-1px);
+        }
+
+        .sprout-icon {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .signup-banner-text {
+            text-align: center;
+        }
+
+        .signup-question {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1f3325;
+            margin-bottom: 2px;
+        }
+
+        .signup-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #165529;
+        }
+
+        /* Feuilles et courbes vertes dans les coins inférieurs */
+        .bottom-left-decor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 110px;
+            height: 75px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .bottom-right-decor {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 110px;
+            height: 75px;
+            pointer-events: none;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-screen">
+
+    <!-- Bouton retour vers choix-compte.html -->
+    <a href="choix-compte.html" class="back-link" title="Retour" aria-label="Retour">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </a>
+
+    <!-- Haut : Logo + Champ agricole avec découpe en vague -->
+    <header class="hero-top">
+        <div class="top-right-blob"></div>
+
+        <!-- Feuille haut gauche -->
+        <svg class="top-left-leaf" viewBox="0 0 60 40" fill="none">
+            <path d="M2 8C24 2 48 12 58 34C36 38 12 28 2 8Z" fill="#68B832"/>
+            <path d="M6 10C24 16 40 23 55 32" stroke="#368520" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Logo AGROMARCHÉ -->
+        <div class="logo-header">
+            <svg class="logo-svg" viewBox="0 0 220 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="sunGrad3" x1="110" y1="10" x2="110" y2="55" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFB703"/>
+                        <stop offset="100%" stop-color="#F77F00"/>
+                    </linearGradient>
+                    <linearGradient id="cartGrad3" x1="55" y1="50" x2="165" y2="115" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#165529"/>
+                        <stop offset="55%" stop-color="#489C2A"/>
+                        <stop offset="100%" stop-color="#84CC16"/>
+                    </linearGradient>
+                </defs>
+
+                <g stroke="#FBB016" stroke-width="4" stroke-linecap="round">
+                    <line x1="110" y1="5" x2="110" y2="14"/>
+                    <line x1="91" y1="9" x2="94" y2="17"/>
+                    <line x1="129" y1="9" x2="126" y2="17"/>
+                    <line x1="75" y1="19" x2="81" y2="26"/>
+                    <line x1="145" y1="19" x2="139" y2="26"/>
+                    <line x1="65" y1="33" x2="73" y2="38"/>
+                    <line x1="155" y1="33" x2="147" y2="38"/>
+                </g>
+
+                <path d="M82 47C82 31.536 94.536 19 110 19C125.464 19 138 31.536 138 47C125 43 95 43 82 47Z" fill="url(#sunGrad3)"/>
+                <path d="M72 49C92 45 112 55 115 73C95 76 76 66 72 49Z" fill="#165529"/>
+                <path d="M156 38C134 37 116 50 116 69C136 70 153 57 156 38Z" fill="#5CB12B"/>
+                <path d="M44 40H61C65 40 68 43 69 47L81 100C82 104 85 106 89 106H148C152 106 155 104 157 100L171 64C142 63 116 71 96 85L84 92L75 47C73 38 66 32 57 32H44C41.8 32 40 33.8 40 36C40 38.2 41.8 40 44 40Z" fill="url(#cartGrad3)"/>
+                <path d="M106 83C125 73 146 69 167 70L163 79C143 78 124 82 106 91V83Z" fill="#7AC928"/>
+                <path d="M98 96C119 88 140 86 159 88L156 96C137 95 117 97 98 103V96Z" fill="#8CD62E"/>
+                <circle cx="96" cy="123" r="10" stroke="#165529" stroke-width="5.5" fill="#ffffff"/>
+                <circle cx="144" cy="123" r="10" stroke="#165529" stroke-width="5.5" fill="#ffffff"/>
+            </svg>
+
+            <h1 class="brand-title">
+                <span class="agro">AGRO</span><span class="marche">MARCHÉ</span>
+            </h1>
+            <p class="tagline">Achetez &bull; Vendez &bull; Cultivez ensemble</p>
+        </div>
+
+        <!-- Photo du champ cultivé -->
+        <div class="field-photo-wrapper">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Champ cultivé verdoyant">
+            <div class="field-fade-overlay"></div>
+        </div>
+
+        <!-- Découpe blanche en vague au bas du champ -->
+        <svg class="hero-wave-cut" viewBox="0 0 430 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0C55 32 135 28 220 45C305 62 370 88 430 112V120H0V0Z" fill="#ffffff"/>
+        </svg>
+    </header>
+
+    <!-- Corps : Bon retour + Formulaire -->
+    <main class="main-content">
+        <h2 class="welcome-title">
+            <span>Bon retour !</span>
+            <span class="wave-emoji" aria-hidden="true">👋</span>
+        </h2>
+        <p class="welcome-subtitle">Connectez-vous à votre compte</p>
+
+        <div class="message-box" id="messageBox"></div>
+
+        <form id="loginForm">
+            <!-- Adresse e-mail ou numéro de téléphone -->
+            <div class="input-group">
+                <svg class="input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <input
+                    type="text"
+                    id="identifiant"
+                    name="identifiant"
+                    class="input-field"
+                    placeholder="Adresse e-mail ou numéro de téléphone"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="input-group">
+                <svg class="input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                </svg>
+                <input
+                    type="password"
+                    id="motdepasse"
+                    name="motdepasse"
+                    class="input-field"
+                    placeholder="Mot de passe"
+                    autocomplete="current-password"
+                    required
+                >
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Afficher ou masquer le mot de passe"
+                >
+                    <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Se souvenir de moi & Mot de passe oublié -->
+            <div class="options-row">
+                <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" checked>
+                    <span>Se souvenir de moi</span>
+                </label>
+
+                <a href="#" class="forgot-link" id="forgotPassword">Mot de passe oublié ?</a>
+            </div>
+
+            <!-- Bouton Se connecter -> -->
+            <button type="submit" class="btn-submit">
+                <span>Se connecter</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <polyline points="14 6 20 12 14 18"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Ou continuer avec -->
+        <div class="social-divider">Ou continuer avec</div>
+
+        <div class="social-buttons">
+            <!-- Google -->
+            <button type="button" class="social-btn" onclick="socialLogin('Google')" aria-label="Continuer avec Google">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.97 11.97 0 0 0 0 12c0 1.92.46 3.74 1.29 5.38l3.98-3.09z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+            </button>
+
+            <!-- Apple -->
+            <button type="button" class="social-btn" onclick="socialLogin('Apple')" aria-label="Continuer avec Apple">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="#111111">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                </svg>
+            </button>
+
+            <!-- Facebook -->
+            <button type="button" class="social-btn" onclick="socialLogin('Facebook')" aria-label="Continuer avec Facebook">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                    <path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.62 23.1 24 18.1 24 12.07z"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Bas : Encart Créer un compte + Feuilles décoratives -->
+    <footer class="footer-area">
+        <a href="choix-compte.html" class="signup-banner">
+            <!-- Icône pousse verte -->
+            <svg class="sprout-icon" viewBox="0 0 36 36" fill="none">
+                <path d="M18 30V16" stroke="#2D7A22" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M18 20C10 20 5 14 5 7C12 7 18 12 18 20Z" fill="#469628"/>
+                <path d="M18 18C26 18 31 12 31 5C24 5 18 10 18 18Z" fill="#63B330"/>
+                <ellipse cx="18" cy="30" rx="7" ry="2.2" fill="#2D7A22" opacity="0.25"/>
+            </svg>
+
+            <div class="signup-banner-text">
+                <span class="signup-question">Pas encore de compte ?</span>
+                <span class="signup-cta">
+                    <span>Créer un compte</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <polyline points="14 6 20 12 14 18"></polyline>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Décor feuilles bas gauche -->
+        <svg class="bottom-left-decor" viewBox="0 0 110 80" fill="none">
+            <path d="M0 55C32 58 62 68 95 80H0V55Z" fill="#5AA82C"/>
+            <path d="M18 65V32" stroke="#367C1E" stroke-width="2"/>
+            <path d="M18 46C6 44 0 35 2 24C12 26 18 35 18 46Z" fill="#5CB12B"/>
+            <path d="M18 40C30 38 38 29 36 18C26 20 18 29 18 40Z" fill="#489822"/>
+            <path d="M18 56C8 56 2 50 2 42C10 42 16 48 18 56Z" fill="#69BC32"/>
+        </svg>
+
+        <!-- Décor feuilles bas droite -->
+        <svg class="bottom-right-decor" viewBox="0 0 110 80" fill="none">
+            <path d="M110 55C78 58 48 68 15 80H110V55Z" fill="#5AA82C"/>
+            <path d="M92 65V32" stroke="#367C1E" stroke-width="2"/>
+            <path d="M92 46C104 44 110 35 108 24C98 26 92 35 92 46Z" fill="#5CB12B"/>
+            <path d="M92 40C80 38 72 29 74 18C84 20 92 29 92 40Z" fill="#489822"/>
+            <path d="M92 56C102 56 108 50 108 42C100 42 94 48 92 56Z" fill="#69BC32"/>
+        </svg>
+    </footer>
+
+</div>
+
+<script>
+    const passwordInput = document.getElementById('motdepasse');
+    const togglePassword = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const form = document.getElementById('loginForm');
+    const messageBox = document.getElementById('messageBox');
+
+    togglePassword.addEventListener('click', function() {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+
+        eyeIcon.innerHTML = isHidden
+            ? `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`
+            : `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+    });
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        messageBox.style.display = 'block';
+        messageBox.style.background = '#e8f5e9';
+        messageBox.style.color = '#14532d';
+        messageBox.textContent = 'Connexion vérifiée ! Le branchement au serveur sera activé à la prochaine étape.';
+    });
+
+    document.getElementById('forgotPassword').addEventListener('click', function(event) {
+        event.preventDefault();
+        messageBox.style.display = 'block';
+        messageBox.style.background = '#fff5e5';
+        messageBox.style.color = '#8a641c';
+        messageBox.textContent = 'La récupération du mot de passe sera bientôt disponible.';
+    });
+
+    function socialLogin(provider) {
+        messageBox.style.display = 'block';
+        messageBox.style.background = '#f0f7ec';
+        messageBox.style.color = '#14532d';
+        messageBox.textContent = `Connexion avec ${provider} (à relier à votre authentification).`;
+    }
+</script>
+
+</body>
+</html>

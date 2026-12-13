@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Notifications Client</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e9eee8;
+            color: #26352b;
+        }
+
+        button, a {
+            font-family: inherit;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            margin: auto;
+            padding-bottom: 105px;
+            background: #fbfaf5;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* EN-TÊTE */
+
+        header {
+            padding: 24px 20px 25px;
+            background: #174d35;
+            color: white;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .top-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.13);
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+        }
+
+        .header-label {
+            color: #d7e6da;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .header-title {
+            margin-bottom: 7px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .header-description {
+            color: #dce9df;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* STATISTIQUES */
+
+        .notification-summary {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            flex: 1;
+            padding: 12px 10px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .summary-number {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .summary-label {
+            color: #e0eade;
+            font-size: 10px;
+        }
+
+        /* CONTENU */
+
+        main {
+            padding: 20px 16px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .mark-all-btn {
+            border: none;
+            background: transparent;
+            color: #267448;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* FILTRES */
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            margin-bottom: 17px;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+            padding: 9px 14px;
+            border: 1px solid #e3e8df;
+            border-radius: 20px;
+            background: white;
+            color: #68746a;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            border-color: #174d35;
+            background: #174d35;
+            color: white;
+        }
+
+        /* LISTE DES NOTIFICATIONS */
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .day-label {
+            margin: 18px 0 10px;
+            color: #89938a;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .notification-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 12px;
+            border: 1px solid #edf0e9;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .notification-card.unread {
+            border-color: #dcebd8;
+            background: #f0f7ed;
+        }
+
+        .notification-card.hidden {
+            display: none;
+        }
+
+        .notification-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .icon-order {
+            background: #e6f1e7;
+        }
+
+        .icon-message {
+            background: #e8edfa;
+        }
+
+        .icon-promo {
+            background: #fff1d9;
+        }
+
+        .icon-review {
+            background: #f8e9e5;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-title {
+            margin-bottom: 5px;
+            padding-right: 10px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .notification-text {
+            margin-bottom: 7px;
+            color: #707a70;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .notification-time {
+            color: #929b91;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .unread-dot {
+            position: absolute;
+            top: 15px;
+            right: 13px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5a52d;
+        }
+
+        .notification-card.read .unread-dot {
+            display: none;
+        }
+
+        .notification-action {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: #eaf2e8;
+            color: #23633e;
+            text-decoration: none;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        /* ÉTAT VIDE */
+
+        .empty-state {
+            display: none;
+            padding: 45px 15px;
+            border: 1px solid #edf0e9;
+            border-radius: 16px;
+            background: white;
+            text-align: center;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        .empty-icon {
+            margin-bottom: 12px;
+            font-size: 42px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .empty-state p {
+            color: #849084;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 410px;
+            height: 76px;
+            padding: 8px 5px 10px;
+            transform: translateX(-50%);
+            border-top: 1px solid #e9ede6;
+            background: white;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #929b91;
+            text-decoration: none;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .nav-item span:first-child {
+            font-size: 19px;
+        }
+
+        .nav-item.active {
+            color: #1d6842;
+        }
+
+        /* MESSAGE TEMPORAIRE */
+
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            z-index: 50;
+            width: max-content;
+            max-width: 90%;
+            padding: 12px 17px;
+            border-radius: 12px;
+            background: #174d35;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 20px);
+            transition: 0.25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (min-width: 500px) {
+            .app-shell {
+                min-height: calc(100vh - 40px);
+                margin: 20px auto;
+                border-radius: 22px;
+            }
+
+            .bottom-nav {
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header>
+        <div class="top-line">
+            <a href="accueil-client.html" class="back-btn" aria-label="Retour">‹</a>
+            <span class="header-label">AGROMARCHÉ • CLIENT</span>
+            <span style="font-size: 21px;">🔔</span>
+        </div>
+
+        <h1 class="header-title">Notifications</h1>
+
+        <p class="header-description">
+            Retrouvez ici les actualités concernant vos commandes,
+            vos messages et votre compte.
+        </p>
+
+        <div class="notification-summary">
+            <div class="summary-card">
+                <span class="summary-number" id="totalCount">7</span>
+                <span class="summary-label">Notifications</span>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-number" id="unreadCount">4</span>
+                <span class="summary-label">Non lues</span>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-number" id="readCount">3</span>
+                <span class="summary-label">Lues</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="section-heading">
+            <h2>Centre de notifications</h2>
+
+            <button class="mark-all-btn" id="markAllBtn">
+                Tout marquer comme lu
+            </button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="unread">Non lues</button>
+            <button class="filter-btn" data-filter="read">Lues</button>
+        </div>
+
+        <div class="notification-list" id="notificationList">
+
+            <p class="day-label">Aujourd'hui</p>
+
+            <article class="notification-card unread" data-status="unread">
+                <div class="notification-icon icon-order">📦</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Commande en livraison</h3>
+
+                    <p class="notification-text">
+                        Votre commande AGM-2026-0048 est en route.
+                        Consultez son suivi pour connaître son avancement.
+                    </p>
+
+                    <span class="notification-time">Il y a 15 minutes</span>
+                    <br>
+
+                    <a href="suivi-commande.html" class="notification-action">
+                        Suivre ma commande
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification-card unread" data-status="unread">
+                <div class="notification-icon icon-message">💬</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Nouveau message</h3>
+
+                    <p class="notification-text">
+                        Koffi Yao vous a envoyé un message concernant
+                        votre commande de tomates.
+                    </p>
+
+                    <span class="notification-time">Il y a 35 minutes</span>
+                    <br>
+
+                    <a href="messagerie-client.html" class="notification-action">
+                        Lire le message
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification-card unread" data-status="unread">
+                <div class="notification-icon icon-promo">🎁</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Offre spéciale</h3>
+
+                    <p class="notification-text">
+                        Profitez des nouveautés de saison proposées
+                        par nos commerçants partenaires.
+                    </p>
+
+                    <span class="notification-time">Il y a 2 heures</span>
+                    <br>
+
+                    <a href="recherche-produits.html" class="notification-action">
+                        Découvrir les produits
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <p class="day-label">Hier</p>
+
+            <article class="notification-card unread" data-status="unread">
+                <div class="notification-icon icon-order">✅</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Commande confirmée</h3>
+
+                    <p class="notification-text">
+                        Votre commande AGM-2026-0048 a été confirmée
+                        par le commerçant.
+                    </p>
+
+                    <span class="notification-time">Hier à 16:30</span>
+                    <br>
+
+                    <a href="suivi-commande.html" class="notification-action">
+                        Voir la commande
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification-card read" data-status="read">
+                <div class="notification-icon icon-review">⭐</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Évaluez votre vendeur</h3>
+
+                    <p class="notification-text">
+                        Votre commande AGM-2026-0035 est terminée.
+                        Partagez votre expérience avec le vendeur.
+                    </p>
+
+                    <span class="notification-time">Hier à 10:15</span>
+                    <br>
+
+                    <a href="evaluation-vendeur.html" class="notification-action">
+                        Évaluer le vendeur
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <p class="day-label">Plus anciennes</p>
+
+            <article class="notification-card read" data-status="read">
+                <div class="notification-icon icon-message">💬</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Réponse du commerçant</h3>
+
+                    <p class="notification-text">
+                        Sarah M. a répondu à votre demande concernant
+                        la disponibilité des produits.
+                    </p>
+
+                    <span class="notification-time">Il y a 2 jours</span>
+                    <br>
+
+                    <a href="messagerie-client.html" class="notification-action">
+                        Ouvrir la messagerie
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+            <article class="notification-card read" data-status="read">
+                <div class="notification-icon icon-promo">🌱</div>
+
+                <div class="notification-content">
+                    <h3 class="notification-title">Bienvenue sur AgroMarché</h3>
+
+                    <p class="notification-text">
+                        Merci de rejoindre AgroMarché.
+                        Découvrez les produits agricoles près de chez vous.
+                    </p>
+
+                    <span class="notification-time">Il y a 4 jours</span>
+                    <br>
+
+                    <a href="accueil-client.html" class="notification-action">
+                        Découvrir l'accueil
+                    </a>
+                </div>
+
+                <span class="unread-dot"></span>
+            </article>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🔔</div>
+            <h3>Aucune notification</h3>
+            <p>
+                Il n'y a aucune notification dans cette catégorie
+                pour le moment.
+            </p>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="accueil-client.html" class="nav-item">
+            <span>🏠</span>
+            <span>Accueil</span>
+        </a>
+
+        <a href="recherche-produits.html" class="nav-item">
+            <span>🔎</span>
+            <span>Explorer</span>
+        </a>
+
+        <a href="panier.html" class="nav-item">
+            <span>🛒</span>
+            <span>Panier</span>
+        </a>
+
+        <a href="favoris.html" class="nav-item">
+            <span>❤️</span>
+            <span>Favoris</span>
+        </a>
+
+        <a href="profil-client.html" class="nav-item">
+            <span>👤</span>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const cards = [...document.querySelectorAll('.notification-card')];
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const emptyState = document.getElementById('emptyState');
+    const notificationList = document.getElementById('notificationList');
+    const toast = document.getElementById('toast');
+
+    let currentFilter = 'all';
+    let toastTimer;
+
+    // Mettre à jour les compteurs
+    function updateCounters() {
+        const unread = cards.filter(
+            card => card.dataset.status === 'unread'
+        ).length;
+
+        const read = cards.filter(
+            card => card.dataset.status === 'read'
+        ).length;
+
+        document.getElementById('totalCount').textContent = cards.length;
+        document.getElementById('unreadCount').textContent = unread;
+        document.getElementById('readCount').textContent = read;
+    }
+
+    // Afficher les notifications selon le filtre choisi
+    function applyFilter() {
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const status = card.dataset.status;
+            const visible = currentFilter === 'all' || status === currentFilter;
+
+            card.classList.toggle('hidden', !visible);
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        notificationList.style.display = visibleCount ? 'flex' : 'none';
+        emptyState.classList.toggle('show', visibleCount === 0);
+
+        // Masquer les titres de date lorsqu'ils n'ont aucune notification visible
+        document.querySelectorAll('.day-label').forEach(label => {
+            let next = label.nextElementSibling;
+            let hasVisibleCard = false;
+
+            while (next && !next.classList.contains('day-label')) {
+                if (
+                    next.classList.contains('notification-card') &&
+                    !next.classList.contains('hidden')
+                ) {
+                    hasVisibleCard = true;
+                    break;
+                }
+
+                next = next.nextElementSibling;
+            }
+
+            label.style.display = hasVisibleCard ? 'block' : 'none';
+        });
+    }
+
+    // Afficher un message temporaire
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // Marquer une notification comme lue en cliquant dessus
+    cards.forEach(card => {
+        card.addEventListener('click', event => {
+            if (event.target.closest('a')) {
+                return;
+            }
+
+            if (card.dataset.status === 'unread') {
+                card.dataset.status = 'read';
+                card.classList.remove('unread');
+                card.classList.add('read');
+
+                updateCounters();
+                applyFilter();
+            }
+        });
+    });
+
+    // Gérer les filtres
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            currentFilter = button.dataset.filter;
+            applyFilter();
+        });
+    });
+
+    // Marquer toutes les notifications comme lues
+    document.getElementById('markAllBtn').addEventListener('click', () => {
+        cards.forEach(card => {
+            card.dataset.status = 'read';
+            card.classList.remove('unread');
+            card.classList.add('read');
+        });
+
+        updateCounters();
+        applyFilter();
+
+        showToast('Toutes les notifications sont marquées comme lues.');
+    });
+
+    // Initialisation
+    updateCounters();
+    applyFilter();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Profil Client</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #174d35;
+    --green-dark: #103b29;
+    --green-light: #e8f1e9;
+    --yellow: #f2bd43;
+    --cream: #f8f7f0;
+    --text: #26352c;
+    --muted: #89928b;
+    --white: #fff;
+    --border: #eceee7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8ece8;
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 105px;
+    box-shadow: 0 0 25px rgba(0,0,0,.08);
+}
+
+/* HEADER */
+.header {
+    background: var(--green);
+    color: white;
+    padding: 22px 20px 70px;
+    border-radius: 0 0 25px 25px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.back-btn, .header-icon {
+    color: white;
+    font-size: 24px;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.header p {
+    font-size: 12px;
+    color: #dce9df;
+    text-align: center;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background: white;
+    margin: -48px 17px 0;
+    position: relative;
+    border-radius: 20px;
+    padding: 20px 17px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,.06);
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 12px;
+}
+
+.avatar {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #e8f1e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px var(--green-light);
+}
+
+.edit-avatar {
+    position: absolute;
+    right: -2px;
+    bottom: 0;
+    width: 29px;
+    height: 29px;
+    background: var(--yellow);
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.profile-card h1 {
+    font-size: 18px;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+}
+
+.member-since {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
+
+.verified {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.edit-profile-btn {
+    display: block;
+    width: 100%;
+    margin-top: 17px;
+    padding: 12px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    padding: 20px 17px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 5px;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 17px;
+    color: var(--green);
+    margin-bottom: 4px;
+}
+
+.stat-card span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* SECTIONS */
+.section {
+    padding: 5px 17px 15px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.info-card, .menu-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.info-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-content small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.info-content strong {
+    display: block;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.info-arrow {
+    color: #a1aaa1;
+    font-size: 19px;
+}
+
+/* MENU */
+.menu-section {
+    padding: 3px 17px 15px;
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-row:last-child {
+    border-bottom: none;
+}
+
+.menu-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.menu-text {
+    flex: 1;
+}
+
+.menu-text strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.menu-text small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.menu-arrow {
+    color: #9ba49b;
+    font-size: 19px;
+}
+
+.logout-btn {
+    width: calc(100% - 34px);
+    margin: 5px 17px 20px;
+    padding: 13px;
+    border: 1px solid #f0d9d5;
+    background: #fff5f3;
+    color: #c34b42;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 11px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 200;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    height: 76px;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #929b93;
+    font-size: 9px;
+    font-weight: 600;
+    min-width: 55px;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+}
+
+@media (max-width: 410px) {
+    body {
+        background: var(--cream);
+    }
+
+    .app-shell {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="accueil-client.html" class="back-btn">‹</a>
+            <span class="header-title">Mon profil</span>
+            <a href="parametres-client.html" class="header-icon" aria-label="Paramètres">⚙</a>
+        </div>
+
+        <p>Gérez vos informations personnelles.</p>
+    </header>
+
+    <!-- PROFILE CARD -->
+    <section class="profile-card">
+
+        <div class="avatar-wrapper">
+            <div class="avatar" id="avatar">👩🏽</div>
+            <button class="edit-avatar" id="photoBtn" aria-label="Modifier la photo">📷</button>
+        </div>
+
+        <h1 id="profileName">Marie Dupont</h1>
+        <p class="member-since">Membre depuis décembre 2026</p>
+
+        <span class="verified">✓ Compte client</span>
+
+        <button class="edit-profile-btn" id="editProfileBtn">
+            ✏️ Modifier mon profil
+        </button>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🛍️</div>
+            <strong>12</strong>
+            <span>Commandes</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">♥</div>
+            <strong>8</strong>
+            <span>Favoris</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <strong>5</strong>
+            <span>Avis publiés</span>
+        </div>
+
+    </section>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="section">
+
+        <h2 class="section-title">Mes informations</h2>
+
+        <div class="info-card">
+
+            <div class="info-row">
+                <div class="info-icon">📧</div>
+                <div class="info-content">
+                    <small>Adresse e-mail</small>
+                    <strong id="profileEmail">marie.dupont@email.com</strong>
+                </div>
+                <span class="info-arrow">›</span>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon">📱</div>
+                <div class="info-content">
+                    <small>Téléphone</small>
+                    <strong id="profilePhone">+237 6 70 00 00 00</strong>
+                </div>
+                <span class="info-arrow">›</span>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <small>Adresse de livraison</small>
+                    <strong id="profileAddress">Bastos, Yaoundé, Cameroun</strong>
+                </div>
+                <span class="info-arrow">›</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACCOUNT MENU -->
+    <section class="menu-section">
+
+        <h2 class="section-title">Mon activité</h2>
+
+        <div class="menu-card">
+
+            <a href="historique-commandes.html" class="menu-row">
+                <div class="menu-icon">📦</div>
+                <div class="menu-text">
+                    <strong>Mes commandes</strong>
+                    <small>Consulter toutes mes commandes</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+            <a href="favoris.html" class="menu-row">
+                <div class="menu-icon">♥</div>
+                <div class="menu-text">
+                    <strong>Mes favoris</strong>
+                    <small>Retrouver mes produits préférés</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+            <a href="messagerie-client.html" class="menu-row">
+                <div class="menu-icon">💬</div>
+                <div class="menu-text">
+                    <strong>Ma messagerie</strong>
+                    <small>Discuter avec les commerçants</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+            <a href="notifications-client.html" class="menu-row">
+                <div class="menu-icon">🔔</div>
+                <div class="menu-text">
+                    <strong>Mes notifications</strong>
+                    <small>Suivre les nouvelles informations</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SETTINGS MENU -->
+    <section class="menu-section">
+
+        <h2 class="section-title">Compte et assistance</h2>
+
+        <div class="menu-card">
+
+            <a href="parametres-client.html" class="menu-row">
+                <div class="menu-icon">⚙️</div>
+                <div class="menu-text">
+                    <strong>Paramètres</strong>
+                    <small>Sécurité et préférences du compte</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+            <a href="#" class="menu-row" id="helpBtn">
+                <div class="menu-icon">❓</div>
+                <div class="menu-text">
+                    <strong>Aide et assistance</strong>
+                    <small>Obtenir de l'aide sur AgroMarché</small>
+                </div>
+                <span class="menu-arrow">›</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <button class="logout-btn" id="logoutBtn">↪ Se déconnecter</button>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-client.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Accueil</span>
+        </a>
+
+        <a href="recherche-produits.html" class="nav-item">
+            <span class="nav-icon">⌕</span>
+            <span>Explorer</span>
+        </a>
+
+        <a href="panier.html" class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span>Panier</span>
+        </a>
+
+        <a href="favoris.html" class="nav-item">
+            <span class="nav-icon">♥</span>
+            <span>Favoris</span>
+        </a>
+
+        <a href="profil-client.html" class="nav-item active">
+            <span class="nav-icon">♙</span>
+            <span>Profil</span>
+        </a>
+
+    </nav>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// MODIFICATION DU PROFIL
+document.getElementById("editProfileBtn").addEventListener("click", () => {
+
+    const currentName = document.getElementById("profileName").textContent;
+    const currentEmail = document.getElementById("profileEmail").textContent;
+    const currentPhone = document.getElementById("profilePhone").textContent;
+    const currentAddress = document.getElementById("profileAddress").textContent;
+
+    const name = prompt("Votre nom complet :", currentName);
+    if (name === null) return;
+
+    const email = prompt("Votre adresse e-mail :", currentEmail);
+    if (email === null) return;
+
+    const phone = prompt("Votre numéro de téléphone :", currentPhone);
+    if (phone === null) return;
+
+    const address = prompt("Votre adresse de livraison :", currentAddress);
+    if (address === null) return;
+
+    if (!name.trim() || !email.trim() || !phone.trim() || !address.trim()) {
+        showToast("Veuillez remplir toutes les informations.");
+        return;
+    }
+
+    document.getElementById("profileName").textContent = name.trim();
+    document.getElementById("profileEmail").textContent = email.trim();
+    document.getElementById("profilePhone").textContent = phone.trim();
+    document.getElementById("profileAddress").textContent = address.trim();
+
+    showToast("Profil modifié provisoirement avec succès.");
+});
+
+// PHOTO DE PROFIL
+document.getElementById("photoBtn").addEventListener("click", () => {
+    showToast("La modification de la photo sera connectée ultérieurement.");
+});
+
+// AIDE
+document.getElementById("helpBtn").addEventListener("click", (event) => {
+    event.preventDefault();
+    showToast("Le service d'assistance sera bientôt disponible.");
+});
+
+// DÉCONNEXION
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    const confirmation = confirm("Voulez-vous vraiment vous déconnecter ?");
+
+    if (confirmation) {
+        showToast("La déconnexion sera connectée au système d'authentification.");
+    }
+});
+</script>
+
+</body>
+</html>

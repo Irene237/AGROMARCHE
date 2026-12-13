@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paramètres Commerçant - AgroMarché</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #eceae2;
+    color: #183b23;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    background: #f8f7ee;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 95px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+@media (min-width: 480px) {
+    .app-shell {
+        min-height: 880px;
+        border-radius: 30px;
+        margin: 18px 0;
+    }
+}
+
+/* HEADER */
+.top-header {
+    background: linear-gradient(135deg, #165429, #0e3d1c);
+    color: white;
+    padding: 19px 18px 24px;
+    border-radius: 0 0 25px 25px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 21px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f5bd32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand-name span {
+    color: #f4c34a;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    color: #e0ebdc;
+    margin-top: 3px;
+    font-style: italic;
+}
+
+.header-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.header-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+}
+
+.page-heading h1 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #dce9dc;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* CONTENU */
+.main-content {
+    padding: 18px;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: 800;
+    margin: 20px 0 10px;
+    color: #31543a;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+.card {
+    background: #fffef9;
+    border: 1px solid #e8e5d7;
+    border-radius: 17px;
+    padding: 5px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(35,55,25,.04);
+}
+
+/* LIGNES DE PARAMETRES */
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #edf4e7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.setting-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-info strong {
+    display: block;
+    font-size: 10px;
+    color: #294b30;
+    margin-bottom: 4px;
+}
+
+.setting-info small {
+    display: block;
+    color: #879184;
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.setting-action {
+    color: #28723a;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* PROFIL */
+.account-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+}
+
+.account-photo {
+    width: 51px;
+    height: 51px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e2edd9;
+}
+
+.account-info {
+    flex: 1;
+}
+
+.account-info strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.account-info small {
+    color: #819080;
+    font-size: 9px;
+}
+
+.account-badge {
+    background: #e8f3e4;
+    color: #28723a;
+    border-radius: 20px;
+    padding: 5px 8px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+/* INTERRUPTEUR */
+.switch {
+    position: relative;
+    width: 39px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #cbd2c5;
+    border-radius: 20px;
+    transition: .25s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .25s;
+}
+
+.switch input:checked + .slider {
+    background: #27803c;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(17px);
+}
+
+/* SELECTEUR */
+.language-select {
+    border: 1px solid #dfe6d9;
+    background: #f8faf4;
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-family: inherit;
+    font-size: 9px;
+    color: #31543a;
+    outline: none;
+}
+
+/* BOUTONS */
+.action-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 11px;
+    background: #eaf2e4;
+    color: #1b6530;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 5px 0 12px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #f0d5d1;
+    border-radius: 12px;
+    background: #fff3f1;
+    color: #b54135;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.version {
+    text-align: center;
+    color: #9aa395;
+    font-size: 8px;
+    margin: 17px 0 5px;
+}
+
+/* NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    background: #fff;
+    border-top: 1px solid #e6e8df;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 9px 4px 11px;
+    z-index: 30;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #788278;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-item.active {
+    color: #165429;
+    font-weight: 800;
+}
+
+@media (min-width: 480px) {
+    .bottom-nav {
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="header-top">
+
+            <div class="brand">
+                <div class="brand-icon">🌱</div>
+                <div>
+                    <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                    <small>Cultiver • Échanger • Prospérer</small>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="notifications-commercant.html" class="header-btn" aria-label="Notifications">♧</a>
+                <a href="profil-commercant.html" class="header-btn" aria-label="Profil">♙</a>
+            </div>
+
+        </div>
+
+        <div class="page-heading">
+            <h1>Paramètres ⚙️</h1>
+            <p>Gérez votre compte et personnalisez votre expérience.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- COMPTE -->
+        <h2 class="section-title">MON COMPTE</h2>
+
+        <section class="card">
+
+            <div class="account-card">
+                <img
+                    class="account-photo"
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200"
+                    alt="Photo de Koffi Yao"
+                >
+
+                <div class="account-info">
+                    <strong>Koffi Yao</strong>
+                    <small>Commerçant agricole</small>
+                </div>
+
+                <span class="account-badge">Vérifié ✓</span>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">👤</div>
+                <div class="setting-info">
+                    <strong>Informations personnelles</strong>
+                    <small>Nom, téléphone, adresse et photo de profil.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('La modification des informations personnelles sera bientôt disponible.')">›</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">🏪</div>
+                <div class="setting-info">
+                    <strong>Informations commerciales</strong>
+                    <small>Nom de votre activité et informations de vente.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('La modification des informations commerciales sera bientôt disponible.')">›</button>
+            </div>
+
+        </section>
+
+        <!-- SECURITE -->
+        <h2 class="section-title">SÉCURITÉ ET CONFIDENTIALITÉ</h2>
+
+        <section class="card">
+
+            <div class="setting-row">
+                <div class="setting-icon">🔒</div>
+                <div class="setting-info">
+                    <strong>Modifier mon mot de passe</strong>
+                    <small>Protégez votre compte avec un mot de passe sécurisé.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('La modification du mot de passe sera activée avec le système d’authentification sécurisé.')">›</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">🛡️</div>
+                <div class="setting-info">
+                    <strong>Confidentialité</strong>
+                    <small>Gestion de vos informations et de leur visibilité.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('Les options de confidentialité seront bientôt disponibles.')">›</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">📱</div>
+                <div class="setting-info">
+                    <strong>Connexion sécurisée</strong>
+                    <small>Protégez votre session sur cet appareil.</small>
+                </div>
+                <span style="font-size:9px;color:#27803c;font-weight:800;">Activée</span>
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <h2 class="section-title">MES PRÉFÉRENCES</h2>
+
+        <section class="card">
+
+            <div class="setting-row">
+                <div class="setting-icon">🔔</div>
+                <div class="setting-info">
+                    <strong>Notifications</strong>
+                    <small>Recevoir les alertes sur mes commandes et messages.</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="notificationsSwitch" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">📦</div>
+                <div class="setting-info">
+                    <strong>Alertes de stock</strong>
+                    <small>Être averti lorsque mes produits sont presque épuisés.</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="stockSwitch" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">⭐</div>
+                <div class="setting-info">
+                    <strong>Évaluations clients</strong>
+                    <small>Recevoir une alerte après un nouvel avis.</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="reviewsSwitch" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">🌍</div>
+                <div class="setting-info">
+                    <strong>Langue de l'application</strong>
+                    <small>Choisissez votre langue préférée.</small>
+                </div>
+                <select class="language-select" id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+        </section>
+
+        <!-- AIDE -->
+        <h2 class="section-title">AIDE ET ASSISTANCE</h2>
+
+        <section class="card">
+
+            <div class="setting-row">
+                <div class="setting-icon">❓</div>
+                <div class="setting-info">
+                    <strong>Centre d'aide</strong>
+                    <small>Consultez les réponses aux questions fréquentes.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('Le centre d’aide AgroMarché sera bientôt disponible.')">›</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">💬</div>
+                <div class="setting-info">
+                    <strong>Contacter le support</strong>
+                    <small>Besoin d'aide ? Contactez notre équipe.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('Le contact avec le support sera bientôt disponible.')">›</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-icon">ℹ️</div>
+                <div class="setting-info">
+                    <strong>À propos d'AgroMarché</strong>
+                    <small>Découvrez notre application et ses fonctionnalités.</small>
+                </div>
+                <button class="setting-action" onclick="showMessage('AgroMarché : Achetez • Vendez • Cultivez ensemble.')">›</button>
+            </div>
+
+        </section>
+
+        <!-- DECONNEXION -->
+        <h2 class="section-title">SESSION</h2>
+
+        <button class="logout-button" id="logoutButton">
+            ↪ Déconnexion
+        </button>
+
+        <p class="version">AgroMarché • Version prototype 1.0</p>
+
+    </main>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-produits.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 7h18l-2 13H5L3 7z"/>
+                <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span>Produits</span>
+        </a>
+
+        <a href="mes-ventes.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20V10"/>
+                <path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/>
+                <path d="M12 12c4 0 6-3 6-6-3 0-6 3-6 6z"/>
+            </svg>
+            <span>Ventes</span>
+        </a>
+
+        <a href="messagerie-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Messages</span>
+        </a>
+
+        <a href="profil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profil</span>
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+function showMessage(message) {
+    alert(message);
+}
+
+/* Préférences temporaires */
+document.getElementById('notificationsSwitch').addEventListener('change', function() {
+    showMessage(this.checked
+        ? 'Les notifications sont activées.'
+        : 'Les notifications sont désactivées.');
+});
+
+document.getElementById('stockSwitch').addEventListener('change', function() {
+    showMessage(this.checked
+        ? 'Les alertes de stock sont activées.'
+        : 'Les alertes de stock sont désactivées.');
+});
+
+document.getElementById('reviewsSwitch').addEventListener('change', function() {
+    showMessage(this.checked
+        ? 'Les alertes d’évaluations sont activées.'
+        : 'Les alertes d’évaluations sont désactivées.');
+});
+
+document.getElementById('languageSelect').addEventListener('change', function() {
+    showMessage('Langue sélectionnée : ' + this.options[this.selectedIndex].text +
+        '. Le changement complet de langue sera ajouté ultérieurement.');
+});
+
+/* Déconnexion temporaire */
+document.getElementById('logoutButton').addEventListener('click', function() {
+    const confirmation = confirm('Voulez-vous vraiment vous déconnecter de votre compte commerçant ?');
+
+    if (confirmation) {
+        alert('La déconnexion réelle sera activée lorsque le système d’authentification sera connecté à l’API C++.');
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajouter un produit - AgroMarché</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #eceae2;
+    color: #15351e;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #faf8ec 0%, #f5f3e4 100%);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 95px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+@media (min-width: 480px) {
+    .app-shell {
+        min-height: 880px;
+        border-radius: 36px;
+        margin: 18px 0;
+    }
+}
+
+/* EN-TÊTE */
+.top-header {
+    padding: 19px 18px 20px;
+    background: linear-gradient(135deg, #165429, #0e3d1c);
+    color: white;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 6px 16px rgba(14,61,28,.16);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #f5bd32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.brand-name span {
+    color: #f4c34a;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    margin-top: 3px;
+    color: #e0ebdc;
+    font-style: italic;
+}
+
+.back-btn {
+    width: 37px;
+    height: 37px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.page-heading h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #dce9dc;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* CONTENU */
+.main-content {
+    padding: 19px 18px;
+}
+
+.form-section {
+    background: #fffef8;
+    border: 1px solid #e5e2cf;
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(35,55,25,.04);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.section-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #e7f1df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.section-title h2 {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.section-title p {
+    font-size: 9px;
+    color: #829080;
+    margin-top: 3px;
+}
+
+/* PHOTO */
+.photo-upload {
+    width: 100%;
+    min-height: 150px;
+    border: 2px dashed #b8cbb0;
+    border-radius: 15px;
+    background: #f5f8ef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.photo-upload input {
+    display: none;
+}
+
+.upload-icon {
+    font-size: 31px;
+    margin-bottom: 8px;
+}
+
+.photo-upload strong {
+    font-size: 11px;
+    color: #245d30;
+}
+
+.photo-upload small {
+    font-size: 9px;
+    color: #849080;
+    margin-top: 5px;
+}
+
+.photo-upload img {
+    display: none;
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-hint {
+    font-size: 9px;
+    color: #839080;
+    margin-top: 9px;
+}
+
+/* CHAMPS */
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #344b37;
+    margin-bottom: 7px;
+}
+
+.required {
+    color: #d43c30;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #e0e2d5;
+    border-radius: 11px;
+    background: #fff;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #263d2b;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #4c9b49;
+    box-shadow: 0 0 0 3px rgba(76,155,73,.1);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #a2aa9f;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.input-with-unit {
+    position: relative;
+}
+
+.input-with-unit input {
+    padding-right: 55px;
+}
+
+.input-unit {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    color: #748073;
+    pointer-events: none;
+}
+
+/* MARGE */
+.margin-box {
+    background: #eaf3e4;
+    border: 1px solid #d2e3c9;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.margin-box p {
+    font-size: 9px;
+    color: #567058;
+    margin-bottom: 5px;
+}
+
+.margin-box strong {
+    font-size: 16px;
+    color: #1b7134;
+}
+
+.margin-box small {
+    display: block;
+    color: #718071;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+/* PROVENANCE */
+.info-note {
+    background: #fff6dd;
+    border: 1px solid #f1e2b7;
+    padding: 11px;
+    border-radius: 11px;
+    color: #806326;
+    font-size: 9px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* BOUTONS */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.submit-btn, .cancel-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.submit-btn {
+    border: none;
+    background: linear-gradient(135deg, #1c7134, #145026);
+    color: white;
+    box-shadow: 0 5px 12px rgba(20,80,38,.18);
+}
+
+.cancel-btn {
+    border: 1px solid #dce0d4;
+    background: #fffef8;
+    color: #59685b;
+}
+
+/* NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    background: #fff;
+    border-top: 1px solid #e6e8df;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 9px 4px 11px;
+    z-index: 30;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #788278;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-item.active {
+    color: #165429;
+    font-weight: 800;
+}
+
+@media (min-width: 480px) {
+    .bottom-nav {
+        border-bottom-left-radius: 36px;
+        border-bottom-right-radius: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header class="top-header">
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-icon">🌱</div>
+                <div>
+                    <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                    <small>Cultiver • Échanger • Prospérer</small>
+                </div>
+            </div>
+
+            <a href="mes-produits.html" class="back-btn" aria-label="Retour">‹</a>
+        </div>
+
+        <div class="page-heading">
+            <h1>Ajouter un produit 📦</h1>
+            <p>Complétez les informations pour mettre votre produit en vente.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <form id="productForm">
+
+            <!-- PHOTO -->
+            <section class="form-section">
+                <div class="section-title">
+                    <div class="section-icon">📸</div>
+                    <div>
+                        <h2>Photo du produit</h2>
+                        <p>Ajoutez une belle image de votre produit.</p>
+                    </div>
+                </div>
+
+                <label class="photo-upload" for="productPhoto">
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">🖼️</div>
+                        <strong>Ajouter une photo</strong>
+                        <small>Appuyez pour choisir une image</small>
+                    </div>
+
+                    <img id="photoPreview" alt="Aperçu du produit">
+                    <input type="file" id="productPhoto" accept="image/*">
+                </label>
+
+                <p class="photo-hint">Formats acceptés : JPG, PNG. Taille maximale : 5 Mo.</p>
+            </section>
+
+            <!-- INFORMATIONS -->
+            <section class="form-section">
+                <div class="section-title">
+                    <div class="section-icon">🌽</div>
+                    <div>
+                        <h2>Informations du produit</h2>
+                        <p>Présentez le produit que vous souhaitez vendre.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="productName">Nom du produit <span class="required">*</span></label>
+                    <input type="text" id="productName" placeholder="Ex. : Tomates fraîches" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Catégorie <span class="required">*</span></label>
+                    <select id="category" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="legumes">Légumes</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="cereales">Céréales</option>
+                        <option value="tubercules">Tubercules</option>
+                        <option value="legumineuses">Légumineuses</option>
+                        <option value="autres">Autres produits agricoles</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" placeholder="Décrivez la qualité, la fraîcheur et les caractéristiques du produit..." required></textarea>
+                </div>
+            </section>
+
+            <!-- PRIX ET STOCK -->
+            <section class="form-section">
+                <div class="section-title">
+                    <div class="section-icon">💰</div>
+                    <div>
+                        <h2>Prix et disponibilité</h2>
+                        <p>Définissez votre prix de vente et votre stock.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchasePrice">Prix d'achat <span class="required">*</span></label>
+                    <div class="input-with-unit">
+                        <input type="number" id="purchasePrice" min="0" placeholder="Ex. : 700" required>
+                        <span class="input-unit">FCFA</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sellingPrice">Prix de vente <span class="required">*</span></label>
+                    <div class="input-with-unit">
+                        <input type="number" id="sellingPrice" min="1" placeholder="Ex. : 1000" required>
+                        <span class="input-unit">FCFA</span>
+                    </div>
+                </div>
+
+                <div class="margin-box">
+                    <p>Marge brute estimée par unité</p>
+                    <strong id="marginValue">0 FCFA</strong>
+                    <small>Cette estimation ne tient pas compte des frais de transport et autres charges.</small>
+                </div>
+
+                <div class="form-row" style="margin-top:15px">
+                    <div class="form-group">
+                        <label for="quantity">Quantité <span class="required">*</span></label>
+                        <input type="number" id="quantity" min="1" placeholder="Ex. : 100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unit">Unité <span class="required">*</span></label>
+                        <select id="unit" required>
+                            <option value="">Unité</option>
+                            <option value="kg">Kilogramme</option>
+                            <option value="sac">Sac</option>
+                            <option value="tas">Tas</option>
+                            <option value="piece">Pièce</option>
+                            <option value="litre">Litre</option>
+                            <option value="caisse">Caisse</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROVENANCE -->
+            <section class="form-section">
+                <div class="section-title">
+                    <div class="section-icon">📍</div>
+                    <div>
+                        <h2>Provenance et localisation</h2>
+                        <p>Indiquez l'origine du produit.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="supplier">Cultivateur ou fournisseur</label>
+                    <input type="text" id="supplier" placeholder="Nom du cultivateur ou fournisseur">
+                </div>
+
+                <div class="form-group">
+                    <label for="origin">Lieu de provenance</label>
+                    <input type="text" id="origin" placeholder="Ex. : Bafia, Centre">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Lieu de vente ou de stockage</label>
+                    <input type="text" id="location" placeholder="Ex. : Yaoundé, marché Mokolo">
+                </div>
+
+                <div class="info-note">
+                    💡 Les informations sur la provenance permettent aux clients de mieux connaître l'origine des produits proposés.
+                </div>
+            </section>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Publier le produit →</button>
+                <a href="mes-produits.html" class="cancel-btn">Annuler</a>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-produits.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 7h18l-2 13H5L3 7z"/>
+                <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span>Produits</span>
+        </a>
+
+        <a href="mes-ventes.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20V10"/>
+                <path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/>
+                <path d="M12 12c4 0 6-3 6-6-3 0-6 3-6 6z"/>
+            </svg>
+            <span>Ventes</span>
+        </a>
+
+        <a href="messagerie-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Messages</span>
+        </a>
+
+        <a href="profil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profil</span>
+        </a>
+
+    </nav>
+</div>
+
+<script>
+// APERÇU DE LA PHOTO
+const photoInput = document.getElementById('productPhoto');
+const photoPreview = document.getElementById('photoPreview');
+const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+
+photoInput.addEventListener('change', function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Veuillez sélectionner une image valide.');
+        this.value = '';
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('La photo ne doit pas dépasser 5 Mo.');
+        this.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        photoPreview.src = event.target.result;
+        photoPreview.style.display = 'block';
+        uploadPlaceholder.style.display = 'none';
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// CALCUL DE LA MARGE
+const purchasePrice = document.getElementById('purchasePrice');
+const sellingPrice = document.getElementById('sellingPrice');
+const marginValue = document.getElementById('marginValue');
+
+function calculateMargin() {
+    const purchase = Number(purchasePrice.value) || 0;
+    const selling = Number(sellingPrice.value) || 0;
+    const margin = selling - purchase;
+
+    marginValue.textContent = margin.toLocaleString('fr-FR') + ' FCFA';
+    marginValue.style.color = margin < 0 ? '#c0392b' : '#1b7134';
+}
+
+purchasePrice.addEventListener('input', calculateMargin);
+sellingPrice.addEventListener('input', calculateMargin);
+
+// VALIDATION DU FORMULAIRE
+document.getElementById('productForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const purchase = Number(purchasePrice.value);
+    const selling = Number(sellingPrice.value);
+    const quantity = Number(document.getElementById('quantity').value);
+
+    if (selling <= purchase) {
+        alert('Le prix de vente doit être supérieur au prix d’achat.');
+        sellingPrice.focus();
+        return;
+    }
+
+    if (quantity <= 0) {
+        alert('La quantité doit être supérieure à zéro.');
+        document.getElementById('quantity').focus();
+        return;
+    }
+
+    alert(
+        'Produit prêt à être publié !\n\n' +
+        'Nom : ' + document.getElementById('productName').value +
+        '\nPrix de vente : ' + selling.toLocaleString('fr-FR') + ' FCFA' +
+        '\nQuantité : ' + quantity +
+        '\n\nEnregistrement réel disponible après connexion à l’API C++ et MariaDB.'
+    );
+});
+</script>
+
+</body>
+</html>

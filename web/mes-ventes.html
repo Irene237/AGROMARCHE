@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes ventes - AgroMarché</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Montserrat',Arial,sans-serif;
+    background:#eceae2;
+    color:#15351e;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+}
+
+.app-shell{
+    width:100%;
+    max-width:410px;
+    min-height:100vh;
+    background:#f8f7ee;
+    position:relative;
+    overflow-x:hidden;
+    padding-bottom:95px;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+@media(min-width:480px){
+    .app-shell{
+        min-height:880px;
+        border-radius:30px;
+        margin:18px 0;
+    }
+}
+
+/* HEADER */
+.top-header{
+    background:linear-gradient(135deg,#165429,#0e3d1c);
+    color:white;
+    padding:20px 18px 23px;
+    border-radius:0 0 25px 25px;
+    box-shadow:0 6px 16px rgba(14,61,28,.15);
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#f5bd32;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.brand-name{
+    font-size:17px;
+    font-weight:800;
+}
+
+.brand-name span{color:#f4c34a}
+
+.brand small{
+    display:block;
+    font-size:8px;
+    margin-top:3px;
+    color:#e0ebdc;
+    font-style:italic;
+}
+
+.header-actions{
+    display:flex;
+    gap:9px;
+}
+
+.header-btn{
+    width:36px;
+    height:36px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    position:relative;
+}
+
+.notification-dot{
+    position:absolute;
+    width:7px;
+    height:7px;
+    background:#f5bd32;
+    border-radius:50%;
+    top:5px;
+    right:5px;
+}
+
+.page-heading h1{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.page-heading p{
+    font-size:10px;
+    color:#dce9dc;
+    line-height:1.5;
+}
+
+/* CONTENU */
+.main-content{padding:18px 16px}
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-size:13px;
+    font-weight:800;
+}
+
+.section-heading span{
+    font-size:9px;
+    color:#849080;
+}
+
+/* STATISTIQUES */
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-bottom:20px;
+}
+
+.stat-card{
+    background:#fffef8;
+    border:1px solid #e8e6d9;
+    border-radius:14px;
+    padding:13px 8px;
+    text-align:center;
+}
+
+.stat-icon{
+    font-size:19px;
+    margin-bottom:7px;
+}
+
+.stat-number{
+    font-size:19px;
+    font-weight:800;
+    color:#19552b;
+}
+
+.stat-label{
+    font-size:8px;
+    color:#7c897b;
+    margin-top:4px;
+    line-height:1.4;
+}
+
+/* RECHERCHE */
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:white;
+    border:1px solid #e3e5da;
+    border-radius:12px;
+    padding:0 12px;
+    margin-bottom:13px;
+}
+
+.search-box span{font-size:16px;color:#7b897b}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    padding:13px 0;
+    font-family:inherit;
+    font-size:10px;
+    background:transparent;
+    color:#263d2b;
+}
+
+/* FILTRES */
+.filters{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding-bottom:7px;
+    margin-bottom:15px;
+    scrollbar-width:none;
+}
+
+.filters::-webkit-scrollbar{display:none}
+
+.filter-btn{
+    flex-shrink:0;
+    border:1px solid #dfe4d8;
+    background:white;
+    color:#657465;
+    border-radius:20px;
+    padding:8px 12px;
+    font-family:inherit;
+    font-size:9px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.filter-btn.active{
+    background:#19552b;
+    color:white;
+    border-color:#19552b;
+}
+
+/* COMMANDES */
+.order-card{
+    background:#fffef8;
+    border:1px solid #e7e6da;
+    border-radius:16px;
+    padding:13px;
+    margin-bottom:12px;
+    box-shadow:0 3px 9px rgba(35,55,25,.035);
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.order-reference{
+    font-size:10px;
+    font-weight:800;
+    color:#294b30;
+}
+
+.order-date{
+    font-size:8px;
+    color:#879184;
+    margin-top:4px;
+}
+
+.status{
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.status.pending{background:#fff1d3;color:#9b6a0b}
+.status.preparing{background:#e5efff;color:#3564a0}
+.status.ready{background:#e8e4ff;color:#6551a1}
+.status.delivered{background:#e1f2e3;color:#28713b}
+.status.cancelled{background:#fce5e2;color:#b34237}
+
+.customer{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding-bottom:11px;
+    border-bottom:1px solid #efeee5;
+}
+
+.customer-avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#e9f0df;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:16px;
+}
+
+.customer-info strong{
+    display:block;
+    font-size:10px;
+    color:#304b34;
+}
+
+.customer-info small{
+    display:block;
+    font-size:8px;
+    color:#879184;
+    margin-top:3px;
+}
+
+.order-products{
+    padding:11px 0;
+}
+
+.product-line{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.product-line:last-child{margin-bottom:0}
+
+.product-name{
+    font-size:9px;
+    color:#536453;
+}
+
+.product-quantity{
+    font-size:8px;
+    color:#879184;
+    margin-top:3px;
+}
+
+.product-price{
+    font-size:9px;
+    font-weight:800;
+    color:#294b30;
+    white-space:nowrap;
+}
+
+.order-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed #e4e5d9;
+    padding-top:11px;
+    margin-bottom:11px;
+}
+
+.order-total span{
+    font-size:9px;
+    color:#718071;
+}
+
+.order-total strong{
+    font-size:13px;
+    color:#19552b;
+    font-weight:800;
+}
+
+.order-actions{
+    display:flex;
+    gap:8px;
+}
+
+.detail-btn,.status-btn{
+    flex:1;
+    border-radius:10px;
+    padding:10px 5px;
+    font-family:inherit;
+    font-size:9px;
+    font-weight:800;
+    cursor:pointer;
+    text-align:center;
+}
+
+.detail-btn{
+    background:white;
+    border:1px solid #dce3d7;
+    color:#315b38;
+}
+
+.status-btn{
+    background:#19552b;
+    border:1px solid #19552b;
+    color:white;
+}
+
+.empty-state{
+    display:none;
+    text-align:center;
+    padding:35px 15px;
+    background:#fffef8;
+    border-radius:15px;
+    border:1px solid #e7e6da;
+}
+
+.empty-state div{font-size:35px;margin-bottom:10px}
+.empty-state strong{font-size:12px}
+.empty-state p{font-size:9px;color:#879184;margin-top:6px}
+
+/* MODALE */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(10,30,15,.55);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.modal-overlay.show{display:flex}
+
+.modal{
+    width:100%;
+    max-width:370px;
+    background:#fffef8;
+    border-radius:18px;
+    padding:19px;
+    max-height:85vh;
+    overflow-y:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.modal-header h3{font-size:14px}
+
+.close-modal{
+    border:none;
+    background:#edf1e8;
+    width:29px;
+    height:29px;
+    border-radius:50%;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.modal-content{
+    font-size:10px;
+    line-height:1.8;
+    color:#526252;
+}
+
+.modal-content strong{color:#244b2d}
+
+.modal-select{
+    width:100%;
+    padding:11px;
+    border:1px solid #dce3d7;
+    border-radius:10px;
+    background:white;
+    font-family:inherit;
+    font-size:10px;
+    margin-top:12px;
+}
+
+.save-status{
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:#19552b;
+    color:white;
+    padding:12px;
+    margin-top:10px;
+    font-family:inherit;
+    font-size:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* NAVIGATION */
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:410px;
+    background:white;
+    border-top:1px solid #e6e8df;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    padding:9px 4px 11px;
+    z-index:30;
+    box-shadow:0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item{
+    text-decoration:none;
+    color:#788278;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    font-size:9px;
+    font-weight:600;
+}
+
+.nav-item svg{width:21px;height:21px}
+.nav-item.active{color:#165429;font-weight:800}
+
+@media(min-width:480px){
+    .bottom-nav{
+        border-bottom-left-radius:30px;
+        border-bottom-right-radius:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app-shell">
+
+<header class="top-header">
+    <div class="header-top">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                <small>Cultiver • Échanger • Prospérer</small>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="notifications-commercant.html" class="header-btn" aria-label="Notifications">
+                ♧
+                <span class="notification-dot"></span>
+            </a>
+            <a href="accueil-commercant.html" class="header-btn" aria-label="Accueil">⌂</a>
+        </div>
+    </div>
+
+    <div class="page-heading">
+        <h1>Mes ventes 🛍️</h1>
+        <p>Suivez vos commandes et gérez les achats de vos clients.</p>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <div class="section-heading">
+        <h2>Vue d'ensemble</h2>
+        <span>Activité commerciale</span>
+    </div>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-number" id="totalOrders">06</div>
+            <div class="stat-label">Commandes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-number" id="pendingOrders">02</div>
+            <div class="stat-label">À traiter</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number" id="deliveredOrders">02</div>
+            <div class="stat-label">Livrées</div>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <h2>Liste des commandes</h2>
+        <span id="resultCount">6 commandes</span>
+    </div>
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput" placeholder="Rechercher une commande ou un client...">
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Toutes</button>
+        <button class="filter-btn" data-filter="pending">À confirmer</button>
+        <button class="filter-btn" data-filter="preparing">En préparation</button>
+        <button class="filter-btn" data-filter="ready">Prêtes</button>
+        <button class="filter-btn" data-filter="delivered">Livrées</button>
+        <button class="filter-btn" data-filter="cancelled">Annulées</button>
+    </div>
+
+    <div id="ordersList">
+
+        <article class="order-card" data-status="pending" data-search="CMD001 marie essi tomates fraîches">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-001</div>
+                    <div class="order-date">13 décembre 2026 • 09:35</div>
+                </div>
+                <span class="status pending">À confirmer</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👩🏽</div>
+                <div class="customer-info">
+                    <strong>Marie Essi</strong>
+                    <small>📍 Yaoundé, Bastos</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🍅 Tomates fraîches</div>
+                        <div class="product-quantity">10 kg × 1 000 FCFA</div>
+                    </div>
+                    <div class="product-price">10 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>10 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+        <article class="order-card" data-status="preparing" data-search="CMD002 paul ngono maïs">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-002</div>
+                    <div class="order-date">12 décembre 2026 • 15:20</div>
+                </div>
+                <span class="status preparing">En préparation</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👨🏿</div>
+                <div class="customer-info">
+                    <strong>Paul Ngono</strong>
+                    <small>📍 Yaoundé, Mvan</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🌽 Maïs jaune</div>
+                        <div class="product-quantity">2 sacs × 15 000 FCFA</div>
+                    </div>
+                    <div class="product-price">30 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>30 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+        <article class="order-card" data-status="ready" data-search="CMD003 alice mbarga pommes de terre">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-003</div>
+                    <div class="order-date">12 décembre 2026 • 11:10</div>
+                </div>
+                <span class="status ready">Prête à livrer</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👩🏾</div>
+                <div class="customer-info">
+                    <strong>Alice Mbarga</strong>
+                    <small>📍 Yaoundé, Essos</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🥔 Pommes de terre</div>
+                        <div class="product-quantity">15 kg × 800 FCFA</div>
+                    </div>
+                    <div class="product-price">12 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>12 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+        <article class="order-card" data-status="delivered" data-search="CMD004 jean pierre manguier bananes">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-004</div>
+                    <div class="order-date">11 décembre 2026 • 14:00</div>
+                </div>
+                <span class="status delivered">Livrée</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👨🏽</div>
+                <div class="customer-info">
+                    <strong>Jean-Pierre Manguier</strong>
+                    <small>📍 Yaoundé, Nlongkak</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🍌 Bananes plantains</div>
+                        <div class="product-quantity">1 régime × 8 000 FCFA</div>
+                    </div>
+                    <div class="product-price">8 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>8 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+        <article class="order-card" data-status="delivered" data-search="CMD005 sarah ebong légumes">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-005</div>
+                    <div class="order-date">10 décembre 2026 • 10:25</div>
+                </div>
+                <span class="status delivered">Livrée</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👩🏿</div>
+                <div class="customer-info">
+                    <strong>Sarah Ebong</strong>
+                    <small>📍 Yaoundé, Odza</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🥬 Légumes frais</div>
+                        <div class="product-quantity">5 bottes × 1 000 FCFA</div>
+                    </div>
+                    <div class="product-price">5 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>5 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+        <article class="order-card" data-status="cancelled" data-search="CMD006 david eto maïs">
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">Commande #CMD-006</div>
+                    <div class="order-date">09 décembre 2026 • 16:45</div>
+                </div>
+                <span class="status cancelled">Annulée</span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👨🏾</div>
+                <div class="customer-info">
+                    <strong>David Eto</strong>
+                    <small>📍 Yaoundé, Nsam</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                <div class="product-line">
+                    <div>
+                        <div class="product-name">🌽 Maïs blanc</div>
+                        <div class="product-quantity">1 sac × 14 000 FCFA</div>
+                    </div>
+                    <div class="product-price">14 000 FCFA</div>
+                </div>
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>14 000 FCFA</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
+                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <div>📭</div>
+        <strong>Aucune commande trouvée</strong>
+        <p>Essayez de modifier votre recherche ou votre filtre.</p>
+    </div>
+
+</main>
+
+<!-- FENÊTRE DE DÉTAILS ET DE MODIFICATION -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Détails de la commande</h3>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="modal-content" id="modalContent"></div>
+
+        <div id="statusEditor" style="display:none">
+            <select class="modal-select" id="newStatus">
+                <option value="pending">À confirmer</option>
+                <option value="preparing">En préparation</option>
+                <option value="ready">Prête à livrer</option>
+                <option value="delivered">Livrée</option>
+                <option value="cancelled">Annulée</option>
+            </select>
+            <button class="save-status" onclick="saveStatus()">Enregistrer le statut</button>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="accueil-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>
+        </svg>
+        <span>Accueil</span>
+    </a>
+
+    <a href="mes-produits.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 7h18l-2 13H5L3 7z"/>
+            <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <span>Produits</span>
+    </a>
+
+    <a href="mes-ventes.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 3v18h18"/>
+            <path d="M7 14l4-4 3 3 6-7"/>
+        </svg>
+        <span>Ventes</span>
+    </a>
+
+    <a href="messagerie-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Messages</span>
+    </a>
+
+    <a href="profil-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+    </a>
+</nav>
+
+</div>
+
+<script>
+let selectedOrder = null;
+
+const statusInfo = {
+    pending: {label:"À confirmer", className:"pending"},
+    preparing: {label:"En préparation", className:"preparing"},
+    ready: {label:"Prête à livrer", className:"ready"},
+    delivered: {label:"Livrée", className:"delivered"},
+    cancelled: {label:"Annulée", className:"cancelled"}
+};
+
+/* RECHERCHE ET FILTRES */
+const searchInput = document.getElementById("searchInput");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const orderCards = document.querySelectorAll(".order-card");
+
+let currentFilter = "all";
+
+function filterOrders(){
+    const search = searchInput.value.toLowerCase().trim();
+    let visible = 0;
+
+    orderCards.forEach(card => {
+        const matchesSearch = card.dataset.search.toLowerCase().includes(search);
+        const matchesFilter = currentFilter === "all" || card.dataset.status === currentFilter;
+
+        const show = matchesSearch && matchesFilter;
+        card.style.display = show ? "block" : "none";
+
+        if(show) visible++;
+    });
+
+    document.getElementById("resultCount").textContent =
+        visible + (visible > 1 ? " commandes" : " commande");
+
+    document.getElementById("emptyState").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterOrders);
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+        filterOrders();
+    });
+});
+
+/* DETAILS D'UNE COMMANDE */
+function showDetails(button){
+    const card = button.closest(".order-card");
+    const reference = card.querySelector(".order-reference").textContent;
+    const date = card.querySelector(".order-date").textContent;
+    const customer = card.querySelector(".customer-info strong").textContent;
+    const location = card.querySelector(".customer-info small").textContent;
+    const product = card.querySelector(".product-name").textContent;
+    const quantity = card.querySelector(".product-quantity").textContent;
+    const total = card.querySelector(".order-total strong").textContent;
+    const status = card.querySelector(".status").textContent;
+
+    document.getElementById("modalTitle").textContent = "Détail de la commande";
+
+    document.getElementById("modalContent").innerHTML = `
+        <strong>${reference}</strong><br>
+        Date : ${date}<br>
+        Statut : ${status}<br><br>
+        <strong>Informations du client</strong><br>
+        ${customer}<br>
+        ${location}<br><br>
+        <strong>Produit commandé</strong><br>
+        ${product}<br>
+        ${quantity}<br><br>
+        <strong>Montant total : ${total}</strong>
+    `;
+
+    document.getElementById("statusEditor").style.display = "none";
+    document.getElementById("modalOverlay").classList.add("show");
+}
+
+/* OUVRIR LA MODIFICATION DU STATUT */
+function openStatus(button){
+    selectedOrder = button.closest(".order-card");
+
+    document.getElementById("modalTitle").textContent = "Gérer la commande";
+
+    document.getElementById("modalContent").innerHTML =
+        "Commande : <strong>" +
+        selectedOrder.querySelector(".order-reference").textContent +
+        "</strong><br><br>Choisissez le nouveau statut de cette commande.";
+
+    document.getElementById("newStatus").value = selectedOrder.dataset.status;
+    document.getElementById("statusEditor").style.display = "block";
+    document.getElementById("modalOverlay").classList.add("show");
+}
+
+/* ENREGISTRER LE NOUVEAU STATUT */
+function saveStatus(){
+    if(!selectedOrder) return;
+
+    const newValue = document.getElementById("newStatus").value;
+    const info = statusInfo[newValue];
+
+    selectedOrder.dataset.status = newValue;
+
+    const badge = selectedOrder.querySelector(".status");
+    badge.className = "status " + info.className;
+    badge.textContent = info.label;
+
+    updateStatistics();
+    closeModal();
+    filterOrders();
+
+    alert("Le statut de la commande a été modifié dans cette démonstration. La sauvegarde réelle sera effectuée avec l'API C++ et MariaDB.");
+}
+
+/* MISE À JOUR DES STATISTIQUES */
+function updateStatistics(){
+    let pending = 0;
+    let delivered = 0;
+
+    orderCards.forEach(card => {
+        if(card.dataset.status === "pending") pending++;
+        if(card.dataset.status === "delivered") delivered++;
+    });
+
+    document.getElementById("totalOrders").textContent = orderCards.length;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("deliveredOrders").textContent = delivered;
+}
+
+/* FERMER LA FENÊTRE */
+function closeModal(){
+    document.getElementById("modalOverlay").classList.remove("show");
+    selectedOrder = null;
+}
+
+document.getElementById("modalOverlay").addEventListener("click", function(event){
+    if(event.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>

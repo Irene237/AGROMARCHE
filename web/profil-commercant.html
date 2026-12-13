@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Commerçant - AgroMarché</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #eceae2;
+    color: #183b23;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    background: #f8f7ee;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 95px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+@media (min-width: 480px) {
+    .app-shell {
+        min-height: 880px;
+        border-radius: 30px;
+        margin: 18px 0;
+    }
+}
+
+/* HEADER */
+.top-header {
+    background: linear-gradient(135deg, #165429, #0e3d1c);
+    color: white;
+    padding: 19px 18px 25px;
+    border-radius: 0 0 25px 25px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f5bd32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand-name span {
+    color: #f4c34a;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    color: #e0ebdc;
+    margin-top: 3px;
+    font-style: italic;
+}
+
+.header-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.header-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.page-heading h1 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    font-size: 10px;
+    color: #dce9dc;
+}
+
+/* CONTENU */
+.main-content {
+    padding: 18px;
+}
+
+.card {
+    background: #fffef9;
+    border: 1px solid #e8e5d7;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(35,55,25,.04);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.section-heading a {
+    color: #24723a;
+    font-size: 9px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* PROFIL */
+.profile-card {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.profile-photo {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e4efd9;
+    margin-bottom: 10px;
+}
+
+.profile-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #194a27;
+}
+
+.profile-role {
+    color: #829080;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #e7f3e4;
+    color: #28723a;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.profile-description {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #667366;
+    margin: 14px 0;
+}
+
+.profile-details {
+    border-top: 1px solid #edf0e8;
+    padding-top: 13px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+}
+
+.detail-item {
+    font-size: 9px;
+    color: #7a8678;
+    line-height: 1.6;
+}
+
+.detail-item strong {
+    display: block;
+    color: #294b30;
+    font-size: 10px;
+}
+
+.edit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #eaf2e4;
+    color: #1b6530;
+    border: 1px solid #d8e7d0;
+    border-radius: 11px;
+    margin-top: 15px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* STATISTIQUES */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.stat-box {
+    background: #f1f6eb;
+    border-radius: 13px;
+    padding: 13px 5px;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.stat-number {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1c6632;
+}
+
+.stat-label {
+    font-size: 8px;
+    color: #7b8878;
+    margin-top: 4px;
+}
+
+/* NOTE MOYENNE */
+.rating-overview {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 14px;
+    align-items: center;
+}
+
+.rating-main {
+    text-align: center;
+    border-right: 1px solid #e9ecdf;
+    padding-right: 12px;
+}
+
+.rating-number {
+    font-size: 39px;
+    font-weight: 800;
+    color: #1a6330;
+}
+
+.stars {
+    color: #f1b72e;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.rating-main small {
+    display: block;
+    font-size: 8px;
+    color: #8a9586;
+    margin-top: 5px;
+}
+
+.rating-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.rating-row {
+    display: grid;
+    grid-template-columns: 18px 1fr 23px;
+    gap: 6px;
+    align-items: center;
+    font-size: 9px;
+    color: #667366;
+}
+
+.progress {
+    height: 7px;
+    background: #edf0e8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #f2bd3e;
+    border-radius: 10px;
+}
+
+/* AVIS */
+.review {
+    border-top: 1px solid #edf0e8;
+    padding: 13px 0;
+}
+
+.review:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.review-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e8efdf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.review-user {
+    flex: 1;
+}
+
+.review-user strong {
+    display: block;
+    font-size: 10px;
+}
+
+.review-user small {
+    font-size: 8px;
+    color: #8a9586;
+}
+
+.review-stars {
+    color: #f1b72e;
+    font-size: 11px;
+}
+
+.review-text {
+    font-size: 9px;
+    line-height: 1.6;
+    color: #697668;
+    margin: 9px 0 0 44px;
+}
+
+.review-product {
+    display: inline-block;
+    margin: 8px 0 0 44px;
+    padding: 5px 8px;
+    background: #f1f5eb;
+    color: #47734b;
+    border-radius: 7px;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+/* INFORMATIONS */
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-icon {
+    width: 33px;
+    height: 33px;
+    background: #edf4e7;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.info-text {
+    flex: 1;
+}
+
+.info-text strong {
+    display: block;
+    font-size: 10px;
+}
+
+.info-text small {
+    font-size: 8px;
+    color: #879184;
+}
+
+/* NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    background: #fff;
+    border-top: 1px solid #e6e8df;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 9px 4px 11px;
+    z-index: 30;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #788278;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-item.active {
+    color: #165429;
+    font-weight: 800;
+}
+
+@media (min-width: 480px) {
+    .bottom-nav {
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<header class="top-header">
+    <div class="header-top">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                <small>Cultiver • Échanger • Prospérer</small>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="notifications-commercant.html" class="header-btn" aria-label="Notifications">♧</a>
+            <a href="accueil-commercant.html" class="header-btn" aria-label="Accueil">⌂</a>
+        </div>
+    </div>
+
+    <div class="page-heading">
+        <h1>Mon profil 👤</h1>
+        <p>Présentez votre activité et consultez votre réputation.</p>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <!-- PROFIL DU COMMERÇANT -->
+    <section class="card profile-card">
+
+        <img
+            class="profile-photo"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300"
+            alt="Photo du commerçant"
+        >
+
+        <h2 class="profile-name">Koffi Yao</h2>
+        <p class="profile-role">Commerçant agricole</p>
+
+        <div class="verified">✓ Profil vérifié</div>
+
+        <p class="profile-description">
+            Passionné par le commerce agricole, je propose des produits
+            frais et de qualité provenant de producteurs locaux.
+            Mon objectif est de rapprocher les cultivateurs et les consommateurs.
+        </p>
+
+        <div class="profile-details">
+            <div class="detail-item">
+                📍 Localisation
+                <strong>Yaoundé, Cameroun</strong>
+            </div>
+
+            <div class="detail-item">
+                📅 Membre depuis
+                <strong>Janvier 2025</strong>
+            </div>
+
+            <div class="detail-item">
+                🏪 Activité
+                <strong>Vente de produits agricoles</strong>
+            </div>
+
+            <div class="detail-item">
+                📞 Téléphone
+                <strong>+237 6XX XXX XXX</strong>
+            </div>
+        </div>
+
+        <button class="edit-btn" onclick="editProfile()">
+            ✏️ Modifier mon profil
+        </button>
+
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>Mes statistiques 📊</h2>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number">48</div>
+                <div class="stat-label">Produits</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">🛒</div>
+                <div class="stat-number">126</div>
+                <div class="stat-label">Ventes</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">89</div>
+                <div class="stat-label">Clients</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EVALUATIONS -->
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>Mes évaluations ⭐</h2>
+        </div>
+
+        <div class="rating-overview">
+
+            <div class="rating-main">
+                <div class="rating-number">4.8</div>
+                <div class="stars">★★★★★</div>
+                <small>82 avis clients</small>
+            </div>
+
+            <div class="rating-bars">
+
+                <div class="rating-row">
+                    <span>5 ★</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:85%"></div>
+                    </div>
+                    <span>70</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>4 ★</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:12%"></div>
+                    </div>
+                    <span>10</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>3 ★</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:2%"></div>
+                    </div>
+                    <span>2</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>2 ★</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:0%"></div>
+                    </div>
+                    <span>0</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>1 ★</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:0%"></div>
+                    </div>
+                    <span>0</span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- COMMENTAIRES DES CLIENTS -->
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>Avis de mes clients 💬</h2>
+            <a href="#reviews">Voir les avis</a>
+        </div>
+
+        <div id="reviews">
+
+            <article class="review">
+                <div class="review-header">
+                    <div class="review-avatar">👩🏽</div>
+                    <div class="review-user">
+                        <strong>Marie Essi</strong>
+                        <small>Il y a 2 jours</small>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                </div>
+
+                <p class="review-text">
+                    Très bonne qualité de tomates. La livraison était rapide
+                    et le commerçant très accueillant. Je recommande !
+                </p>
+
+                <span class="review-product">Produit : Tomates fraîches</span>
+            </article>
+
+            <article class="review">
+                <div class="review-header">
+                    <div class="review-avatar">👨🏽</div>
+                    <div class="review-user">
+                        <strong>Paul Ngono</strong>
+                        <small>Il y a 5 jours</small>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                </div>
+
+                <p class="review-text">
+                    Ma commande de maïs était conforme à la description.
+                    Très bon rapport qualité-prix.
+                </p>
+
+                <span class="review-product">Produit : Maïs jaune</span>
+            </article>
+
+            <article class="review">
+                <div class="review-header">
+                    <div class="review-avatar">👩🏾</div>
+                    <div class="review-user">
+                        <strong>Alice Mbarga</strong>
+                        <small>Il y a une semaine</small>
+                    </div>
+                    <div class="review-stars">★★★★☆</div>
+                </div>
+
+                <p class="review-text">
+                    Bons produits et bon accueil. Je suis satisfaite de mon achat.
+                </p>
+
+                <span class="review-product">Produit : Pommes de terre</span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMATIONS COMPLEMENTAIRES -->
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>Mon activité 🌿</h2>
+        </div>
+
+        <div class="info-row">
+            <div class="info-icon">🤝</div>
+            <div class="info-text">
+                <strong>Partenaires cultivateurs</strong>
+                <small>Vous travaillez avec des producteurs locaux.</small>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-icon">🚚</div>
+            <div class="info-text">
+                <strong>Livraison</strong>
+                <small>Livraison disponible selon la zone.</small>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-icon">⭐</div>
+            <div class="info-text">
+                <strong>Réputation</strong>
+                <small>Vos évaluations renforcent la confiance des clients.</small>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>Accueil</span>
+    </a>
+
+    <a href="mes-produits.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 7h18l-2 13H5L3 7z"/>
+            <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <span>Produits</span>
+    </a>
+
+    <a href="mes-ventes.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 20V10"/>
+            <path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/>
+            <path d="M12 12c4 0 6-3 6-6-3 0-6 3-6 6z"/>
+        </svg>
+        <span>Ventes</span>
+    </a>
+
+    <a href="messagerie-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Messages</span>
+    </a>
+
+    <a href="profil-commercant.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+</div>
+
+<script>
+function editProfile() {
+    alert(
+        "La modification du profil sera activée prochainement.\n\n" +
+        "Les informations du commerçant seront enregistrées " +
+        "dans MariaDB via l'API C++."
+    );
+}
+</script>
+
+</body>
+</html>

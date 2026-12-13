@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messagerie - AgroMarché</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Montserrat',Arial,sans-serif;
+    background:#eceae2;
+    color:#15351e;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+}
+
+.app-shell{
+    width:100%;
+    max-width:410px;
+    min-height:100vh;
+    background:#f8f7ee;
+    position:relative;
+    overflow:hidden;
+    padding-bottom:85px;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+@media(min-width:480px){
+    .app-shell{
+        min-height:880px;
+        height:880px;
+        border-radius:30px;
+        margin:18px 0;
+    }
+}
+
+/* EN-TÊTE */
+.top-header{
+    background:linear-gradient(135deg,#165429,#0e3d1c);
+    color:white;
+    padding:19px 18px 20px;
+    border-radius:0 0 24px 24px;
+    box-shadow:0 6px 16px rgba(14,61,28,.15);
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#f5bd32;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.brand-name{
+    font-size:17px;
+    font-weight:800;
+}
+
+.brand-name span{color:#f4c34a}
+
+.brand small{
+    display:block;
+    font-size:8px;
+    margin-top:3px;
+    color:#e0ebdc;
+    font-style:italic;
+}
+
+.header-actions{
+    display:flex;
+    gap:8px;
+}
+
+.header-btn{
+    width:36px;
+    height:36px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-decoration:none;
+    font-size:19px;
+}
+
+.page-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.page-heading h1{
+    font-size:22px;
+    font-weight:800;
+}
+
+.page-heading p{
+    font-size:10px;
+    color:#dce9dc;
+    margin-top:5px;
+}
+
+.online-indicator{
+    background:rgba(255,255,255,.13);
+    padding:7px 9px;
+    border-radius:20px;
+    font-size:8px;
+    white-space:nowrap;
+}
+
+.online-indicator span{
+    display:inline-block;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#72df81;
+    margin-right:4px;
+}
+
+/* CONTENU */
+.main-content{
+    padding:17px 15px;
+}
+
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:white;
+    border:1px solid #e2e5d9;
+    border-radius:12px;
+    padding:0 12px;
+    margin-bottom:15px;
+}
+
+.search-box span{
+    font-size:18px;
+    color:#829080;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    padding:13px 0;
+    font-family:inherit;
+    font-size:10px;
+    background:transparent;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.tab-btn{
+    flex:1;
+    border:1px solid #dfe4d8;
+    background:white;
+    color:#687768;
+    padding:10px 5px;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:9px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.tab-btn.active{
+    background:#19552b;
+    color:white;
+    border-color:#19552b;
+}
+
+.tab-btn span{
+    margin-left:3px;
+}
+
+/* LISTE DES CONVERSATIONS */
+.conversation-list{
+    background:#fffef8;
+    border:1px solid #e8e6da;
+    border-radius:17px;
+    overflow:hidden;
+}
+
+.list-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 13px;
+    border-bottom:1px solid #eeeee5;
+}
+
+.list-heading h2{
+    font-size:12px;
+    font-weight:800;
+}
+
+.list-heading span{
+    font-size:8px;
+    color:#879184;
+}
+
+.conversation{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 12px;
+    border-bottom:1px solid #f0efe7;
+    cursor:pointer;
+    transition:background .2s;
+}
+
+.conversation:last-child{border-bottom:none}
+.conversation:hover{background:#f6f8f0}
+
+.avatar-wrap{
+    position:relative;
+    flex-shrink:0;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#e9f0df;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.online-dot{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:#45b968;
+    border:2px solid white;
+    border-radius:50%;
+    bottom:0;
+    right:0;
+}
+
+.conversation-info{
+    flex:1;
+    min-width:0;
+}
+
+.conversation-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:5px;
+    margin-bottom:5px;
+}
+
+.conversation-top strong{
+    font-size:10px;
+    color:#2b4930;
+}
+
+.conversation-top time{
+    font-size:8px;
+    color:#929b8e;
+    white-space:nowrap;
+}
+
+.last-message{
+    font-size:9px;
+    color:#829080;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:220px;
+}
+
+.conversation-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:6px;
+}
+
+.message-context{
+    font-size:8px;
+    color:#a18445;
+}
+
+.unread-count{
+    min-width:18px;
+    height:18px;
+    padding:0 5px;
+    border-radius:20px;
+    background:#1c7134;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:8px;
+    font-weight:800;
+}
+
+.empty-state{
+    display:none;
+    text-align:center;
+    padding:35px 15px;
+    background:#fffef8;
+    border:1px solid #e8e6da;
+    border-radius:15px;
+}
+
+.empty-state div{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.empty-state strong{font-size:12px}
+.empty-state p{
+    font-size:9px;
+    color:#879184;
+    margin-top:6px;
+}
+
+/* FENÊTRE DE DISCUSSION */
+.chat-view{
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:20;
+    background:#f8f7ee;
+    flex-direction:column;
+}
+
+.chat-view.active{display:flex}
+
+.chat-header{
+    background:#165429;
+    color:white;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.back-chat{
+    border:none;
+    background:transparent;
+    color:white;
+    font-size:25px;
+    cursor:pointer;
+    padding:0 5px;
+}
+
+.chat-avatar{
+    width:39px;
+    height:39px;
+    background:#e9f0df;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+.chat-user{
+    flex:1;
+}
+
+.chat-user strong{
+    display:block;
+    font-size:11px;
+}
+
+.chat-user small{
+    display:block;
+    font-size:8px;
+    color:#dce9dc;
+    margin-top:4px;
+}
+
+.chat-menu{
+    font-size:20px;
+    color:white;
+}
+
+.chat-order{
+    margin:12px 13px 0;
+    padding:10px;
+    background:#fff5dc;
+    border:1px solid #efdfb8;
+    border-radius:11px;
+    font-size:9px;
+    color:#806326;
+    line-height:1.5;
+}
+
+.chat-order strong{color:#765514}
+
+.messages-area{
+    flex:1;
+    overflow-y:auto;
+    padding:15px 13px;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.day-separator{
+    text-align:center;
+    font-size:8px;
+    color:#9a9f91;
+    margin:3px 0;
+}
+
+.message{
+    max-width:82%;
+    padding:10px 11px;
+    border-radius:13px;
+    font-size:10px;
+    line-height:1.5;
+    position:relative;
+    overflow-wrap:anywhere;
+}
+
+.message.received{
+    align-self:flex-start;
+    background:white;
+    border:1px solid #e8e8dd;
+    border-bottom-left-radius:4px;
+    color:#415342;
+}
+
+.message.sent{
+    align-self:flex-end;
+    background:#e3f0df;
+    border:1px solid #d5e6cf;
+    border-bottom-right-radius:4px;
+    color:#254c2d;
+}
+
+.message-time{
+    display:block;
+    text-align:right;
+    font-size:7px;
+    color:#8c9889;
+    margin-top:5px;
+}
+
+.message-input-area{
+    background:white;
+    border-top:1px solid #e5e7dc;
+    padding:11px 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.message-input-area input{
+    flex:1;
+    min-width:0;
+    border:1px solid #e0e4d9;
+    border-radius:22px;
+    padding:12px 14px;
+    outline:none;
+    font-family:inherit;
+    font-size:10px;
+    background:#f8f8f2;
+}
+
+.attach-btn,.send-btn{
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.attach-btn{
+    background:transparent;
+    font-size:19px;
+    color:#718071;
+}
+
+.send-btn{
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    background:#19552b;
+    color:white;
+    font-size:16px;
+}
+
+/* NAVIGATION */
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:410px;
+    background:white;
+    border-top:1px solid #e6e8df;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    padding:9px 4px 11px;
+    z-index:15;
+    box-shadow:0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item{
+    text-decoration:none;
+    color:#788278;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    font-size:9px;
+    font-weight:600;
+}
+
+.nav-item svg{width:21px;height:21px}
+.nav-item.active{color:#165429;font-weight:800}
+
+@media(min-width:480px){
+    .bottom-nav{
+        border-bottom-left-radius:30px;
+        border-bottom-right-radius:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app-shell">
+
+<header class="top-header">
+    <div class="header-top">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                <small>Cultiver • Échanger • Prospérer</small>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="notifications-commercant.html" class="header-btn" aria-label="Notifications">♧</a>
+            <a href="accueil-commercant.html" class="header-btn" aria-label="Accueil">⌂</a>
+        </div>
+    </div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Messagerie 💬</h1>
+            <p>Échangez facilement avec vos clients.</p>
+        </div>
+        <div class="online-indicator"><span></span>En ligne</div>
+    </div>
+</header>
+
+<main class="main-content" id="mainContent">
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput" placeholder="Rechercher une conversation...">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-filter="all">Toutes</button>
+        <button class="tab-btn" data-filter="unread">Non lues <span id="unreadTotal">3</span></button>
+    </div>
+
+    <section class="conversation-list">
+        <div class="list-heading">
+            <h2>Mes conversations</h2>
+            <span id="conversationCount">5 discussions</span>
+        </div>
+
+        <div class="conversation"
+             data-name="Marie Essi"
+             data-unread="2"
+             data-avatar="👩🏽"
+             data-status="En ligne"
+             data-order="Commande CMD-001 • Tomates fraîches"
+             data-price="10 000 FCFA"
+             data-messages="Bonjour, je voudrais savoir si les tomates sont toujours disponibles.|Bonjour Madame Marie ! Oui, elles sont disponibles.|Parfait. Est-ce possible de recevoir ma commande demain matin ?"
+             onclick="openChat(this)">
+            <div class="avatar-wrap">
+                <div class="avatar">👩🏽</div>
+                <span class="online-dot"></span>
+            </div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Marie Essi</strong>
+                    <time>14:32</time>
+                </div>
+                <div class="last-message">Parfait. Est-ce possible de recevoir ma commande demain matin ?</div>
+                <div class="conversation-bottom">
+                    <span class="message-context">🍅 Commande CMD-001</span>
+                    <span class="unread-count">2</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversation"
+             data-name="Paul Ngono"
+             data-unread="1"
+             data-avatar="👨🏿"
+             data-status="En ligne"
+             data-order="Commande CMD-002 • Maïs jaune"
+             data-price="30 000 FCFA"
+             data-messages="Bonjour, votre maïs est-il bien séché ?|Bonjour Paul, oui, il est bien séché et prêt à être livré.|Merci pour votre réponse."
+             onclick="openChat(this)">
+            <div class="avatar-wrap">
+                <div class="avatar">👨🏿</div>
+                <span class="online-dot"></span>
+            </div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Paul Ngono</strong>
+                    <time>13:10</time>
+                </div>
+                <div class="last-message">Merci pour votre réponse.</div>
+                <div class="conversation-bottom">
+                    <span class="message-context">🌽 Commande CMD-002</span>
+                    <span class="unread-count">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversation"
+             data-name="Alice Mbarga"
+             data-unread="0"
+             data-avatar="👩🏾"
+             data-status="Hors ligne"
+             data-order="Commande CMD-003 • Pommes de terre"
+             data-price="12 000 FCFA"
+             data-messages="Bonsoir, je viens de passer une commande.|Bonsoir Alice, merci pour votre confiance. Votre commande est en préparation."
+             onclick="openChat(this)">
+            <div class="avatar-wrap">
+                <div class="avatar">👩🏾</div>
+            </div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Alice Mbarga</strong>
+                    <time>Hier</time>
+                </div>
+                <div class="last-message">Votre commande est en préparation.</div>
+                <div class="conversation-bottom">
+                    <span class="message-context">🥔 Commande CMD-003</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversation"
+             data-name="Jean-Pierre Manguier"
+             data-unread="0"
+             data-avatar="👨🏽"
+             data-status="Hors ligne"
+             data-order="Commande CMD-004 • Bananes plantains"
+             data-price="8 000 FCFA"
+             data-messages="Bonjour, merci pour la livraison.|Avec plaisir Monsieur Jean-Pierre. Merci pour votre achat.|Les bananes étaient très bonnes !"
+             onclick="openChat(this)">
+            <div class="avatar-wrap">
+                <div class="avatar">👨🏽</div>
+            </div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Jean-Pierre Manguier</strong>
+                    <time>Hier</time>
+                </div>
+                <div class="last-message">Les bananes étaient très bonnes !</div>
+                <div class="conversation-bottom">
+                    <span class="message-context">🍌 Commande CMD-004</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversation"
+             data-name="Sarah Ebong"
+             data-unread="0"
+             data-avatar="👩🏿"
+             data-status="Hors ligne"
+             data-order="Commande CMD-005 • Légumes frais"
+             data-price="5 000 FCFA"
+             data-messages="Bonjour, proposez-vous aussi des légumes de saison ?|Bonjour Sarah, oui, nous avons plusieurs légumes disponibles."
+             onclick="openChat(this)">
+            <div class="avatar-wrap">
+                <div class="avatar">👩🏿</div>
+            </div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Sarah Ebong</strong>
+                    <time>10 déc.</time>
+                </div>
+                <div class="last-message">Nous avons plusieurs légumes disponibles.</div>
+                <div class="conversation-bottom">
+                    <span class="message-context">🥬 Commande CMD-005</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+        <div>💬</div>
+        <strong>Aucune conversation trouvée</strong>
+        <p>Essayez un autre nom ou consultez toutes les discussions.</p>
+    </div>
+
+</main>
+
+<!-- ESPACE DE DISCUSSION -->
+<section class="chat-view" id="chatView">
+
+    <header class="chat-header">
+        <button class="back-chat" onclick="closeChat()">‹</button>
+        <div class="chat-avatar" id="chatAvatar">👩🏽</div>
+        <div class="chat-user">
+            <strong id="chatName">Marie Essi</strong>
+            <small id="chatStatus">En ligne</small>
+        </div>
+        <div class="chat-menu">⋮</div>
+    </header>
+
+    <div class="chat-order" id="chatOrder">
+        Commande associée : <strong>CMD-001</strong><br>
+        Produit : Tomates fraîches • 10 000 FCFA
+    </div>
+
+    <div class="messages-area" id="messagesArea">
+        <div class="day-separator">Aujourd'hui</div>
+    </div>
+
+    <form class="message-input-area" id="messageForm">
+        <button type="button" class="attach-btn" onclick="alert('La pièce jointe sera disponible après connexion au backend.')">＋</button>
+        <input type="text" id="messageInput" placeholder="Écrire un message..." autocomplete="off">
+        <button type="submit" class="send-btn" aria-label="Envoyer">➤</button>
+    </form>
+
+</section>
+
+<nav class="bottom-nav">
+    <a href="accueil-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>
+        </svg>
+        <span>Accueil</span>
+    </a>
+
+    <a href="mes-produits.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 7h18l-2 13H5L3 7z"/>
+            <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <span>Produits</span>
+    </a>
+
+    <a href="mes-ventes.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 3v18h18"/>
+            <path d="M7 14l4-4 3 3 6-7"/>
+        </svg>
+        <span>Ventes</span>
+    </a>
+
+    <a href="messagerie-commercant.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Messages</span>
+    </a>
+
+    <a href="profil-commercant.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+    </a>
+</nav>
+
+</div>
+
+<script>
+let activeConversation = null;
+let currentTab = "all";
+
+const searchInput = document.getElementById("searchInput");
+const conversations = document.querySelectorAll(".conversation");
+const tabButtons = document.querySelectorAll(".tab-btn");
+
+function filterConversations(){
+    const search = searchInput.value.toLowerCase().trim();
+    let visible = 0;
+
+    conversations.forEach(conversation => {
+        const name = conversation.dataset.name.toLowerCase();
+        const matchesSearch = name.includes(search);
+        const matchesTab = currentTab === "all" ||
+            Number(conversation.dataset.unread) > 0;
+
+        const show = matchesSearch && matchesTab;
+        conversation.style.display = show ? "flex" : "none";
+
+        if(show) visible++;
+    });
+
+    document.getElementById("conversationCount").textContent =
+        visible + (visible > 1 ? " discussions" : " discussion");
+
+    document.getElementById("emptyState").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterConversations);
+
+tabButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        currentTab = button.dataset.filter;
+        filterConversations();
+    });
+});
+
+function updateUnreadTotal(){
+    let total = 0;
+
+    conversations.forEach(conversation => {
+        total += Number(conversation.dataset.unread);
+    });
+
+    document.getElementById("unreadTotal").textContent = total;
+}
+
+function addMessage(text, type){
+    const area = document.getElementById("messagesArea");
+    const message = document.createElement("div");
+    message.className = "message " + type;
+
+    const content = document.createElement("span");
+    content.textContent = text;
+
+    const time = document.createElement("small");
+    time.className = "message-time";
+    time.textContent = new Date().toLocaleTimeString("fr-FR", {
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+
+    message.appendChild(content);
+    message.appendChild(time);
+    area.appendChild(message);
+
+    area.scrollTop = area.scrollHeight;
+}
+
+function openChat(conversation){
+    activeConversation = conversation;
+
+    document.getElementById("chatAvatar").textContent =
+        conversation.dataset.avatar;
+
+    document.getElementById("chatName").textContent =
+        conversation.dataset.name;
+
+    document.getElementById("chatStatus").textContent =
+        conversation.dataset.status;
+
+    document.getElementById("chatOrder").innerHTML =
+        "Commande associée : <strong>" +
+        conversation.dataset.order +
+        "</strong><br>Montant : " +
+        conversation.dataset.price;
+
+    const area = document.getElementById("messagesArea");
+    area.innerHTML = '<div class="day-separator">Historique de la conversation</div>';
+
+    const messages = conversation.dataset.messages.split("|");
+
+    messages.forEach((message, index) => {
+        addMessage(message, index % 2 === 0 ? "received" : "sent");
+    });
+
+    conversation.dataset.unread = "0";
+
+    const badge = conversation.querySelector(".unread-count");
+    if(badge) badge.remove();
+
+    updateUnreadTotal();
+
+    document.getElementById("chatView").classList.add("active");
+    document.getElementById("messageInput").focus();
+}
+
+function closeChat(){
+    document.getElementById("chatView").classList.remove("active");
+    activeConversation = null;
+    filterConversations();
+}
+
+document.getElementById("messageForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const input = document.getElementById("messageInput");
+    const message = input.value.trim();
+
+    if(!message || !activeConversation) return;
+
+    addMessage(message, "sent");
+    input.value = "";
+
+    const preview = activeConversation.querySelector(".last-message");
+    if(preview) preview.textContent = message;
+
+    const time = activeConversation.querySelector(".conversation-top time");
+    if(time) time.textContent = "À l'instant";
+
+    const oldMessages = activeConversation.dataset.messages;
+    activeConversation.dataset.messages = oldMessages + "|" + message;
+
+    alert("Message ajouté à la démonstration. L'envoi réel sera activé avec l'API C++ et MariaDB.");
+});
+
+updateUnreadTotal();
+</script>
+
+</body>
+</html>

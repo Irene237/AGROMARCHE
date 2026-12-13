@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Messagerie</title>
+
+<style>
+:root {
+    --green: #245c38;
+    --green-dark: #174329;
+    --green-light: #e8f1e9;
+    --yellow: #f2bd45;
+    --cream: #faf9f3;
+    --text: #26352a;
+    --muted: #788278;
+    --white: #ffffff;
+    --border: #e9ece6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e8ece8;
+    color: var(--text);
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 90px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.header {
+    background: var(--green);
+    color: white;
+    padding: 20px;
+    border-radius: 0 0 24px 24px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.back-btn,
+.header-icon {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+.header-title {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.header h1 {
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #dce9dd;
+}
+
+/* SEARCH */
+.content {
+    padding: 18px 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 17px;
+}
+
+.search-box span {
+    font-size: 20px;
+    color: var(--muted);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.tab {
+    border: none;
+    background: #edf0eb;
+    color: var(--muted);
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--green);
+    color: white;
+}
+
+/* CONVERSATIONS */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.section-title h2 {
+    font-size: 17px;
+}
+
+.message-count {
+    color: var(--green);
+    background: var(--green-light);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.conversation {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.conversation:hover {
+    border-color: #b7cdbb;
+    transform: translateY(-1px);
+}
+
+.avatar {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.online {
+    width: 11px;
+    height: 11px;
+    background: #38b66b;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 1px;
+    right: 0;
+}
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 5px;
+}
+
+.conversation-top h3 {
+    font-size: 13px;
+}
+
+.time {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.preview {
+    color: var(--muted);
+    font-size: 11px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+}
+
+.conversation-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-label {
+    color: var(--green);
+    font-size: 10px;
+    background: var(--green-light);
+    padding: 4px 7px;
+    border-radius: 10px;
+}
+
+.unread {
+    background: var(--yellow);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* EMPTY SEARCH */
+.empty-search {
+    display: none;
+    background: white;
+    border-radius: 14px;
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CHAT WINDOW */
+.chat-window {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    z-index: 20;
+    padding-bottom: 0;
+    flex-direction: column;
+}
+
+.chat-window.open {
+    display: flex;
+}
+
+.chat-header {
+    background: var(--green);
+    color: white;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-back {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.chat-person {
+    flex: 1;
+}
+
+.chat-person h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.chat-person p {
+    font-size: 11px;
+    color: #dce9dd;
+}
+
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 17px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.date-divider {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    margin: 4px 0 8px;
+}
+
+.message {
+    max-width: 82%;
+    padding: 11px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    position: relative;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--green);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-time {
+    display: block;
+    font-size: 9px;
+    margin-top: 5px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.chat-input-area {
+    background: white;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #f8f9f5;
+    padding: 12px;
+    border-radius: 22px;
+    outline: none;
+    font-size: 12px;
+    min-width: 0;
+}
+
+.send-btn {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.toast {
+    position: fixed;
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #26352a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 100;
+    width: max-content;
+    max-width: 90%;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 11px 5px 17px;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #929a91;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    min-width: 55px;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: bold;
+}
+
+@media (max-width: 410px) {
+    body {
+        background: var(--cream);
+    }
+
+    .app-shell {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-top">
+            <a href="accueil-client.html" class="back-btn">‹</a>
+            <span class="header-title">Messagerie</span>
+            <a href="notifications-client.html" class="header-icon">♧</a>
+        </div>
+
+        <h1>Mes conversations 💬</h1>
+        <p>Échangez directement avec vos commerçants.</p>
+
+    </header>
+
+    <!-- CONVERSATION LIST -->
+    <main class="content" id="conversationPage">
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Rechercher un commerçant..."
+            >
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-filter="all">Toutes</button>
+            <button class="tab" data-filter="unread">Non lues</button>
+        </div>
+
+        <div class="section-title">
+            <h2>Messages récents</h2>
+            <span class="message-count" id="unreadCount">3 non lus</span>
+        </div>
+
+        <div class="conversation-list" id="conversationList">
+
+            <div class="conversation" data-name="koffi yao" data-unread="true"
+                 data-person="Koffi Yao" data-product="Tomates fraîches"
+                 data-avatar="👨🏾‍🌾" data-chat="koffi">
+
+                <div class="avatar">
+                    👨🏾‍🌾
+                    <span class="online"></span>
+                </div>
+
+                <div class="conversation-info">
+                    <div class="conversation-top">
+                        <h3>Koffi Yao</h3>
+                        <span class="time">14:35</span>
+                    </div>
+                    <p class="preview">Oui, les tomates sont disponibles...</p>
+                    <div class="conversation-bottom">
+                        <span class="product-label">Tomates fraîches</span>
+                        <span class="unread">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation" data-name="sarah m" data-unread="true"
+                 data-person="Sarah M." data-product="Ananas mûrs"
+                 data-avatar="👩🏽‍🌾" data-chat="sarah">
+
+                <div class="avatar">👩🏽‍🌾</div>
+
+                <div class="conversation-info">
+                    <div class="conversation-top">
+                        <h3>Sarah M.</h3>
+                        <span class="time">12:10</span>
+                    </div>
+                    <p class="preview">Merci pour votre commande !</p>
+                    <div class="conversation-bottom">
+                        <span class="product-label">Ananas mûrs</span>
+                        <span class="unread">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation" data-name="paul n" data-unread="false"
+                 data-person="Paul N." data-product="Maïs jaune"
+                 data-avatar="👨🏿‍🌾" data-chat="paul">
+
+                <div class="avatar">👨🏿‍🌾</div>
+
+                <div class="conversation-info">
+                    <div class="conversation-top">
+                        <h3>Paul N.</h3>
+                        <span class="time">Hier</span>
+                    </div>
+                    <p class="preview">Vous : D'accord, merci beaucoup.</p>
+                    <div class="conversation-bottom">
+                        <span class="product-label">Maïs jaune</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation" data-name="marie t" data-unread="false"
+                 data-person="Marie T." data-product="Pommes de terre"
+                 data-avatar="👩🏾‍🌾" data-chat="marie">
+
+                <div class="avatar">👩🏾‍🌾</div>
+
+                <div class="conversation-info">
+                    <div class="conversation-top">
+                        <h3>Marie T.</h3>
+                        <span class="time">10 déc.</span>
+                    </div>
+                    <p class="preview">Les pommes de terre sont bien fraîches.</p>
+                    <div class="conversation-bottom">
+                        <span class="product-label">Pommes de terre</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="empty-search" id="emptySearch">
+            Aucune conversation trouvée.
+        </div>
+
+    </main>
+
+    <!-- CHAT WINDOW -->
+    <section class="chat-window" id="chatWindow">
+
+        <div class="chat-header">
+
+            <button class="chat-back" id="backToList">‹</button>
+
+            <div class="avatar" id="chatAvatar">👨🏾‍🌾</div>
+
+            <div class="chat-person">
+                <h3 id="chatName">Koffi Yao</h3>
+                <p>Commerçant AgroMarché</p>
+            </div>
+
+        </div>
+
+        <div class="chat-body" id="chatBody">
+
+            <div class="date-divider">Aujourd'hui</div>
+
+        </div>
+
+        <form class="chat-input-area" id="messageForm">
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Écrire un message..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="send-btn" aria-label="Envoyer">
+                ➤
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-client.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Accueil</span>
+        </a>
+
+        <a href="recherche-produits.html" class="nav-item">
+            <span class="nav-icon">⌕</span>
+            <span>Explorer</span>
+        </a>
+
+        <a href="panier.html" class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span>Panier</span>
+        </a>
+
+        <a href="favoris.html" class="nav-item">
+            <span class="nav-icon">♥</span>
+            <span>Favoris</span>
+        </a>
+
+        <a href="profil-client.html" class="nav-item">
+            <span class="nav-icon">♙</span>
+            <span>Profil</span>
+        </a>
+
+    </nav>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// MESSAGES DE DÉMONSTRATION
+const conversations = {
+
+    koffi: [
+        {type: "received", text: "Bonjour Marie ! Merci de votre intérêt pour nos produits.", time: "14:20"},
+        {type: "sent", text: "Bonjour Koffi. Vos tomates sont-elles toujours disponibles ?", time: "14:25"},
+        {type: "received", text: "Oui, les tomates sont disponibles et très fraîches.", time: "14:35"}
+    ],
+
+    sarah: [
+        {type: "received", text: "Bonjour Marie, votre commande d'ananas est prête.", time: "11:50"},
+        {type: "sent", text: "Merci pour votre retour !", time: "12:00"},
+        {type: "received", text: "Merci pour votre commande !", time: "12:10"}
+    ],
+
+    paul: [
+        {type: "sent", text: "Bonjour Paul, je souhaite connaître la qualité de votre maïs.", time: "Hier"},
+        {type: "received", text: "Bonjour ! Notre maïs est bien séché et disponible.", time: "Hier"},
+        {type: "sent", text: "D'accord, merci beaucoup.", time: "Hier"}
+    ],
+
+    marie: [
+        {type: "received", text: "Bonjour, les pommes de terre sont disponibles.", time: "10 déc."},
+        {type: "sent", text: "Merci, elles sont bien fraîches ?", time: "10 déc."},
+        {type: "received", text: "Les pommes de terre sont bien fraîches.", time: "10 déc."}
+    ]
+
+};
+
+const chatWindow = document.getElementById("chatWindow");
+const chatBody = document.getElementById("chatBody");
+const chatName = document.getElementById("chatName");
+const chatAvatar = document.getElementById("chatAvatar");
+const conversationPage = document.getElementById("conversationPage");
+
+let activeChat = null;
+
+// OUVRIR UNE CONVERSATION
+document.querySelectorAll(".conversation").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        activeChat = card.dataset.chat;
+
+        chatName.textContent = card.dataset.person;
+        chatAvatar.textContent = card.dataset.avatar;
+
+        // Marquer les messages comme lus
+        card.dataset.unread = "false";
+
+        const unreadBadge = card.querySelector(".unread");
+        if (unreadBadge) unreadBadge.remove();
+
+        updateUnreadCount();
+
+        displayMessages();
+
+        conversationPage.style.display = "none";
+        chatWindow.classList.add("open");
+
+    });
+
+});
+
+// AFFICHER LES MESSAGES
+function displayMessages() {
+
+    chatBody.innerHTML = '<div class="date-divider">Aujourd\'hui</div>';
+
+    const messages = conversations[activeChat] || [];
+
+    messages.forEach(message => {
+
+        const bubble = document.createElement("div");
+        bubble.className = "message " + message.type;
+
+        const content = document.createElement("span");
+        content.textContent = message.text;
+
+        const time = document.createElement("span");
+        time.className = "message-time";
+        time.textContent = message.time;
+
+        bubble.appendChild(content);
+        bubble.appendChild(time);
+
+        chatBody.appendChild(bubble);
+
+    });
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// RETOUR AUX CONVERSATIONS
+document.getElementById("backToList").addEventListener("click", () => {
+
+    chatWindow.classList.remove("open");
+    conversationPage.style.display = "block";
+
+    updateUnreadCount();
+
+});
+
+// ENVOYER UN MESSAGE
+document.getElementById("messageForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+
+    if (!text || !activeChat) return;
+
+    const now = new Date();
+
+    const time = now.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    conversations[activeChat].push({
+        type: "sent",
+        text: text,
+        time: time
+    });
+
+    displayMessages();
+
+    // Mettre à jour l'aperçu dans la liste
+    const card = document.querySelector(
+        '.conversation[data-chat="' + activeChat + '"]'
+    );
+
+    if (card) {
+        card.querySelector(".preview").textContent = "Vous : " + text;
+        card.querySelector(".time").textContent = time;
+    }
+
+    input.value = "";
+
+});
+
+// RECHERCHE
+const searchInput = document.getElementById("searchInput");
+const emptySearch = document.getElementById("emptySearch");
+
+searchInput.addEventListener("input", filterConversations);
+
+// FILTRES
+document.querySelectorAll(".tab").forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        document.querySelectorAll(".tab").forEach(item =>
+            item.classList.remove("active")
+        );
+
+        tab.classList.add("active");
+
+        filterConversations();
+
+    });
+
+});
+
+function filterConversations() {
+
+    const search = searchInput.value.toLowerCase().trim();
+
+    const activeTab = document.querySelector(".tab.active").dataset.filter;
+
+    let visible = 0;
+
+    document.querySelectorAll(".conversation").forEach(card => {
+
+        const name = card.dataset.name;
+        const unread = card.dataset.unread === "true";
+
+        const matchesSearch = name.includes(search);
+        const matchesFilter = activeTab === "all" || unread;
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "flex";
+            visible++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    emptySearch.style.display = visible === 0 ? "block" : "none";
+
+}
+
+// COMPTER LES MESSAGES NON LUS
+function updateUnreadCount() {
+
+    const unreadCards = document.querySelectorAll(
+        '.conversation[data-unread="true"]'
+    );
+
+    const count = unreadCards.length;
+
+    document.getElementById("unreadCount").textContent =
+        count + (count > 1 ? " non lus" : " non lu");
+
+}
+
+updateUnreadCount();
+
+// MESSAGE TEMPORAIRE
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>

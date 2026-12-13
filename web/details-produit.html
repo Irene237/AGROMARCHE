@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Détails du produit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174d35;
+            --dark: #103b29;
+            --yellow: #f2bd43;
+            --cream: #f8f7f0;
+            --text: #26352c;
+            --muted: #89928b;
+            --white: #fff;
+            --green-light: #e8f1e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8ece8;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 115px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, .08);
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--green);
+            color: white;
+            padding: 20px 18px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 9px;
+        }
+
+        .header-btn {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, .13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: white;
+        }
+
+        /* IMAGE PRODUIT */
+        .product-image {
+            height: 260px;
+            position: relative;
+            background: #e7eee5;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-actions {
+            position: absolute;
+            top: 14px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .circle-btn {
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: white;
+            font-size: 19px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* BOUTON FAVORIS VISIBLE */
+        .favorite-image-btn {
+            width: auto;
+            min-width: 105px;
+            height: 38px;
+            padding: 0 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            gap: 5px;
+        }
+
+        .favorite-image-btn.active {
+            color: #d94b4b;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 14px;
+            left: 15px;
+            background: #e4f3e6;
+            color: #28733e;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        /* CONTENU */
+        .content {
+            padding: 19px 18px;
+        }
+
+        .category {
+            font-size: 10px;
+            color: #8b958b;
+            margin-bottom: 8px;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .rating {
+            font-size: 10px;
+            color: #b17c18;
+            margin-top: 9px;
+        }
+
+        .price-box {
+            margin-top: 17px;
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+        }
+
+        .price {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .unit {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .stock-line {
+            font-size: 10px;
+            color: #53805e;
+            margin-top: 7px;
+            font-weight: 600;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e8e8df;
+            margin: 19px 0;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 11px;
+            color: #69746b;
+            line-height: 1.8;
+        }
+
+        /* QUANTITÉ */
+        .quantity-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid #eeeee7;
+            padding: 13px;
+            border-radius: 12px;
+            margin-top: 14px;
+        }
+
+        .quantity-area label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .quantity-control input {
+            width: 35px;
+            text-align: center;
+            border: 0;
+            outline: 0;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            background: transparent;
+        }
+
+        /* COMMERÇANT */
+        .seller-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: white;
+            border: 1px solid #eeeee7;
+            border-radius: 14px;
+        }
+
+        .seller-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e8eee7;
+        }
+
+        .seller-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .seller-info h3 {
+            font-size: 11px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .seller-info p {
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .verified {
+            color: #2c9b55;
+            font-size: 9px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .contact-btn {
+            border: 1px solid var(--green);
+            background: white;
+            color: var(--green);
+            border-radius: 9px;
+            padding: 9px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* AVIS */
+        .review-summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            border-radius: 13px;
+            padding: 14px;
+        }
+
+        .rating-big {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .rating-stars {
+            color: #e8ae32;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .rating-count {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .review {
+            padding: 13px 0;
+            border-bottom: 1px solid #e9e9e1;
+        }
+
+        .review:last-child {
+            border-bottom: 0;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-top strong {
+            font-size: 10px;
+            color: var(--dark);
+        }
+
+        .review-top span {
+            font-size: 9px;
+            color: #e0a52d;
+        }
+
+        .review p {
+            font-size: 10px;
+            color: #778078;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        /* ACTIONS ACHAT */
+        .purchase-bar {
+            position: fixed;
+            bottom: 76px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 410px;
+            background: white;
+            padding: 12px 16px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -3px 15px rgba(0, 0, 0, .06);
+            z-index: 90;
+        }
+
+        .cart-btn,
+        .buy-btn {
+            flex: 1;
+            border: 0;
+            border-radius: 11px;
+            padding: 13px 8px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .cart-btn {
+            background: #e8f1e9;
+            color: var(--green);
+        }
+
+        .buy-btn {
+            background: var(--green);
+            color: white;
+        }
+
+        /* NAVIGATION */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 410px;
+            height: 76px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eeeeea;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #929b93;
+            font-size: 9px;
+            font-weight: 600;
+            min-width: 55px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--green);
+        }
+
+        /* MESSAGE TEMPORAIRE */
+        .toast {
+            position: fixed;
+            bottom: 165px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 200;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (min-width: 411px) {
+            .bottom-nav {
+                border-radius: 15px 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="recherche-produits.html" class="header-btn" aria-label="Retour">←</a>
+
+            <div class="header-title">Détails du produit</div>
+
+            <div class="header-actions">
+                <a href="panier.html" class="header-btn" aria-label="Panier">🛒</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- IMAGE DU PRODUIT -->
+    <div class="product-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900"
+            alt="Tomates fraîches">
+
+        <div class="image-actions">
+
+            <a
+                href="recherche-produits.html"
+                class="circle-btn"
+                aria-label="Retour à la recherche">
+                ←
+            </a>
+
+            <button
+                class="circle-btn favorite-image-btn"
+                id="favoriteBtn"
+                type="button"
+                aria-label="Ajouter aux favoris"
+                aria-pressed="false">
+
+                <span id="favoriteIcon">♡</span>
+                <span>Favoris</span>
+
+            </button>
+
+        </div>
+
+        <span class="image-label">✓ Produit disponible</span>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="content">
+
+        <p class="category">LÉGUMES • PRODUIT LOCAL</p>
+
+        <div class="title-row">
+            <div>
+                <h1 class="product-title">Tomates fraîches</h1>
+                <p class="rating">★★★★★ &nbsp; 4.8/5 (24 avis)</p>
+            </div>
+        </div>
+
+        <div class="price-box">
+            <span class="price">1 200 FCFA</span>
+            <span class="unit">/ kilogramme</span>
+        </div>
+
+        <p class="stock-line">● En stock : 85 kg disponibles</p>
+
+        <div class="divider"></div>
+
+        <!-- DESCRIPTION -->
+        <h2 class="section-title">Description du produit</h2>
+
+        <p class="description">
+            Découvrez nos tomates fraîches, soigneusement sélectionnées
+            auprès de producteurs locaux. Elles sont idéales pour vos
+            sauces, salades et différentes préparations culinaires.
+            Produits de qualité, récoltés et conditionnés avec soin.
+        </p>
+
+        <!-- QUANTITÉ -->
+        <div class="quantity-area">
+
+            <label>Quantité souhaitée</label>
+
+            <div class="quantity-control">
+                <button id="decreaseBtn" type="button" aria-label="Diminuer">−</button>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    value="1"
+                    min="1"
+                    max="85"
+                    readonly>
+
+                <button id="increaseBtn" type="button" aria-label="Augmenter">+</button>
+            </div>
+
+        </div>
+
+        <!-- TOTAL -->
+        <div class="quantity-area" style="margin-top:10px">
+
+            <label>Total estimé</label>
+
+            <strong id="totalPrice" style="color:var(--green);font-size:14px">
+                1 200 FCFA
+            </strong>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- INFORMATIONS COMMERCANT -->
+        <h2 class="section-title">Informations du commerçant</h2>
+
+        <div class="seller-card">
+
+            <img
+                class="seller-avatar"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150"
+                alt="Photo du commerçant">
+
+            <div class="seller-info">
+                <h3>Koffi Yao</h3>
+                <p>📍 Yaoundé, Cameroun</p>
+                <p>⭐ 4.8/5 • 82 évaluations</p>
+                <p class="verified">✓ Commerçant vérifié</p>
+            </div>
+
+            <a href="messagerie-client.html" class="contact-btn">
+                Contacter
+            </a>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- AVIS CLIENTS -->
+        <h2 class="section-title">Avis des clients</h2>
+
+        <div class="review-summary">
+
+            <div>
+                <div class="rating-big">4.8</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="rating-count">24 avis</div>
+            </div>
+
+            <div style="flex:1">
+                <p style="font-size:10px;color:#69746b;line-height:1.7">
+                    Les clients apprécient la fraîcheur et la qualité
+                    de ce produit.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="review">
+
+            <div class="review-top">
+                <strong>Marie Essi</strong>
+                <span>★★★★★</span>
+            </div>
+
+            <p>
+                Très belles tomates et livraison satisfaisante.
+                Je recommande !
+            </p>
+
+        </div>
+
+        <div class="review">
+
+            <div class="review-top">
+                <strong>Paul Ngono</strong>
+                <span>★★★★★</span>
+            </div>
+
+            <p>
+                Produit frais et de bonne qualité.
+                Très bon commerçant.
+            </p>
+
+        </div>
+
+        <div class="review">
+
+            <div class="review-top">
+                <strong>Alice Mbarga</strong>
+                <span>★★★★☆</span>
+            </div>
+
+            <p>
+                Bon rapport qualité-prix.
+                Je suis satisfaite de mon achat.
+            </p>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- ACTIONS D'ACHAT -->
+<div class="purchase-bar">
+
+    <button class="cart-btn" id="addCartBtn" type="button">
+        🛒 Ajouter au panier
+    </button>
+
+    <button class="buy-btn" id="buyNowBtn" type="button">
+        Acheter maintenant
+    </button>
+
+</div>
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-client.html" class="nav-item">
+        <span>⌂</span>
+        <span>Accueil</span>
+    </a>
+
+    <a href="recherche-produits.html" class="nav-item active">
+        <span>🔍</span>
+        <span>Explorer</span>
+    </a>
+
+    <a href="panier.html" class="nav-item">
+        <span>🛒</span>
+        <span>Panier</span>
+    </a>
+
+    <a href="favoris.html" class="nav-item">
+        <span>♡</span>
+        <span>Favoris</span>
+    </a>
+
+    <a href="profil-client.html" class="nav-item">
+        <span>♙</span>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script>
+    const quantityInput = document.getElementById('quantity');
+    const totalPrice = document.getElementById('totalPrice');
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    const favoriteIcon = document.getElementById('favoriteIcon');
+
+    const pricePerKg = 1200;
+    const availableStock = 85;
+
+    let isFavorite = false;
+    let toastTimer;
+
+    // FORMATER LE PRIX
+    function formatPrice(value) {
+        return value.toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    // CALCULER LE TOTAL
+    function updateTotal() {
+        const quantity = Number(quantityInput.value);
+        totalPrice.textContent = formatPrice(quantity * pricePerKg);
+    }
+
+    // DIMINUER LA QUANTITÉ
+    document.getElementById('decreaseBtn').addEventListener('click', () => {
+        let quantity = Number(quantityInput.value);
+
+        if (quantity > 1) {
+            quantityInput.value = quantity - 1;
+            updateTotal();
+        }
+    });
+
+    // AUGMENTER LA QUANTITÉ
+    document.getElementById('increaseBtn').addEventListener('click', () => {
+        let quantity = Number(quantityInput.value);
+
+        if (quantity < availableStock) {
+            quantityInput.value = quantity + 1;
+            updateTotal();
+        } else {
+            showToast('Quantité maximale disponible atteinte.');
+        }
+    });
+
+    // AFFICHER UNE NOTIFICATION
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // AJOUTER OU RETIRER DES FAVORIS
+    favoriteBtn.addEventListener('click', () => {
+
+        isFavorite = !isFavorite;
+
+        favoriteIcon.textContent = isFavorite ? '♥' : '♡';
+
+        favoriteBtn.classList.toggle('active', isFavorite);
+
+        favoriteBtn.setAttribute('aria-pressed', isFavorite);
+
+        favoriteBtn.setAttribute(
+            'aria-label',
+            isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'
+        );
+
+        showToast(
+            isFavorite
+                ? 'Produit ajouté aux favoris.'
+                : 'Produit retiré des favoris.'
+        );
+    });
+
+    // AJOUTER AU PANIER
+    document.getElementById('addCartBtn').addEventListener('click', () => {
+
+        const quantity = Number(quantityInput.value);
+
+        showToast(
+            quantity + ' kg de tomates ajoutés provisoirement au panier.'
+        );
+
+    });
+
+    // ACHETER MAINTENANT
+    document.getElementById('buyNowBtn').addEventListener('click', () => {
+
+        showToast(
+            'La commande sera disponible après connexion du panier.'
+        );
+
+    });
+
+    // INITIALISATION
+    updateTotal();
+</script>
+
+</body>
+</html>

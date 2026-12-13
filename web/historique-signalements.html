@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des signalements - AgroMarché</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e8ece8;
+            color: #26352a;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 390px;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            background: #f5f7f1;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+            overflow-x: hidden;
+            padding-bottom: 85px;
+        }
+
+        /* HEADER */
+        header {
+            background: #174d32;
+            color: white;
+            padding: 18px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+        }
+
+        header h1 {
+            font-size: 19px;
+        }
+
+        /* CONTENU */
+        .container {
+            padding: 20px 15px;
+            width: 100%;
+        }
+
+        .intro h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .intro p {
+            color: #718075;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* STATISTIQUES */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 14px 7px;
+            text-align: center;
+            box-shadow: 0 2px 8px #00000008;
+        }
+
+        .summary-card strong {
+            display: block;
+            color: #174d32;
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .summary-card span {
+            color: #718075;
+            font-size: 11px;
+        }
+
+        /* RECHERCHE */
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .search-box input:focus {
+            border-color: #174d32;
+        }
+
+        /* FILTRES */
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            border: 1px solid #dce5dc;
+            background: white;
+            padding: 9px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 12px;
+            cursor: pointer;
+            color: #526257;
+            flex-shrink: 0;
+        }
+
+        .filter-btn.active {
+            background: #174d32;
+            color: white;
+            border-color: #174d32;
+        }
+
+        /* TITRE DE SECTION */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .section-title h3 {
+            font-size: 16px;
+        }
+
+        .section-title span {
+            color: #7b887e;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* CARTES DE SIGNALEMENT */
+        .signalement {
+            background: white;
+            border-radius: 13px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px #00000008;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .signalement:active {
+            transform: scale(0.98);
+        }
+
+        .product-image {
+            width: 76px;
+            height: 76px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #edf1e9;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .details h4 {
+            font-size: 14px;
+            margin: 3px 0 6px;
+        }
+
+        .details p {
+            font-size: 11px;
+            color: #78847b;
+            margin-bottom: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .pending {
+            background: #fff0d6;
+            color: #a56800;
+        }
+
+        .validated {
+            background: #e0f4e5;
+            color: #24733b;
+        }
+
+        .rejected {
+            background: #fde5e5;
+            color: #bd3434;
+        }
+
+        .harvested {
+            background: #e2edff;
+            color: #315eaa;
+        }
+
+        .arrow {
+            color: #9aa69c;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        /* AUCUN RÉSULTAT */
+        .empty {
+            display: none;
+            text-align: center;
+            padding: 35px 15px;
+            color: #718075;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .empty div {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* NOUVEAU SIGNALEMENT */
+        .new-button {
+            display: block;
+            background: #e9b949;
+            color: #26352a;
+            text-align: center;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .new-button:active {
+            transform: scale(0.98);
+        }
+
+        /* NAVIGATION MOBILE */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 390px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 11px 3px;
+            border-top: 1px solid #e8eee8;
+            z-index: 20;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #829087;
+            font-size: 10px;
+            text-align: center;
+            flex: 1;
+        }
+
+        nav a span {
+            display: block;
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        nav a.active {
+            color: #174d32;
+            font-weight: bold;
+        }
+
+        @media (max-width: 360px) {
+            .product-image {
+                width: 65px;
+                height: 65px;
+            }
+
+            .details h4 {
+                font-size: 13px;
+            }
+
+            .details p {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header>
+        <a href="profil-cultivateur.html" class="back" aria-label="Retour au profil">‹</a>
+        <h1>Historique des signalements</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- INTRODUCTION -->
+        <section class="intro">
+            <h2>Mes signalements</h2>
+            <p>Retrouvez toutes vos récoltes signalées et suivez leur évolution.</p>
+        </section>
+
+        <!-- STATISTIQUES -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <strong id="total">4</strong>
+                <span>Total</span>
+            </div>
+
+            <div class="summary-card">
+                <strong id="waiting">1</strong>
+                <span>En attente</span>
+            </div>
+
+            <div class="summary-card">
+                <strong id="approved">1</strong>
+                <span>Validés</span>
+            </div>
+
+        </section>
+
+        <!-- RECHERCHE -->
+        <div class="search-box">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Rechercher une récolte..."
+                aria-label="Rechercher une récolte"
+            >
+        </div>
+
+        <!-- FILTRES -->
+        <div class="filters">
+
+            <button type="button" class="filter-btn active" data-filter="all">
+                Tous
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="pending">
+                En attente
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="validated">
+                Validés
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="rejected">
+                Refusés
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="harvested">
+                Récoltés
+            </button>
+
+        </div>
+
+        <!-- LISTE DES SIGNALEMENTS -->
+        <div class="section-title">
+            <h3>Mes récoltes signalées</h3>
+            <span id="resultCount">4 résultats</span>
+        </div>
+
+        <section id="reportsList">
+
+            <!-- TOMATES -->
+            <article
+                class="signalement"
+                data-status="pending"
+                data-name="Tomates fraîches"
+                tabindex="0"
+                role="button"
+                aria-label="Voir les détails du signalement des tomates"
+            >
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200"
+                    alt="Tomates"
+                >
+
+                <div class="details">
+                    <h4>Tomates fraîches</h4>
+                    <p>Quantité : 250 kg</p>
+                    <p>Signalé le : 10 décembre 2026</p>
+                    <span class="status pending">En attente</span>
+                </div>
+
+                <span class="arrow">›</span>
+            </article>
+
+            <!-- MAÏS -->
+            <article
+                class="signalement"
+                data-status="validated"
+                data-name="Maïs jaune"
+                tabindex="0"
+                role="button"
+                aria-label="Voir les détails du signalement du maïs"
+            >
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=200"
+                    alt="Maïs"
+                >
+
+                <div class="details">
+                    <h4>Maïs jaune</h4>
+                    <p>Quantité : 500 kg</p>
+                    <p>Signalé le : 5 décembre 2026</p>
+                    <span class="status validated">Validé</span>
+                </div>
+
+                <span class="arrow">›</span>
+            </article>
+
+            <!-- MANIOC -->
+            <article
+                class="signalement"
+                data-status="harvested"
+                data-name="Manioc"
+                tabindex="0"
+                role="button"
+                aria-label="Voir les détails du signalement du manioc"
+            >
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=200"
+                    alt="Manioc"
+                >
+
+                <div class="details">
+                    <h4>Manioc</h4>
+                    <p>Quantité : 300 kg</p>
+                    <p>Signalé le : 28 novembre 2026</p>
+                    <span class="status harvested">Récolté</span>
+                </div>
+
+                <span class="arrow">›</span>
+            </article>
+
+            <!-- HARICOTS -->
+            <article
+                class="signalement"
+                data-status="rejected"
+                data-name="Haricots rouges"
+                tabindex="0"
+                role="button"
+                aria-label="Voir les détails du signalement des haricots"
+            >
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=200"
+                    alt="Haricots rouges"
+                >
+
+                <div class="details">
+                    <h4>Haricots rouges</h4>
+                    <p>Quantité : 100 kg</p>
+                    <p>Signalé le : 20 novembre 2026</p>
+                    <span class="status rejected">Refusé</span>
+                </div>
+
+                <span class="arrow">›</span>
+            </article>
+
+        </section>
+
+        <!-- MESSAGE SI AUCUN RÉSULTAT -->
+        <div class="empty" id="emptyMessage">
+            <div>🌱</div>
+            <p>Aucun signalement trouvé.</p>
+        </div>
+
+        <!-- NOUVEAU SIGNALEMENT -->
+        <a href="signaler-recolte.html" class="new-button">
+            + Signaler une nouvelle récolte
+        </a>
+
+    </main>
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <a href="accueil-cultivateur.html">
+            <span>⌂</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html">
+            <span>🌱</span>
+            Cultures
+        </a>
+
+        <a href="signaler-recolte.html">
+            <span>＋</span>
+            Signaler
+        </a>
+
+        <a href="messagerie.html">
+            <span>✉</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="active">
+            <span>👤</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+    let currentFilter = "all";
+
+    const searchInput = document.getElementById("searchInput");
+    const reports = document.querySelectorAll(".signalement");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // CHANGER DE FILTRE
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            currentFilter = button.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterReports();
+        });
+
+    });
+
+    // RECHERCHE ET FILTRAGE
+    function filterReports() {
+
+        const search = searchInput.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        reports.forEach(report => {
+
+            const status = report.dataset.status;
+            const name = report.dataset.name.toLowerCase();
+
+            const matchesStatus =
+                currentFilter === "all" || status === currentFilter;
+
+            const matchesSearch = name.includes(search);
+
+            if (matchesStatus && matchesSearch) {
+
+                report.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                report.style.display = "none";
+
+            }
+
+        });
+
+        document.getElementById("resultCount").textContent =
+            visibleCount + (visibleCount > 1 ? " résultats" : " résultat");
+
+        document.getElementById("emptyMessage").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterReports);
+
+    // OUVRIR LES DÉTAILS D'UN SIGNALEMENT
+    function openReportDetails() {
+        window.location.href = "details-signalement.html";
+    }
+
+    reports.forEach(report => {
+
+        report.addEventListener("click", openReportDetails);
+
+        report.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openReportDetails();
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroMarché - Messagerie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #075b35;
+    --dark: #06452b;
+    --light: #e4f1d5;
+    --cream: #faf8ed;
+    --text: #183c2b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #e8e6d9;
+    color: var(--text);
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding-bottom: 95px;
+}
+
+/* EN-TÊTE */
+
+.header {
+    background: white;
+    padding: 20px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h1 {
+    font-size: 20px;
+    color: var(--dark);
+}
+
+.new-message {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--green);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* RECHERCHE */
+
+.search-box {
+    margin: 17px 15px;
+    background: white;
+    border: 1px solid #e4e7dc;
+    border-radius: 25px;
+    padding: 12px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-box span {
+    font-size: 17px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    width: 100%;
+}
+
+/* FILTRES */
+
+.filters {
+    display: flex;
+    gap: 9px;
+    padding: 0 15px 18px;
+}
+
+.filter {
+    flex: 1;
+    padding: 10px 5px;
+    border: 1px solid #e2e6db;
+    border-radius: 22px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #53675a;
+}
+
+.filter.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+/* CONVERSATIONS */
+
+.conversations {
+    padding: 0 15px;
+}
+
+.conversation {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8e9df;
+    cursor: pointer;
+}
+
+.avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.online {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    background: #42ad55;
+}
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.conversation-top strong {
+    font-size: 11px;
+}
+
+.time {
+    font-size: 9px;
+    color: #819084;
+}
+
+.role {
+    display: block;
+    color: #718075;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.last-message {
+    font-size: 10px;
+    color: #657468;
+    margin-top: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.unread {
+    background: var(--green);
+    color: white;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.empty {
+    display: none;
+    padding: 35px 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #77877b;
+}
+
+/* BOUTON NOUVEAU MESSAGE */
+
+.floating-btn {
+    position: fixed;
+    bottom: 90px;
+    left: calc(50% + 80px);
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px #00000020;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 3px 13px;
+    box-shadow: 0 -3px 12px #00000012;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 9px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    font-weight: 800;
+}
+
+@media (min-width: 500px) {
+    .app {
+        box-shadow: 0 0 25px #00000020;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <h1>Messagerie</h1>
+        <button class="new-message" onclick="newMessage()">+</button>
+    </header>
+
+    <!-- RECHERCHE -->
+    <div class="search-box">
+        <span>🔍</span>
+        <input type="search" id="search"
+               placeholder="Rechercher une conversation..."
+               oninput="searchConversations()">
+    </div>
+
+    <!-- FILTRES -->
+    <div class="filters">
+
+        <button class="filter active"
+                onclick="filterMessages('all', this)">
+            Tous
+        </button>
+
+        <button class="filter"
+                onclick="filterMessages('commercant', this)">
+            Commerçants
+        </button>
+
+        <button class="filter"
+                onclick="filterMessages('client', this)">
+            Clients
+        </button>
+
+    </div>
+
+    <!-- LISTE DES CONVERSATIONS -->
+    <main class="conversations" id="conversations">
+
+        <article class="conversation"
+                 data-role="commercant"
+                 data-name="M. Ibrahim"
+                 onclick="openConversation('M. Ibrahim')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=12" alt="M. Ibrahim">
+                <span class="online"></span>
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>M. Ibrahim (Commerçant)</strong>
+                    <span class="time">10:24</span>
+                </div>
+
+                <p class="last-message">
+                    Bonjour ! Je suis intéressé par vos tomates.
+                </p>
+            </div>
+
+            <span class="unread">2</span>
+
+        </article>
+
+        <article class="conversation"
+                 data-role="commercant"
+                 data-name="Mme Sali"
+                 onclick="openConversation('Mme Sali')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=47" alt="Mme Sali">
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Mme Sali (Commerçante)</strong>
+                    <span class="time">Hier</span>
+                </div>
+
+                <p class="last-message">
+                    Ok, je prends 500 kg de maïs.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="conversation"
+                 data-role="client"
+                 data-name="Pierre"
+                 onclick="openConversation('Pierre')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=11" alt="Pierre">
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Pierre (Client)</strong>
+                    <span class="time">Hier</span>
+                </div>
+
+                <p class="last-message">
+                    Bonjour, est-ce que vous avez encore des tomates ?
+                </p>
+            </div>
+
+        </article>
+
+        <article class="conversation"
+                 data-role="commercant"
+                 data-name="M. Ali"
+                 onclick="openConversation('M. Ali')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=68" alt="M. Ali">
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>M. Ali (Commerçant)</strong>
+                    <span class="time">10 nov.</span>
+                </div>
+
+                <p class="last-message">
+                    Pouvez-vous me donner plus de détails ?
+                </p>
+            </div>
+
+        </article>
+
+        <article class="conversation"
+                 data-role="commercant"
+                 data-name="Mme Diallo"
+                 onclick="openConversation('Mme Diallo')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=44" alt="Mme Diallo">
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Mme Diallo (Commerçante)</strong>
+                    <span class="time">8 nov.</span>
+                </div>
+
+                <p class="last-message">
+                    Merci pour la qualité de vos produits !
+                </p>
+            </div>
+
+        </article>
+
+        <article class="conversation"
+                 data-role="client"
+                 data-name="Jean"
+                 onclick="openConversation('Jean')">
+
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/100?img=13" alt="Jean">
+            </div>
+
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <strong>Jean (Client)</strong>
+                    <span class="time">5 nov.</span>
+                </div>
+
+                <p class="last-message">
+                    Ok merci beaucoup !
+                </p>
+            </div>
+
+        </article>
+
+        <div class="empty" id="empty">
+            Aucune conversation trouvée.
+        </div>
+
+    </main>
+
+    <button class="floating-btn" onclick="newMessage()">
+        ✎ Nouveau message
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <a href="accueil-cultivateur.html" class="nav-item">
+            <span>🏠</span>
+            Accueil
+        </a>
+
+        <a href="mes-cultures.html" class="nav-item">
+            <span>🌱</span>
+            Mes cultures
+        </a>
+
+        <a href="historique-signalements.html" class="nav-item">
+            <span>♡</span>
+            Signalements
+        </a>
+
+        <a href="messagerie.html" class="nav-item active">
+            <span>💬</span>
+            Messages
+        </a>
+
+        <a href="profil-cultivateur.html" class="nav-item">
+            <span>♙</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script>
+
+let currentFilter = 'all';
+
+function filterMessages(role, button) {
+
+    currentFilter = role;
+
+    document.querySelectorAll('.filter').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    searchConversations();
+}
+
+function searchConversations() {
+
+    const search = document.getElementById('search').value.toLowerCase();
+
+    const conversations = document.querySelectorAll('.conversation');
+
+    let visible = 0;
+
+    conversations.forEach(item => {
+
+        const role = item.dataset.role;
+        const name = item.dataset.name.toLowerCase();
+        const message = item.querySelector('.last-message').textContent.toLowerCase();
+
+        const matchesRole =
+            currentFilter === 'all' || role === currentFilter;
+
+        const matchesSearch =
+            name.includes(search) || message.includes(search);
+
+        const show = matchesRole && matchesSearch;
+
+        item.style.display = show ? 'flex' : 'none';
+
+        if (show) visible++;
+    });
+
+    document.getElementById('empty').style.display =
+        visible === 0 ? 'block' : 'none';
+}
+
+function openConversation(name) {
+
+    alert(
+        'Ouverture de la conversation avec ' + name +
+        '.\n\nLa discussion détaillée sera développée dans une prochaine étape.'
+    );
+}
+
+function newMessage() {
+
+    alert(
+        'La recherche de destinataires sera activée après le branchement à la base de données.'
+    );
+}
+
+</script>
+
+</body>
+</html>

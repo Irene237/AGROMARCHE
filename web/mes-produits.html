@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes produits - AgroMarché</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #eceae2;
+    color: #15351e;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 410px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #faf8ec 0%, #f5f3e4 100%);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 90px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+@media (min-width: 480px) {
+    .app-shell {
+        min-height: 880px;
+        border-radius: 36px;
+        margin: 18px 0;
+    }
+}
+
+/* HEADER */
+.top-header {
+    padding: 20px 18px 16px;
+    background: linear-gradient(135deg, #165429, #0e3d1c);
+    color: white;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 6px 16px rgba(14,61,28,.16);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #f5bd32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #174b25;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.brand-name span {
+    color: #f4c34a;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    margin-top: 3px;
+    color: #e0ebdc;
+    font-style: italic;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.header-icons a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+.header-icons svg {
+    width: 23px;
+    height: 23px;
+}
+
+.notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e33b32;
+    color: white;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.page-heading h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #dce9dc;
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+/* CONTENU */
+.main-content {
+    padding: 18px;
+}
+
+/* STATISTIQUES */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: #fffef8;
+    border: 1px solid #e5e2ce;
+    border-radius: 15px;
+    padding: 13px 5px;
+    text-align: center;
+    box-shadow: 0 3px 9px rgba(35,55,25,.05);
+}
+
+.summary-card .icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.summary-card strong {
+    display: block;
+    color: #165429;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.summary-card span {
+    display: block;
+    color: #6d786c;
+    font-size: 9.5px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* AJOUT PRODUIT */
+.add-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    background: linear-gradient(110deg, #e2f0d9, #f2f5df);
+    border: 1px solid #cbdcbd;
+    border-radius: 17px;
+    margin-bottom: 20px;
+}
+
+.add-banner h3 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.add-banner p {
+    font-size: 10px;
+    color: #607260;
+    line-height: 1.4;
+}
+
+.add-btn {
+    flex-shrink: 0;
+    background: #165429;
+    color: white;
+    text-decoration: none;
+    border-radius: 11px;
+    padding: 11px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* RECHERCHE */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fffef8;
+    border: 1px solid #e4e1cf;
+    border-radius: 13px;
+    padding: 0 13px;
+    height: 46px;
+    margin-bottom: 15px;
+}
+
+.search-box svg {
+    width: 19px;
+    height: 19px;
+    color: #6c806e;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    color: #15351e;
+}
+
+/* FILTRES */
+.filter-title {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.filters {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    margin-bottom: 17px;
+    scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    flex-shrink: 0;
+    border: 1px solid #dcdcc9;
+    background: #fffef8;
+    color: #526353;
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #165429;
+    border-color: #165429;
+    color: white;
+}
+
+/* TITRE CATALOGUE */
+.catalogue-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.catalogue-heading h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.catalogue-heading span {
+    font-size: 10px;
+    color: #718071;
+    font-weight: 600;
+}
+
+/* CARTES PRODUITS */
+.product-card {
+    background: #fffef8;
+    border: 1px solid #e5e2cf;
+    border-radius: 17px;
+    padding: 10px;
+    display: flex;
+    gap: 11px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(35,55,25,.05);
+}
+
+.product-image {
+    width: 100px;
+    min-width: 100px;
+    height: 108px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e9eddf;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stock-label {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    border-radius: 20px;
+    padding: 4px 7px;
+    font-size: 8px;
+    font-weight: 800;
+    background: #d8efd2;
+    color: #216b2f;
+}
+
+.stock-label.low {
+    background: #fff0c7;
+    color: #a66a00;
+}
+
+.stock-label.out {
+    background: #fbdcda;
+    color: #b62c27;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 0;
+}
+
+.product-category {
+    color: #849080;
+    font-size: 9px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.product-info h3 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #17331e;
+}
+
+.product-description {
+    color: #718071;
+    font-size: 9px;
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+.product-price {
+    color: #1b7134;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.product-quantity {
+    font-size: 9px;
+    color: #69786a;
+    font-weight: 600;
+}
+
+.product-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #e7f0df;
+    color: #205a2b;
+}
+
+.delete-btn {
+    background: #fae7e5;
+    color: #b42e27;
+}
+
+/* AUCUN RÉSULTAT */
+.empty-state {
+    display: none;
+    background: #fffef8;
+    border: 1px dashed #c9d4c2;
+    border-radius: 15px;
+    text-align: center;
+    padding: 30px 15px;
+    color: #758174;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.empty-state strong {
+    display: block;
+    font-size: 14px;
+    color: #285b32;
+    margin-bottom: 5px;
+}
+
+/* NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 410px;
+    background: #fff;
+    border-top: 1px solid #e6e8df;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 9px 4px 11px;
+    z-index: 30;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.05);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #788278;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-item.active {
+    color: #165429;
+    font-weight: 800;
+}
+
+@media (min-width: 480px) {
+    .bottom-nav {
+        border-bottom-left-radius: 36px;
+        border-bottom-right-radius: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- EN-TÊTE -->
+    <header class="top-header">
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-icon">🌱</div>
+                <div>
+                    <div class="brand-name">AGRO<span>MARCHÉ</span></div>
+                    <small>Cultiver • Échanger • Prospérer</small>
+                </div>
+            </div>
+
+            <div class="header-icons">
+                <a href="notifications-commercant.html" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span class="notif-badge">2</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="page-heading">
+            <h1>Mes produits 🛒</h1>
+            <p>Gérez votre catalogue et suivez vos stocks en un seul endroit.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- STATISTIQUES -->
+        <section class="summary-grid">
+            <div class="summary-card">
+                <div class="icon">📦</div>
+                <strong id="totalProducts">06</strong>
+                <span>Produits</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">✅</div>
+                <strong id="availableProducts">04</strong>
+                <span>Disponibles</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">⚠️</div>
+                <strong id="lowProducts">02</strong>
+                <span>Stock faible</span>
+            </div>
+        </section>
+
+        <!-- AJOUT -->
+        <section class="add-banner">
+            <div>
+                <h3>Un nouveau produit à vendre ?</h3>
+                <p>Ajoutez-le à votre catalogue en quelques étapes.</p>
+            </div>
+
+            <a href="ajouter-produit.html" class="add-btn">
+                <span>＋</span> Ajouter
+            </a>
+        </section>
+
+        <!-- RECHERCHE -->
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Rechercher un produit...">
+        </div>
+
+        <!-- FILTRES -->
+        <div class="filter-title">Filtrer les produits</div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="legumes">Légumes</button>
+            <button class="filter-btn" data-filter="cereales">Céréales</button>
+            <button class="filter-btn" data-filter="fruits">Fruits</button>
+            <button class="filter-btn" data-filter="available">Disponibles</button>
+            <button class="filter-btn" data-filter="low">Stock faible</button>
+        </div>
+
+        <!-- CATALOGUE -->
+        <div class="catalogue-heading">
+            <h2>Mon catalogue</h2>
+            <span id="resultCount">6 produits</span>
+        </div>
+
+        <section id="productList">
+
+            <!-- PRODUIT 1 -->
+            <article class="product-card" data-category="legumes" data-stock="available">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=300&q=80" alt="Tomates fraîches">
+                    <span class="stock-label">Disponible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Légumes</div>
+                    <h3>Tomates fraîches</h3>
+                    <p class="product-description">Tomates rouges de qualité, récolte locale.</p>
+                    <div class="product-price">1 000 FCFA/kg</div>
+                    <div class="product-quantity">Stock : 120 kg</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Tomates fraîches')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUIT 2 -->
+            <article class="product-card" data-category="cereales" data-stock="available">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=300&q=80" alt="Maïs jaune">
+                    <span class="stock-label">Disponible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Céréales</div>
+                    <h3>Maïs jaune</h3>
+                    <p class="product-description">Maïs sec, propre et bien conservé.</p>
+                    <div class="product-price">600 FCFA/kg</div>
+                    <div class="product-quantity">Stock : 250 kg</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Maïs jaune')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUIT 3 -->
+            <article class="product-card" data-category="legumes" data-stock="low">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=300&q=80" alt="Pommes de terre">
+                    <span class="stock-label low">Stock faible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Légumes</div>
+                    <h3>Pommes de terre</h3>
+                    <p class="product-description">Pommes de terre fraîches du Cameroun.</p>
+                    <div class="product-price">800 FCFA/kg</div>
+                    <div class="product-quantity">Stock : 8 kg</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Pommes de terre')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUIT 4 -->
+            <article class="product-card" data-category="fruits" data-stock="available">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=300&q=80" alt="Mangues">
+                    <span class="stock-label">Disponible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Fruits</div>
+                    <h3>Mangues fraîches</h3>
+                    <p class="product-description">Mangues mûres, sucrées et naturelles.</p>
+                    <div class="product-price">500 FCFA/kg</div>
+                    <div class="product-quantity">Stock : 75 kg</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Mangues fraîches')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUIT 5 -->
+            <article class="product-card" data-category="legumes" data-stock="low">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=80" alt="Légumes verts">
+                    <span class="stock-label low">Stock faible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Légumes</div>
+                    <h3>Légumes verts</h3>
+                    <p class="product-description">Légumes frais pour vos repas.</p>
+                    <div class="product-price">700 FCFA/lot</div>
+                    <div class="product-quantity">Stock : 5 lots</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Légumes verts')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUIT 6 -->
+            <article class="product-card" data-category="cereales" data-stock="available">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=300&q=80" alt="Haricots rouges">
+                    <span class="stock-label">Disponible</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Céréales</div>
+                    <h3>Haricots rouges</h3>
+                    <p class="product-description">Haricots secs soigneusement triés.</p>
+                    <div class="product-price">1 200 FCFA/kg</div>
+                    <div class="product-quantity">Stock : 90 kg</div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct('Haricots rouges')">✎ Modifier</button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(this)">Supprimer</button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="empty-state" id="emptyState">
+            <strong>Aucun produit trouvé</strong>
+            Essayez une autre recherche ou modifiez votre filtre.
+        </div>
+
+    </main>
+
+    <!-- NAVIGATION INFÉRIEURE -->
+    <nav class="bottom-nav">
+        <a href="accueil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-produits.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 7h18l-2 13H5L3 7z"/>
+                <path d="M8 7V4a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span>Produits</span>
+        </a>
+
+        <a href="mes-ventes.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20V10"/>
+                <path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/>
+                <path d="M12 12c4 0 6-3 6-6-3 0-6 2-6 6z"/>
+            </svg>
+            <span>Ventes</span>
+        </a>
+
+        <a href="messagerie-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Messages</span>
+        </a>
+
+        <a href="profil-commercant.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+</div>
+
+<script>
+// RECHERCHE ET FILTRES
+const searchInput = document.getElementById('searchInput');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const productCards = document.querySelectorAll('.product-card');
+const resultCount = document.getElementById('resultCount');
+const emptyState = document.getElementById('emptyState');
+
+let currentFilter = 'all';
+
+function filterProducts() {
+    const search = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    productCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const category = card.dataset.category;
+        const stock = card.dataset.stock;
+
+        const matchesSearch = text.includes(search);
+
+        let matchesFilter = true;
+
+        if (currentFilter === 'legumes' || currentFilter === 'cereales' || currentFilter === 'fruits') {
+            matchesFilter = category === currentFilter;
+        } else if (currentFilter === 'available') {
+            matchesFilter = stock === 'available';
+        } else if (currentFilter === 'low') {
+            matchesFilter = stock === 'low';
+        }
+
+        const visible = matchesSearch && matchesFilter;
+
+        card.style.display = visible ? 'flex' : 'none';
+
+        if (visible) visibleCount++;
+    });
+
+    resultCount.textContent = visibleCount + (visibleCount > 1 ? ' produits' : ' produit');
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', filterProducts);
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        currentFilter = button.dataset.filter;
+        filterProducts();
+    });
+});
+
+// MODIFICATION PROVISOIRE
+function editProduct(name) {
+    alert('La modification de "' + name + '" sera disponible avec le formulaire de gestion des produits.');
+}
+
+// SUPPRESSION PROVISOIRE DANS LA PAGE
+function deleteProduct(button) {
+    const card = button.closest('.product-card');
+    const name = card.querySelector('h3').textContent;
+
+    if (confirm('Voulez-vous vraiment retirer "' + name + '" de cette liste de démonstration ?')) {
+        card.remove();
+        updateStatistics();
+        filterProducts();
+    }
+}
+
+// MISE À JOUR DES STATISTIQUES DE DÉMONSTRATION
+function updateStatistics() {
+    const cards = [...document.querySelectorAll('.product-card')];
+    const available = cards.filter(card => card.dataset.stock === 'available').length;
+    const low = cards.filter(card => card.dataset.stock === 'low').length;
+
+    document.getElementById('totalProducts').textContent = String(cards.length).padStart(2, '0');
+    document.getElementById('availableProducts').textContent = String(available).padStart(2, '0');
+    document.getElementById('lowProducts').textContent = String(low).padStart(2, '0');
+}
+</script>
+
+</body>
+</html>

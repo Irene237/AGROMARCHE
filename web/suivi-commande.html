@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Suivi de commande</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174d35;
+            --dark: #103b29;
+            --yellow: #f2bd43;
+            --cream: #f8f7f0;
+            --text: #26352c;
+            --muted: #89928b;
+            --white: #fff;
+            --green-light: #e8f1e9;
+            --border: #eeeee7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8ece8;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+            box-shadow: 0 0 25px rgba(0,0,0,.08);
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--green);
+            color: white;
+            padding: 20px 18px 23px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-btn {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 19px;
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            color: #dce9df;
+            margin-top: 16px;
+        }
+
+        /* CONTENU */
+        .content {
+            padding: 18px 17px;
+        }
+
+        .order-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .order-label {
+            font-size: 9px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .order-number {
+            font-size: 14px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .status-badge {
+            background: #fff3d7;
+            color: #a26d0a;
+            padding: 7px 9px;
+            border-radius: 8px;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .order-date {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 15px 0;
+        }
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-info span {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .summary-info strong {
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        /* TITRES */
+        .section-heading {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin: 22px 0 13px;
+        }
+
+        /* PROGRESSION */
+        .tracking-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 17px 15px;
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .tracking-header strong {
+            font-size: 11px;
+            color: var(--dark);
+        }
+
+        .progress-percent {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: #edf0e9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-fill {
+            width: 60%;
+            height: 100%;
+            background: var(--green);
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 31px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 9px;
+            bottom: 24px;
+            width: 2px;
+            background: #e5eae4;
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-bottom: 22px;
+        }
+
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .step-icon {
+            position: absolute;
+            left: -31px;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #edf0e9;
+            color: #9aa49b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            z-index: 1;
+        }
+
+        .timeline-step.completed .step-icon {
+            background: var(--green);
+            color: white;
+        }
+
+        .timeline-step.current .step-icon {
+            background: var(--yellow);
+            color: var(--dark);
+            box-shadow: 0 0 0 4px #fff4d7;
+        }
+
+        .step-title {
+            font-size: 10px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .step-description {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .step-time {
+            font-size: 8px;
+            color: #9aa49b;
+            margin-top: 5px;
+        }
+
+        .timeline-step.current .step-title {
+            color: #b17c18;
+        }
+
+        /* LIVRAISON */
+        .delivery-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 14px;
+        }
+
+        .delivery-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .delivery-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .delivery-info {
+            flex: 1;
+        }
+
+        .delivery-info strong {
+            display: block;
+            font-size: 10px;
+            color: var(--dark);
+        }
+
+        .delivery-info span {
+            display: block;
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .delivery-price {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .destination {
+            margin-top: 14px;
+            background: #f7f8f3;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .destination strong {
+            font-size: 9px;
+            color: var(--dark);
+        }
+
+        .destination p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        /* LIVREUR */
+        .courier-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 14px;
+        }
+
+        .courier-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .courier-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--green-light);
+        }
+
+        .courier-info {
+            flex: 1;
+        }
+
+        .courier-info strong {
+            font-size: 10px;
+            color: var(--dark);
+        }
+
+        .courier-info p {
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .call-btn {
+            border: none;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 9px;
+            padding: 10px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* PRODUITS */
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 12px;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 12px;
+        }
+
+        .product-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-image {
+            width: 52px;
+            height: 52px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info strong {
+            font-size: 10px;
+            color: var(--dark);
+            display: block;
+        }
+
+        .product-info span {
+            font-size: 8px;
+            color: var(--muted);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .product-total {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        /* TOTAL */
+        .total-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 11px;
+            font-size: 9px;
+            color: #69746b;
+        }
+
+        .total-row strong {
+            color: var(--text);
+        }
+
+        .total-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grand-total span {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .grand-total strong {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        /* ACTIONS */
+        .action-buttons {
+            display: flex;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            flex: 1;
+            border-radius: 11px;
+            padding: 12px 7px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .contact-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+        }
+
+        .history-btn {
+            background: white;
+            border: 1px solid var(--green);
+            color: var(--green);
+        }
+
+        /* NAVIGATION */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 410px;
+            height: 76px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eeeeea;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #929b93;
+            font-size: 9px;
+            font-weight: 600;
+            min-width: 55px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--green);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 200;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (min-width: 411px) {
+            .bottom-nav {
+                border-radius: 15px 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="historique-commandes.html" class="header-btn" aria-label="Retour">←</a>
+
+            <div class="header-title">Suivi de commande</div>
+
+            <a href="notifications-client.html" class="header-btn" aria-label="Notifications">♧</a>
+        </div>
+
+        <p class="header-subtitle">
+            Suivez votre commande en temps réel.
+        </p>
+    </header>
+
+    <main class="content">
+
+        <!-- INFORMATIONS COMMANDE -->
+        <section class="order-card">
+
+            <div class="order-top">
+                <div>
+                    <p class="order-label">NUMÉRO DE COMMANDE</p>
+                    <h1 class="order-number">#AGM-2026-0048</h1>
+                </div>
+
+                <span class="status-badge" id="statusBadge">
+                    En livraison
+                </span>
+            </div>
+
+            <p class="order-date">
+                Commande passée le 13 décembre 2026
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="order-summary">
+
+                <div class="summary-info">
+                    <span>Nombre de produits</span>
+                    <strong>3 articles</strong>
+                </div>
+
+                <div class="summary-info">
+                    <span>Livraison estimée</span>
+                    <strong id="deliveryDate">14 décembre 2026</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROGRESSION -->
+        <h2 class="section-heading">État de votre commande</h2>
+
+        <section class="tracking-card">
+
+            <div class="tracking-header">
+                <strong>Progression de la livraison</strong>
+                <span class="progress-percent" id="progressPercent">60 %</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="timeline" id="timeline">
+
+                <div class="timeline-step completed">
+                    <div class="step-icon">✓</div>
+                    <h3 class="step-title">Commande confirmée</h3>
+                    <p class="step-description">
+                        Votre commande a été reçue et confirmée.
+                    </p>
+                    <p class="step-time">13 décembre • 09h15</p>
+                </div>
+
+                <div class="timeline-step completed">
+                    <div class="step-icon">✓</div>
+                    <h3 class="step-title">Préparation des produits</h3>
+                    <p class="step-description">
+                        Les produits sont préparés par le commerçant.
+                    </p>
+                    <p class="step-time">13 décembre • 10h30</p>
+                </div>
+
+                <div class="timeline-step current">
+                    <div class="step-icon">3</div>
+                    <h3 class="step-title">Commande en livraison</h3>
+                    <p class="step-description">
+                        Votre commande est en route vers votre adresse.
+                    </p>
+                    <p class="step-time">13 décembre • 12h00</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-icon">4</div>
+                    <h3 class="step-title">Commande livrée</h3>
+                    <p class="step-description">
+                        Vous recevrez une confirmation lorsque votre
+                        commande sera remise.
+                    </p>
+                    <p class="step-time">En attente</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LIVRAISON -->
+        <h2 class="section-heading">Informations de livraison</h2>
+
+        <section class="delivery-card">
+
+            <div class="delivery-row">
+
+                <div class="delivery-icon">🚚</div>
+
+                <div class="delivery-info">
+                    <strong>Livraison à domicile</strong>
+                    <span>Livraison standard</span>
+                </div>
+
+                <span class="delivery-price">1 500 FCFA</span>
+
+            </div>
+
+            <div class="destination">
+                <strong>Adresse de destination</strong>
+                <p>
+                    📍 Quartier Bastos<br>
+                    Yaoundé, Cameroun
+                </p>
+            </div>
+
+        </section>
+
+        <!-- LIVREUR -->
+        <h2 class="section-heading">Votre livreur</h2>
+
+        <section class="courier-card">
+
+            <div class="courier-row">
+
+                <img
+                    class="courier-avatar"
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150"
+                    alt="Photo du livreur">
+
+                <div class="courier-info">
+                    <strong>Jean Mbarga</strong>
+                    <p>🚚 Livreur AgroMarché</p>
+                    <p>⭐ 4.7/5 • Livreur vérifié</p>
+                </div>
+
+                <button class="call-btn" id="callBtn" type="button">
+                    ☎ Appeler
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUITS COMMANDÉS -->
+        <h2 class="section-heading">Produits commandés</h2>
+
+        <section class="product-card">
+
+            <div class="product-row">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200"
+                    alt="Tomates">
+
+                <div class="product-info">
+                    <strong>Tomates fraîches</strong>
+                    <span>2 kg × 1 200 FCFA</span>
+                </div>
+
+                <span class="product-total">2 400 FCFA</span>
+
+            </div>
+
+            <div class="product-row">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=200"
+                    alt="Maïs">
+
+                <div class="product-info">
+                    <strong>Maïs frais</strong>
+                    <span>1 kg × 800 FCFA</span>
+                </div>
+
+                <span class="product-total">800 FCFA</span>
+
+            </div>
+
+            <div class="product-row">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200"
+                    alt="Pommes">
+
+                <div class="product-info">
+                    <strong>Pommes fraîches</strong>
+                    <span>1 kg × 1 500 FCFA</span>
+                </div>
+
+                <span class="product-total">1 500 FCFA</span>
+
+            </div>
+
+        </section>
+
+        <!-- MONTANT -->
+        <h2 class="section-heading">Récapitulatif du paiement</h2>
+
+        <section class="total-card">
+
+            <div class="total-row">
+                <span>Sous-total des produits</span>
+                <strong>4 700 FCFA</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Frais de livraison</span>
+                <strong>1 500 FCFA</strong>
+            </div>
+
+            <div class="total-divider"></div>
+
+            <div class="grand-total">
+                <span>Total de la commande</span>
+                <strong>6 200 FCFA</strong>
+            </div>
+
+        </section>
+
+        <!-- ACTIONS -->
+        <div class="action-buttons">
+
+            <a href="messagerie-client.html" class="contact-btn">
+                Contacter le commerçant
+            </a>
+
+            <a href="historique-commandes.html" class="history-btn">
+                Mes commandes
+            </a>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="accueil-client.html" class="nav-item">
+        <span>⌂</span>
+        <span>Accueil</span>
+    </a>
+
+    <a href="recherche-produits.html" class="nav-item">
+        <span>🔍</span>
+        <span>Explorer</span>
+    </a>
+
+    <a href="panier.html" class="nav-item">
+        <span>🛒</span>
+        <span>Panier</span>
+    </a>
+
+    <a href="favoris.html" class="nav-item">
+        <span>♡</span>
+        <span>Favoris</span>
+    </a>
+
+    <a href="profil-client.html" class="nav-item">
+        <span>♙</span>
+        <span>Profil</span>
+    </a>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    let toastTimer;
+
+    // NOTIFICATION TEMPORAIRE
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // BOUTON APPELER LE LIVREUR
+    document.getElementById('callBtn').addEventListener('click', () => {
+        showToast('Le numéro du livreur sera disponible après connexion au backend.');
+    });
+</script>
+
+</body>
+</html>
