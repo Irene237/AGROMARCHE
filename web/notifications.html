@@ -329,7 +329,7 @@
         <section class="notification-summary">
             <div>
                 <p>Notifications non lues</p>
-                <strong id="unreadCount">4</strong>
+                <strong id="unreadCount">0</strong>
             </div>
 
             <div class="summary-icon">🔔</div>
@@ -349,104 +349,7 @@
             </button>
         </div>
 
-        <section id="notificationList">
-
-            <p class="date-heading">AUJOURD'HUI</p>
-
-            <article class="notification unread" data-read="false">
-                <div class="notification-icon icon-green">🌱</div>
-
-                <div class="notification-content">
-                    <h3>Récolte validée</h3>
-                    <p>
-                        Votre signalement de tomates fraîches a été validé.
-                        Votre récolte est maintenant visible par les commerçants.
-                    </p>
-                    <span class="notification-time">Il y a 30 minutes</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification unread" data-read="false">
-                <div class="notification-icon icon-yellow">🛒</div>
-
-                <div class="notification-content">
-                    <h3>Nouveau commerçant intéressé</h3>
-                    <p>
-                        Un commerçant souhaite acheter votre maïs jaune.
-                        Consultez vos demandes.
-                    </p>
-                    <span class="notification-time">Il y a 2 heures</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <p class="date-heading">HIER</p>
-
-            <article class="notification unread" data-read="false">
-                <div class="notification-icon icon-blue">💬</div>
-
-                <div class="notification-content">
-                    <h3>Nouveau message</h3>
-                    <p>
-                        Ibrahim vous a envoyé un message concernant
-                        la disponibilité de vos récoltes.
-                    </p>
-                    <span class="notification-time">Hier à 15:40</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification unread" data-read="false">
-                <div class="notification-icon icon-red">⚠️</div>
-
-                <div class="notification-content">
-                    <h3>Signalement à vérifier</h3>
-                    <p>
-                        Votre signalement de haricots a été refusé.
-                        Consultez les détails pour connaître la raison.
-                    </p>
-                    <span class="notification-time">Hier à 10:20</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <p class="date-heading">CETTE SEMAINE</p>
-
-            <article class="notification read" data-read="true">
-                <div class="notification-icon icon-green">⭐</div>
-
-                <div class="notification-content">
-                    <h3>Nouvel avis reçu</h3>
-                    <p>
-                        Un client vous a attribué une note de 5 étoiles
-                        après une transaction.
-                    </p>
-                    <span class="notification-time">Il y a 3 jours</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification read" data-read="true">
-                <div class="notification-icon icon-blue">📦</div>
-
-                <div class="notification-content">
-                    <h3>Récolte enregistrée</h3>
-                    <p>
-                        Votre signalement de manioc a bien été enregistré.
-                    </p>
-                    <span class="notification-time">Il y a 5 jours</span>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-        </section>
+        <section id="notificationList"></section>
 
         <div class="empty" id="emptyMessage">
             <div>🔔</div>
@@ -479,86 +382,308 @@
 
 </div>
 
+
 <script>
-    function updateUnreadCount() {
-        const unread = document.querySelectorAll(
-            '.notification[data-read="false"]'
-        ).length;
+const API_URL = "http://localhost:8081/api";
 
-        document.getElementById("unreadCount").textContent = unread;
+let notifications = [];
+let currentFilter = "all";
+
+// Récupérer l'utilisateur connecté
+function getCurrentUser() {
+    try {
+        const storedUser =
+            localStorage.getItem("agromarche_user") ||
+            sessionStorage.getItem("agromarche_user");
+
+        if (!storedUser) {
+            return null;
+        }
+
+        const user = JSON.parse(storedUser);
+
+        return {
+            id: Number(user.id),
+            full_name: user.full_name,
+            email: user.email,
+            role: user.role
+        };
+    } catch (error) {
+        console.error("Erreur de lecture de l'utilisateur :", error);
+        return null;
     }
+}
 
-    function markAllAsRead() {
-        document.querySelectorAll(".notification").forEach(notification => {
-            notification.classList.remove("unread");
-            notification.classList.add("read");
-            notification.dataset.read = "true";
-        });
+const currentUser = getCurrentUser();
 
-        updateUnreadCount();
-        filterNotifications("all",
-            document.querySelector(".filter-btn"));
-    }
+// Sécuriser les textes affichés dans le HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
 
-    function filterNotifications(type, button) {
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
+// Déterminer l'icône selon le type
+function getNotificationStyle(type) {
+    const styles = {
+        crop: ["🌱", "icon-green"],
+        harvest: ["🌾", "icon-green"],
+        success: ["✅", "icon-green"],
+        order: ["🛒", "icon-yellow"],
+        purchase: ["🛒", "icon-yellow"],
+        message: ["💬", "icon-blue"],
+        review: ["⭐", "icon-yellow"],
+        warning: ["⚠️", "icon-red"],
+        error: ["⚠️", "icon-red"]
+    };
 
-        button.classList.add("active");
+    return styles[String(type || "").toLowerCase()]
+        || ["🔔", "icon-green"];
+}
 
-        const notifications = document.querySelectorAll(".notification");
-        let visibleCount = 0;
+// Formater la date
+function formatNotificationDate(dateValue) {
+    if (!dateValue) return "";
 
-        notifications.forEach(notification => {
-            const isRead = notification.dataset.read === "true";
+    const date = new Date(
+        String(dateValue).replace(" ", "T")
+    );
 
-            let show = true;
+    if (isNaN(date.getTime())) return "";
 
-            if (type === "unread") {
-                show = !isRead;
-            } else if (type === "read") {
-                show = isRead;
-            }
+    return date.toLocaleString("fr-FR", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
 
-            notification.style.display = show ? "flex" : "none";
+// Regrouper les notifications par date
+function getDateGroup(dateValue) {
+    const date = new Date(String(dateValue).replace(" ", "T"));
 
-            if (show) {
-                visibleCount++;
-            }
-        });
+    if (isNaN(date.getTime())) return "AUTRES";
 
-        document.querySelectorAll(".date-heading").forEach(heading => {
-            let next = heading.nextElementSibling;
-            let hasVisible = false;
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
 
-            while (next && !next.classList.contains("date-heading")) {
-                if (next.classList.contains("notification") &&
-                    next.style.display !== "none") {
-                    hasVisible = true;
-                }
-                next = next.nextElementSibling;
-            }
+    const sameDay = (a, b) =>
+        a.getDate() === b.getDate() &&
+        a.getMonth() === b.getMonth() &&
+        a.getFullYear() === b.getFullYear();
 
-            heading.style.display = hasVisible ? "block" : "none";
-        });
+    if (sameDay(date, today)) return "AUJOURD'HUI";
+    if (sameDay(date, yesterday)) return "HIER";
 
-        document.getElementById("emptyMessage").style.display =
-            visibleCount === 0 ? "block" : "none";
-    }
+    const weekAgo = new Date();
+    weekAgo.setDate(today.getDate() - 7);
 
-    document.querySelectorAll(".notification").forEach(notification => {
-        notification.addEventListener("click", () => {
-            notification.classList.remove("unread");
-            notification.classList.add("read");
-            notification.dataset.read = "true";
+    if (date >= weekAgo) return "CETTE SEMAINE";
 
-            updateUnreadCount();
-        });
+    return "PLUS ANCIENNES";
+}
+
+// Actualiser le compteur
+function updateUnreadCount() {
+    const unread = notifications.filter(n => !n.is_read).length;
+
+    document.getElementById("unreadCount").textContent = unread;
+}
+
+// Afficher les notifications
+function renderNotifications() {
+    const list = document.getElementById("notificationList");
+    const empty = document.getElementById("emptyMessage");
+
+    list.innerHTML = "";
+
+    const filtered = notifications.filter(notification => {
+        if (currentFilter === "unread") return !notification.is_read;
+        if (currentFilter === "read") return notification.is_read;
+        return true;
     });
 
-    updateUnreadCount();
+    if (filtered.length === 0) {
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    const groups = {};
+
+    filtered.forEach(notification => {
+        const group = getDateGroup(notification.created_at);
+
+        if (!groups[group]) groups[group] = [];
+
+        groups[group].push(notification);
+    });
+
+    const groupOrder = [
+        "AUJOURD'HUI",
+        "HIER",
+        "CETTE SEMAINE",
+        "PLUS ANCIENNES",
+        "AUTRES"
+    ];
+
+    groupOrder.forEach(group => {
+        if (!groups[group]) return;
+
+        const heading = document.createElement("p");
+        heading.className = "date-heading";
+        heading.textContent = group;
+        list.appendChild(heading);
+
+        groups[group].forEach(notification => {
+            const [icon, iconClass] =
+                getNotificationStyle(notification.type);
+
+            const article = document.createElement("article");
+
+            article.className = notification.is_read
+                ? "notification read"
+                : "notification unread";
+
+            article.dataset.id = notification.id;
+            article.dataset.read = notification.is_read ? "true" : "false";
+
+            article.innerHTML = `
+                <div class="notification-icon ${iconClass}">
+                    ${icon}
+                </div>
+
+                <div class="notification-content">
+                    <h3>${escapeHTML(notification.title)}</h3>
+                    <p>${escapeHTML(notification.message)}</p>
+                    <span class="notification-time">
+                        ${escapeHTML(formatNotificationDate(notification.created_at))}
+                    </span>
+                </div>
+
+                <span class="unread-dot"></span>
+            `;
+
+            article.addEventListener("click", () => {
+                markAsRead(notification);
+            });
+
+            list.appendChild(article);
+        });
+    });
+}
+
+// Charger les notifications depuis l'API
+async function loadNotifications() {
+    if (!currentUser || !Number.isInteger(currentUser.id) ||
+        currentUser.id <= 0) {
+
+        document.getElementById("emptyMessage").style.display = "block";
+        document.querySelector("#emptyMessage p").textContent =
+            "Veuillez vous connecter pour consulter vos notifications.";
+
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/notifications?user_id=${currentUser.id}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de charger les notifications.");
+        }
+
+        notifications = (data.notifications || []).map(item => ({
+            ...item,
+            is_read: Boolean(Number(item.is_read))
+        }));
+
+        updateUnreadCount();
+        renderNotifications();
+
+    } catch (error) {
+        console.error("Erreur notifications :", error);
+
+        document.getElementById("emptyMessage").style.display = "block";
+        document.querySelector("#emptyMessage p").textContent =
+            "Impossible de charger les notifications. Vérifiez la connexion au serveur.";
+    }
+}
+
+// Marquer une notification comme lue
+async function markAsRead(notification) {
+    if (notification.is_read) return;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/notifications/read`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    notification_id: Number(notification.id),
+                    user_id: currentUser.id
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de marquer la notification comme lue.");
+        }
+
+        notification.is_read = true;
+
+        updateUnreadCount();
+        renderNotifications();
+
+    } catch (error) {
+        console.error("Erreur marquage notification :", error);
+        alert("Impossible de marquer cette notification comme lue.");
+    }
+}
+
+// Tout marquer comme lu
+async function markAllAsRead() {
+    const unreadNotifications = notifications.filter(n => !n.is_read);
+
+    if (unreadNotifications.length === 0) return;
+
+    for (const notification of unreadNotifications) {
+        await markAsRead(notification);
+    }
+}
+
+// Filtrer les notifications
+function filterNotifications(type, button) {
+    currentFilter = type;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderNotifications();
+}
+
+// Initialisation
+loadNotifications();
 </script>
+
 
 </body>
 </html>

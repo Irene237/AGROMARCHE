@@ -527,87 +527,7 @@
                 </button>
             </div>
 
-            <div class="cart-list" id="cartList">
-
-                <!-- PRODUIT 1 -->
-                <article class="cart-item" data-id="1" data-price="1200">
-
-                    <img
-                        class="product-image"
-                        src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300"
-                        alt="Tomates fraîches">
-
-                    <div class="product-info">
-                        <p class="product-category">LÉGUMES</p>
-                        <h3 class="product-name">Tomates fraîches</h3>
-                        <p class="seller-name">Vendu par Koffi Yao</p>
-                        <p class="product-price">1 200 FCFA / kg</p>
-
-                        <div class="item-bottom">
-                            <div class="quantity-control">
-                                <button class="minus-btn" type="button">−</button>
-                                <span class="quantity">2</span>
-                                <button class="plus-btn" type="button">+</button>
-                            </div>
-
-                            <button class="remove-btn" type="button">Supprimer</button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PRODUIT 2 -->
-                <article class="cart-item" data-id="2" data-price="800">
-
-                    <img
-                        class="product-image"
-                        src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300"
-                        alt="Maïs frais">
-
-                    <div class="product-info">
-                        <p class="product-category">CÉRÉALES</p>
-                        <h3 class="product-name">Maïs frais</h3>
-                        <p class="seller-name">Vendu par Paul Mbiya</p>
-                        <p class="product-price">800 FCFA / kg</p>
-
-                        <div class="item-bottom">
-                            <div class="quantity-control">
-                                <button class="minus-btn" type="button">−</button>
-                                <span class="quantity">1</span>
-                                <button class="plus-btn" type="button">+</button>
-                            </div>
-
-                            <button class="remove-btn" type="button">Supprimer</button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PRODUIT 3 -->
-                <article class="cart-item" data-id="3" data-price="1500">
-
-                    <img
-                        class="product-image"
-                        src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300"
-                        alt="Pommes">
-
-                    <div class="product-info">
-                        <p class="product-category">FRUITS</p>
-                        <h3 class="product-name">Pommes fraîches</h3>
-                        <p class="seller-name">Vendu par Alice Market</p>
-                        <p class="product-price">1 500 FCFA / kg</p>
-
-                        <div class="item-bottom">
-                            <div class="quantity-control">
-                                <button class="minus-btn" type="button">−</button>
-                                <span class="quantity">1</span>
-                                <button class="plus-btn" type="button">+</button>
-                            </div>
-
-                            <button class="remove-btn" type="button">Supprimer</button>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
+            <div class="cart-list" id="cartList"></div>
 
             <!-- LIVRAISON -->
             <section class="delivery-card">
@@ -742,162 +662,372 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const cartList = document.getElementById('cartList');
-    const headerCount = document.getElementById('headerCount');
-    const subtotalElement = document.getElementById('subtotal');
-    const deliveryCostElement = document.getElementById('deliveryCost');
-    const grandTotalElement = document.getElementById('grandTotal');
+const API_BASE = "http://localhost:8081/api";
+const API_SERVER = "http://localhost:8081";
 
-    const cartSection = document.getElementById('cartSection');
-    const emptyCart = document.getElementById('emptyCart');
+const cartList = document.getElementById("cartList");
+const headerCount = document.getElementById("headerCount");
+const subtotalElement = document.getElementById("subtotal");
+const deliveryCostElement = document.getElementById("deliveryCost");
+const grandTotalElement = document.getElementById("grandTotal");
+const cartSection = document.getElementById("cartSection");
+const emptyCart = document.getElementById("emptyCart");
+const deliveryInputs = document.querySelectorAll('input[name="delivery"]');
 
-    const deliveryInputs = document.querySelectorAll('input[name="delivery"]');
+let currentUser = null;
+let deliveryAddress = "Bastos";
+let deliveryCity = "Yaoundé";
 
-    let toastTimer;
+let cartItems = [];
+let toastTimer;
 
-    // FORMATTER LES PRIX
-    function formatPrice(value) {
-        return value.toLocaleString('fr-FR') + ' FCFA';
+function formatPrice(value) {
+    return Math.round(Number(value) || 0).toLocaleString("fr-FR") + " FCFA";
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+    })[c]);
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function getImageUrl(image) {
+    if (!image) return "";
+    if (/^https?:\/\//i.test(image)) return image;
+    return API_SERVER + (image.startsWith("/") ? image : "/" + image);
+}
+
+function renderCart() {
+    cartList.innerHTML = cartItems.map(item => {
+        const imageUrl = getImageUrl(item.image);
+        const image = imageUrl
+            ? `<img class="product-image" src="${escapeHtml(imageUrl)}"
+                alt="${escapeHtml(item.productName)}"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+            : "";
+
+        return `
+        <article class="cart-item" data-id="${Number(item.productId)}">
+            ${image}
+            <div class="product-image" style="display:${imageUrl ? "none" : "flex"};
+                align-items:center;justify-content:center;font-size:28px;">🥬</div>
+
+            <div class="product-info">
+                <p class="product-category">AGRO MARCHÉ</p>
+                <h3 class="product-name">${escapeHtml(item.productName)}</h3>
+                <p class="seller-name">Vendu par ${escapeHtml(item.merchantName || "Commerçant")}</p>
+                <p class="product-price">
+                    ${formatPrice(item.unitPrice)} / ${escapeHtml(item.unit || "unité")}
+                </p>
+
+                <div class="item-bottom">
+                    <div class="quantity-control">
+                        <button class="minus-btn" type="button">−</button>
+                        <span class="quantity">${Number(item.quantity)}</span>
+                        <button class="plus-btn" type="button"
+                            ${Number(item.quantity) >= Number(item.availableStock) ? "disabled" : ""}>+</button>
+                    </div>
+                    <button class="remove-btn" type="button">Supprimer</button>
+                </div>
+
+                <p class="product-price">
+                    Sous-total : ${formatPrice(item.subtotal)}
+                </p>
+            </div>
+        </article>`;
+    }).join("");
+
+    const quantity = cartItems.reduce(
+        (sum, item) => sum + Number(item.quantity || 0), 0
+    );
+    const subtotal = cartItems.reduce(
+        (sum, item) => sum + Number(item.subtotal || 0), 0
+    );
+
+    const selectedDelivery = document.querySelector(
+        'input[name="delivery"]:checked'
+    );
+    const deliveryCost = selectedDelivery
+        ? Number(selectedDelivery.value) : 0;
+
+    headerCount.textContent = quantity +
+        (quantity > 1 ? " produits" : " produit");
+
+    subtotalElement.textContent = formatPrice(subtotal);
+    deliveryCostElement.textContent = formatPrice(deliveryCost);
+    grandTotalElement.textContent = formatPrice(subtotal + deliveryCost);
+
+    const isEmpty = cartItems.length === 0;
+    cartSection.style.display = isEmpty ? "none" : "block";
+    emptyCart.style.display = isEmpty ? "block" : "none";
+
+    const addressCard = document.querySelector(".address-card");
+    if (addressCard) {
+        addressCard.style.display =
+            !isEmpty && selectedDelivery && selectedDelivery.value === "1500"
+                ? "block" : "none";
+    }
+}
+
+async function loadCart() {
+    if (!currentUser) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/cart?client_id=${encodeURIComponent(currentUser.id)}`,
+            { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de charger le panier.");
+        }
+
+        cartItems = Array.isArray(data.items) ? data.items : [];
+        renderCart();
+
+    } catch (error) {
+        console.error("Erreur de chargement du panier :", error);
+        showToast(error.message || "Erreur de connexion au serveur.");
+    }
+}
+
+async function updateQuantity(productId, quantity) {
+    const item = cartItems.find(
+        entry => Number(entry.productId) === Number(productId)
+    );
+
+    if (!item) return;
+
+    if (quantity < 1) {
+        showToast("La quantité minimale est de 1.");
+        return;
     }
 
-    // NOTIFICATION
-    function showToast(message) {
-        const toast = document.getElementById('toast');
-
-        toast.textContent = message;
-        toast.classList.add('show');
-
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
+    if (quantity > Number(item.availableStock)) {
+        showToast("Stock disponible insuffisant.");
+        return;
     }
 
-    // CALCULER LE PANIER
-    function updateCart() {
-        const items = document.querySelectorAll('.cart-item');
+    try {
+        const response = await fetch(
+            `${API_BASE}/cart/items/${productId}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    client_id: Number(currentUser.id),
+                    quantity: quantity
+                })
+            }
+        );
 
-        let subtotal = 0;
-        let totalQuantity = 0;
+        const data = await response.json();
 
-        items.forEach(item => {
-            const price = Number(item.dataset.price);
-            const quantity = Number(item.querySelector('.quantity').textContent);
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Modification impossible.");
+        }
 
-            subtotal += price * quantity;
-            totalQuantity += quantity;
+        await loadCart();
+
+    } catch (error) {
+        showToast(error.message || "Erreur lors de la modification.");
+    }
+}
+
+async function removeItem(productId) {
+    try {
+        const response = await fetch(
+            `${API_BASE}/cart/items/${productId}?client_id=${currentUser.id}`,
+            { method: "DELETE" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Suppression impossible.");
+        }
+
+        await loadCart();
+        showToast("Produit supprimé du panier.");
+
+    } catch (error) {
+        showToast(error.message || "Erreur lors de la suppression.");
+    }
+}
+
+cartList.addEventListener("click", event => {
+    const element = event.target.closest(".cart-item");
+    if (!element) return;
+
+    const productId = Number(element.dataset.id);
+    const item = cartItems.find(
+        entry => Number(entry.productId) === productId
+    );
+
+    if (!item) return;
+
+    if (event.target.classList.contains("minus-btn")) {
+        updateQuantity(productId, Number(item.quantity) - 1);
+    } else if (event.target.classList.contains("plus-btn")) {
+        updateQuantity(productId, Number(item.quantity) + 1);
+    } else if (event.target.classList.contains("remove-btn")) {
+        removeItem(productId);
+    }
+});
+
+deliveryInputs.forEach(input => {
+    input.addEventListener("change", renderCart);
+});
+
+document.getElementById("clearCartBtn").addEventListener("click", async () => {
+    if (!cartItems.length) return;
+
+    if (!confirm("Voulez-vous vraiment vider votre panier ?")) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/cart?client_id=${currentUser.id}`,
+            { method: "DELETE" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de vider le panier.");
+        }
+
+        await loadCart();
+        showToast("Votre panier a été vidé.");
+
+    } catch (error) {
+        showToast(error.message || "Erreur lors du vidage du panier.");
+    }
+});
+
+
+document.getElementById("editAddressBtn").addEventListener("click", event => {
+    event.preventDefault();
+
+    const newAddress = prompt(
+        "Entrez votre quartier et votre ville, séparés par une virgule :",
+        deliveryAddress + ", " + deliveryCity
+    );
+
+    if (!newAddress || !newAddress.trim()) return;
+
+    const parts = newAddress.split(",");
+    if (parts.length < 2) {
+        showToast("Indiquez le quartier et la ville séparés par une virgule.");
+        return;
+    }
+
+    deliveryAddress = parts.slice(0, -1).join(",").trim();
+    deliveryCity = parts[parts.length - 1].trim();
+
+    document.getElementById("addressText").textContent =
+        "📍 " + deliveryAddress + ", " + deliveryCity;
+
+    showToast("Adresse de livraison mise à jour.");
+});
+
+document.getElementById("checkoutBtn").addEventListener("click", async () => {
+    if (!cartItems.length) {
+        showToast("Votre panier est vide.");
+        return;
+    }
+
+    if (!currentUser || !currentUser.id) {
+        showToast("Connectez-vous pour commander.");
+        return;
+    }
+
+    const button = document.getElementById("checkoutBtn");
+    const selectedDelivery = document.querySelector(
+        'input[name="delivery"]:checked'
+    );
+    const deliveryFee = selectedDelivery
+        ? Number(selectedDelivery.value)
+        : 1500;
+
+    if (deliveryFee > 0 && (!deliveryAddress || !deliveryCity)) {
+        showToast("Veuillez renseigner votre adresse de livraison.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Validation en cours...";
+
+    try {
+        const response = await fetch(`${API_BASE}/orders`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                client_id: Number(currentUser.id),
+                address: deliveryFee > 0 ? deliveryAddress : "",
+                city: deliveryFee > 0 ? deliveryCity : "",
+                delivery_fee: deliveryFee
+            })
         });
 
-        const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
-        const deliveryCost = selectedDelivery ? Number(selectedDelivery.value) : 0;
+        const data = await response.json();
 
-        const grandTotal = subtotal + deliveryCost;
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de valider la commande.");
+        }
 
-        subtotalElement.textContent = formatPrice(subtotal);
-        deliveryCostElement.textContent = formatPrice(deliveryCost);
-        grandTotalElement.textContent = formatPrice(grandTotal);
+        const numbers = (data.orders || [])
+            .map(order => order.orderNumber)
+            .join(", ");
 
-        headerCount.textContent = totalQuantity + (
-            totalQuantity > 1 ? ' produits' : ' produit'
+        alert(
+            "Commande enregistrée avec succès !\\n" +
+            "Numéro(s) : " + numbers +
+            "\\nTotal : " + formatPrice(data.total)
         );
 
-        if (items.length === 0) {
-            cartSection.style.display = 'none';
-            emptyCart.style.display = 'block';
-        } else {
-            cartSection.style.display = 'block';
-            emptyCart.style.display = 'none';
-        }
+        await loadCart();
+        window.location.href = "historique-commandes.html";
+
+    } catch (error) {
+        showToast(error.message || "Erreur lors de la commande.");
+        button.disabled = false;
+        button.textContent = "Procéder à la commande →";
+    }
+});
+
+function initializeCart() {
+    try {
+        currentUser = JSON.parse(
+            localStorage.getItem("agromarche_user") ||
+            sessionStorage.getItem("agromarche_user") ||
+            "null"
+        );
+    } catch (error) {
+        currentUser = null;
     }
 
-    // MODIFIER LES QUANTITÉS ET SUPPRIMER UN ARTICLE
-    cartList.addEventListener('click', event => {
-        const item = event.target.closest('.cart-item');
+    if (!currentUser || !currentUser.id || currentUser.role !== "client") {
+        cartSection.style.display = "none";
+        emptyCart.style.display = "block";
+        showToast("Connectez-vous avec un compte client pour consulter votre panier.");
+        return;
+    }
 
-        if (!item) return;
+    loadCart();
+}
 
-        const quantityElement = item.querySelector('.quantity');
-        let quantity = Number(quantityElement.textContent);
-
-        if (event.target.classList.contains('minus-btn')) {
-            if (quantity > 1) {
-                quantityElement.textContent = quantity - 1;
-                updateCart();
-            } else {
-                showToast('La quantité minimale est de 1.');
-            }
-        }
-
-        if (event.target.classList.contains('plus-btn')) {
-            if (quantity < 85) {
-                quantityElement.textContent = quantity + 1;
-                updateCart();
-            } else {
-                showToast('Quantité maximale atteinte.');
-            }
-        }
-
-        if (event.target.classList.contains('remove-btn')) {
-            item.remove();
-            updateCart();
-            showToast('Produit supprimé du panier.');
-        }
-    });
-
-    // CHANGER LE MODE DE LIVRAISON
-    deliveryInputs.forEach(input => {
-        input.addEventListener('change', updateCart);
-    });
-
-    // TOUT SUPPRIMER
-    document.getElementById('clearCartBtn').addEventListener('click', () => {
-        if (document.querySelectorAll('.cart-item').length === 0) return;
-
-        const confirmation = confirm('Voulez-vous vraiment vider votre panier ?');
-
-        if (confirmation) {
-            cartList.innerHTML = '';
-            updateCart();
-            showToast('Votre panier a été vidé.');
-        }
-    });
-
-    // MODIFIER L'ADRESSE
-    document.getElementById('editAddressBtn').addEventListener('click', event => {
-        event.preventDefault();
-
-        const currentAddress = 'Bastos, Yaoundé';
-
-        const newAddress = prompt(
-            'Entrez votre quartier et votre ville :',
-            currentAddress
-        );
-
-        if (newAddress && newAddress.trim() !== '') {
-            document.getElementById('addressText').innerHTML =
-                '📍 ' + newAddress.trim() +
-                '<br>📞 Adresse à compléter avec votre numéro de téléphone.';
-
-            showToast('Adresse modifiée provisoirement.');
-        }
-    });
-
-    // PASSER À LA COMMANDE
-    // Le bouton conduit maintenant vers la page de suivi.
-    document.getElementById('checkoutBtn').addEventListener('click', () => {
-        const items = document.querySelectorAll('.cart-item');
-
-        if (items.length === 0) {
-            showToast('Votre panier est vide.');
-            return;
-        }
-
-        window.location.href = 'suivi-commande.html';
-    });
-
-    // INITIALISATION
-    updateCart();
+initializeCart();
 </script>
 
 </body>

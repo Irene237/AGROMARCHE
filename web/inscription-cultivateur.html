@@ -159,6 +159,14 @@
             height: 16px;
             margin-top: 1px;
             accent-color: #2e7042;
+            flex-shrink: 0;
+        }
+
+        .terms label {
+            margin-bottom: 0;
+            font-size: 10px;
+            font-weight: 500;
+            color: #687568;
         }
 
         .terms a {
@@ -179,10 +187,17 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 7px 16px rgba(36,99,59,0.18);
+            transition: 0.2s;
         }
 
         .submit:active {
             transform: scale(0.98);
+        }
+
+        .submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .login {
@@ -207,8 +222,6 @@
 
         .message {
             display: none;
-            background: #edf7eb;
-            color: #24633b;
             border-radius: 10px;
             padding: 12px;
             font-size: 11px;
@@ -248,50 +261,107 @@
         à de nouveaux acheteurs.
     </p>
 
-    <div class="message" id="message"></div>
+    <div class="message" id="message" role="alert" aria-live="polite"></div>
 
     <form id="registrationForm">
 
         <div class="form-group">
             <label for="nom">Nom et prénom *</label>
-            <input type="text" id="nom" name="nom"
-                   placeholder="Ex. : Jean Paul" required>
+            <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Ex. : Jean Paul"
+                maxlength="150"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Adresse e-mail *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Ex. : jean@gmail.com"
+                maxlength="150"
+                autocomplete="email"
+                required
+            >
         </div>
 
         <div class="form-group">
             <label for="telephone">Numéro de téléphone *</label>
-            <input type="tel" id="telephone" name="telephone"
-                   placeholder="Ex. : 6XXXXXXXX" required>
+            <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                placeholder="Ex. : 6XXXXXXXX"
+                maxlength="30"
+                autocomplete="tel"
+                required
+            >
         </div>
 
         <div class="form-group">
             <label for="adresse">Adresse / Localisation *</label>
-            <input type="text" id="adresse" name="adresse"
-                   placeholder="Ex. : Yaoundé, Cameroun" required>
+            <input
+                type="text"
+                id="adresse"
+                name="adresse"
+                placeholder="Ex. : Yaoundé, Cameroun"
+                maxlength="255"
+                required
+            >
         </div>
 
         <div class="form-group">
             <label for="exploitation">Nom de l'exploitation agricole *</label>
-            <input type="text" id="exploitation" name="exploitation"
-                   placeholder="Ex. : Ferme Espoir" required>
+            <input
+                type="text"
+                id="exploitation"
+                name="exploitation"
+                placeholder="Ex. : Ferme Espoir"
+                maxlength="150"
+                required
+            >
         </div>
 
         <div class="form-group">
             <label for="motdepasse">Mot de passe *</label>
-            <input type="password" id="motdepasse" name="motdepasse"
-                   placeholder="Minimum 8 caractères"
-                   minlength="8" required>
+            <input
+                type="password"
+                id="motdepasse"
+                name="motdepasse"
+                placeholder="Minimum 8 caractères"
+                minlength="8"
+                maxlength="1024"
+                autocomplete="new-password"
+                required
+            >
+            <p class="hint">
+                Votre mot de passe doit contenir au moins 8 caractères.
+            </p>
         </div>
 
         <div class="form-group">
             <label for="confirmation">Confirmer le mot de passe *</label>
-            <input type="password" id="confirmation" name="confirmation"
-                   placeholder="Saisissez à nouveau le mot de passe"
-                   minlength="8" required>
+            <input
+                type="password"
+                id="confirmation"
+                name="confirmation"
+                placeholder="Saisissez à nouveau le mot de passe"
+                minlength="8"
+                maxlength="1024"
+                autocomplete="new-password"
+                required
+            >
         </div>
 
         <div class="terms">
-            <input type="checkbox" id="conditions" required>
+            <input type="checkbox" id="conditions" name="conditions" required>
+
             <label for="conditions">
                 J'accepte les conditions d'utilisation et la politique
                 de confidentialité d'AgroMarché.
@@ -318,27 +388,120 @@
 <script>
     const form = document.getElementById('registrationForm');
     const message = document.getElementById('message');
+    const submitButton = form.querySelector('.submit');
 
-    form.addEventListener('submit', function(event) {
-        event.preventDefault();
+    function afficherMessage(texte, type) {
+        message.style.display = 'block';
+        message.textContent = texte;
 
-        const motdepasse = document.getElementById('motdepasse').value;
-        const confirmation = document.getElementById('confirmation').value;
-
-        if (motdepasse !== confirmation) {
-            message.style.display = 'block';
+        if (type === 'success') {
+            message.style.background = '#edf7eb';
+            message.style.color = '#24633b';
+        } else {
             message.style.background = '#fff0ed';
             message.style.color = '#b33b2e';
-            message.textContent = 'Les deux mots de passe ne correspondent pas.';
+        }
+    }
+
+    form.addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const motdepasse =
+            document.getElementById('motdepasse').value;
+
+        const confirmation =
+            document.getElementById('confirmation').value;
+
+        // Vérification des mots de passe
+        if (motdepasse !== confirmation) {
+            afficherMessage(
+                'Les deux mots de passe ne correspondent pas.',
+                'error'
+            );
+
+            document.getElementById('confirmation').focus();
             return;
         }
 
-        message.style.display = 'block';
-        message.style.background = '#edf7eb';
-        message.style.color = '#24633b';
-        message.textContent =
-            'Formulaire vérifié ! La connexion au serveur sera ajoutée lors de la prochaine étape.';
+        // Récupération des informations du formulaire
+        const donnees = {
+            full_name: document.getElementById('nom').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('telephone').value.trim(),
+            location: document.getElementById('adresse').value.trim(),
+            farm_name: document.getElementById('exploitation').value.trim(),
+            password: motdepasse
+        };
 
+        // Désactivation du bouton pendant l'inscription
+        submitButton.disabled = true;
+        submitButton.textContent = 'INSCRIPTION EN COURS...';
+
+        message.style.display = 'none';
+
+        try {
+
+            // Envoi des données vers l'API C++
+            const response = await fetch(
+                'http://localhost:8081/api/register/cultivator',
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify(donnees)
+                }
+            );
+
+            const resultat = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    resultat.message || 'Une erreur est survenue.'
+                );
+            }
+
+            // Inscription réussie
+            afficherMessage(
+                resultat.message,
+                'success'
+            );
+
+            form.reset();
+
+            // Redirection vers l'espace cultivateur
+            submitButton.textContent = 'REDIRECTION EN COURS...';
+
+            setTimeout(function() {
+                window.location.href = 'accueil-cultivateur.html';
+            }, 1500);
+
+        } catch (erreur) {
+
+            console.error('Erreur inscription cultivateur :', erreur);
+
+            if (erreur.message === 'Failed to fetch') {
+
+                afficherMessage(
+                    'Impossible de contacter le serveur. Vérifiez que l’API AgroMarché est démarrée.',
+                    'error'
+                );
+
+            } else {
+
+                afficherMessage(
+                    erreur.message || 'Une erreur est survenue pendant l’inscription.',
+                    'error'
+                );
+            }
+
+            // Réactivation du bouton uniquement en cas d'erreur
+            submitButton.disabled = false;
+            submitButton.textContent = 'CRÉER MON COMPTE →';
+        }
     });
 </script>
 

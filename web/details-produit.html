@@ -519,9 +519,9 @@
     <!-- IMAGE DU PRODUIT -->
     <div class="product-image">
 
-        <img
+        <img id="productImage"
             src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900"
-            alt="Tomates fraîches">
+            alt="Produit agricole">
 
         <div class="image-actions">
 
@@ -546,44 +546,39 @@
 
         </div>
 
-        <span class="image-label">✓ Produit disponible</span>
+        <span class="image-label" id="productStatus">Chargement...</span>
     </div>
 
     <!-- CONTENU PRINCIPAL -->
     <main class="content">
 
-        <p class="category">LÉGUMES • PRODUIT LOCAL</p>
+        <p class="category" id="productCategory">Chargement...</p>
 
         <div class="title-row">
             <div>
-                <h1 class="product-title">Tomates fraîches</h1>
+                <h1 class="product-title" id="productName">Chargement...</h1>
                 <p class="rating">★★★★★ &nbsp; 4.8/5 (24 avis)</p>
             </div>
         </div>
 
         <div class="price-box">
-            <span class="price">1 200 FCFA</span>
-            <span class="unit">/ kilogramme</span>
+            <span class="price" id="productPrice">-- FCFA</span>
+            <span class="unit" id="productUnit">/ unité</span>
         </div>
 
-        <p class="stock-line">● En stock : 85 kg disponibles</p>
+        <p class="stock-line" id="productStock">Chargement du stock...</p>
 
         <div class="divider"></div>
 
         <!-- DESCRIPTION -->
         <h2 class="section-title">Description du produit</h2>
 
-        <p class="description">
-            Découvrez nos tomates fraîches, soigneusement sélectionnées
-            auprès de producteurs locaux. Elles sont idéales pour vos
-            sauces, salades et différentes préparations culinaires.
-            Produits de qualité, récoltés et conditionnés avec soin.
-        </p>
+        <p class="description" id="productDescription">Chargement de la description...</p>
 
         <!-- QUANTITÉ -->
         <div class="quantity-area">
 
-            <label>Quantité souhaitée</label>
+            <label id="quantityLabel">Quantité souhaitée</label>
 
             <div class="quantity-control">
                 <button id="decreaseBtn" type="button" aria-label="Diminuer">−</button>
@@ -593,7 +588,7 @@
                     id="quantity"
                     value="1"
                     min="1"
-                    max="85"
+                    max="1"
                     readonly>
 
                 <button id="increaseBtn" type="button" aria-label="Augmenter">+</button>
@@ -621,14 +616,15 @@
 
             <img
                 class="seller-avatar"
+                id="sellerAvatar"
                 src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150"
                 alt="Photo du commerçant">
 
             <div class="seller-info">
-                <h3>Koffi Yao</h3>
-                <p>📍 Yaoundé, Cameroun</p>
-                <p>⭐ 4.8/5 • 82 évaluations</p>
-                <p class="verified">✓ Commerçant vérifié</p>
+                <h3 id="sellerName">Commerçant</h3>
+                <p id="sellerLocation">📍 Localisation non renseignée</p>
+                <p id="sellerRating">Évaluations non disponibles</p>
+                <p id="sellerVerification"></p>
             </div>
 
             <a href="messagerie-client.html" class="contact-btn">
@@ -642,63 +638,14 @@
         <!-- AVIS CLIENTS -->
         <h2 class="section-title">Avis des clients</h2>
 
-        <div class="review-summary">
-
-            <div>
-                <div class="rating-big">4.8</div>
-                <div class="rating-stars">★★★★★</div>
-                <div class="rating-count">24 avis</div>
-            </div>
-
-            <div style="flex:1">
-                <p style="font-size:10px;color:#69746b;line-height:1.7">
-                    Les clients apprécient la fraîcheur et la qualité
-                    de ce produit.
-                </p>
-            </div>
-
+        <div class="review-summary" id="reviewSummary">
+            <p style="font-size:10px;color:#69746b;line-height:1.7">
+                Les évaluations seront affichées lorsqu'elles seront disponibles.
+            </p>
         </div>
 
-        <div class="review">
-
-            <div class="review-top">
-                <strong>Marie Essi</strong>
-                <span>★★★★★</span>
-            </div>
-
-            <p>
-                Très belles tomates et livraison satisfaisante.
-                Je recommande !
-            </p>
-
-        </div>
-
-        <div class="review">
-
-            <div class="review-top">
-                <strong>Paul Ngono</strong>
-                <span>★★★★★</span>
-            </div>
-
-            <p>
-                Produit frais et de bonne qualité.
-                Très bon commerçant.
-            </p>
-
-        </div>
-
-        <div class="review">
-
-            <div class="review-top">
-                <strong>Alice Mbarga</strong>
-                <span>★★★★☆</span>
-            </div>
-
-            <p>
-                Bon rapport qualité-prix.
-                Je suis satisfaite de mon achat.
-            </p>
-
+        <div id="reviewsContainer">
+            <p class="description">Les avis clients seront affichés ici lorsqu'ils seront disponibles.</p>
         </div>
 
     </main>
@@ -751,31 +698,188 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const quantityInput = document.getElementById('quantity');
-    const totalPrice = document.getElementById('totalPrice');
-    const favoriteBtn = document.getElementById('favoriteBtn');
-    const favoriteIcon = document.getElementById('favoriteIcon');
+    const API_BASE = "http://localhost:8081/api";
+    const API_SERVER = "http://localhost:8081";
 
-    const pricePerKg = 1200;
-    const availableStock = 85;
+    const quantityInput = document.getElementById("quantity");
+    const totalPrice = document.getElementById("totalPrice");
+    const favoriteBtn = document.getElementById("favoriteBtn");
+    const favoriteIcon = document.getElementById("favoriteIcon");
 
-    let isFavorite = false;
+    let currentProduct = null;
+    let pricePerUnit = 0;
+    let availableStock = 0;
     let toastTimer;
 
-    // FORMATER LE PRIX
     function formatPrice(value) {
-        return value.toLocaleString('fr-FR') + ' FCFA';
+        return Number(value).toLocaleString("fr-FR") + " FCFA";
     }
 
-    // CALCULER LE TOTAL
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
     function updateTotal() {
         const quantity = Number(quantityInput.value);
-        totalPrice.textContent = formatPrice(quantity * pricePerKg);
+        totalPrice.textContent = formatPrice(quantity * pricePerUnit);
     }
 
-    // DIMINUER LA QUANTITÉ
-    document.getElementById('decreaseBtn').addEventListener('click', () => {
-        let quantity = Number(quantityInput.value);
+    function displayProductError(message) {
+        document.getElementById("productName").textContent =
+            "Produit introuvable";
+
+        document.getElementById("productDescription").textContent = message;
+        document.getElementById("productStatus").textContent =
+            "Indisponible";
+
+        document.getElementById("productPrice").textContent = "-- FCFA";
+        document.getElementById("productStock").textContent = "";
+        totalPrice.textContent = "-- FCFA";
+
+        document.getElementById("addCartBtn").disabled = true;
+        document.getElementById("buyNowBtn").disabled = true;
+    }
+
+    async function loadProduct() {
+        const productId = Number(
+            new URLSearchParams(window.location.search).get("id")
+        );
+
+        if (!Number.isInteger(productId) || productId <= 0) {
+            displayProductError("Identifiant du produit absent ou invalide.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/products`);
+
+            if (!response.ok) {
+                throw new Error("Impossible de récupérer les produits.");
+            }
+
+            const products = await response.json();
+
+            currentProduct = products.find(
+                product => Number(product.id) === productId
+            );
+
+            if (!currentProduct) {
+                displayProductError("Ce produit n'existe pas ou n'est plus disponible.");
+                return;
+            }
+
+            const product = currentProduct;
+
+            pricePerUnit = Number(product.sellingPrice) || 0;
+            availableStock = Math.max(0, Number(product.quantity) || 0);
+
+            const unit = String(product.unit || "unité").toLowerCase();
+            const unitLabels = {
+                kg: "kilogramme",
+                kilogramme: "kilogramme",
+                g: "gramme",
+                piece: "pièce",
+                pièce: "pièce",
+                sac: "sac",
+                litre: "litre"
+            };
+
+            const unitLabel = unitLabels[unit] || unit;
+
+            document.getElementById("productName").textContent =
+                product.name || "Produit sans nom";
+
+            document.getElementById("productCategory").textContent =
+                (product.categoryName || "Autre catégorie").toUpperCase()
+                + " • PRODUIT LOCAL";
+
+            document.getElementById("productPrice").textContent =
+                formatPrice(pricePerUnit);
+
+            document.getElementById("productUnit").textContent =
+                "/ " + unitLabel;
+
+            document.getElementById("productDescription").textContent =
+                product.description || "Aucune description disponible.";
+
+            document.getElementById("productStock").textContent =
+                "● En stock : " +
+                availableStock.toLocaleString("fr-FR") +
+                " " + unit + (availableStock > 1 ? " disponibles" : " disponible");
+
+            document.getElementById("sellerName").textContent =
+                product.merchantName || "Commerçant";
+
+            document.getElementById("sellerLocation").textContent =
+                "📍 " + (product.location || "Localisation non renseignée");
+
+            document.getElementById("sellerRating").textContent =
+                "Évaluations non disponibles";
+
+            document.getElementById("sellerVerification").textContent = "";
+
+            const image = document.getElementById("productImage");
+
+            if (product.image) {
+                image.src = product.image.startsWith("http")
+                    ? product.image
+                    : API_SERVER + (product.image.startsWith("/")
+                        ? product.image
+                        : "/" + product.image);
+
+                image.alt = product.name || "Produit agricole";
+                image.style.display = "block";
+            } else {
+                image.removeAttribute("src");
+                image.alt = "Aucune photo disponible";
+                image.style.display = "none";
+            }
+
+            const isAvailable =
+                String(product.status || "").toLowerCase() === "disponible"
+                && availableStock > 0;
+
+            document.getElementById("productStatus").textContent =
+                isAvailable ? "✓ Produit disponible" : "Produit indisponible";
+
+            quantityInput.value = isAvailable ? 1 : 0;
+            quantityInput.min = isAvailable ? 1 : 0;
+            quantityInput.max = availableStock;
+            quantityInput.disabled = !isAvailable;
+
+            document.getElementById("decreaseBtn").disabled = !isAvailable;
+            document.getElementById("increaseBtn").disabled = !isAvailable;
+            document.getElementById("addCartBtn").disabled = !isAvailable;
+            document.getElementById("buyNowBtn").disabled = !isAvailable;
+
+            document.getElementById("quantityLabel").textContent =
+                "Quantité souhaitée (" + unit + ")";
+
+            document.getElementById("reviewSummary").innerHTML = `
+                <p style="font-size:10px;color:#69746b;line-height:1.7">
+                    Les évaluations seront affichées lorsqu'elles seront disponibles.
+                </p>
+            `;
+
+            updateTotal();
+
+        } catch (error) {
+            console.error("Erreur de chargement du produit :", error);
+            displayProductError(
+                "Impossible de charger ce produit. Vérifiez que le serveur API fonctionne."
+            );
+        }
+    }
+
+    document.getElementById("decreaseBtn").addEventListener("click", () => {
+        const quantity = Number(quantityInput.value);
 
         if (quantity > 1) {
             quantityInput.value = quantity - 1;
@@ -783,77 +887,102 @@
         }
     });
 
-    // AUGMENTER LA QUANTITÉ
-    document.getElementById('increaseBtn').addEventListener('click', () => {
-        let quantity = Number(quantityInput.value);
+    document.getElementById("increaseBtn").addEventListener("click", () => {
+        const quantity = Number(quantityInput.value);
 
         if (quantity < availableStock) {
             quantityInput.value = quantity + 1;
             updateTotal();
         } else {
-            showToast('Quantité maximale disponible atteinte.');
+            showToast("Quantité maximale disponible atteinte.");
         }
     });
 
-    // AFFICHER UNE NOTIFICATION
-    function showToast(message) {
-        const toast = document.getElementById('toast');
+    favoriteBtn.addEventListener("click", () => {
+        const active = favoriteBtn.classList.toggle("active");
 
-        toast.textContent = message;
-        toast.classList.add('show');
-
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
-    }
-
-    // AJOUTER OU RETIRER DES FAVORIS
-    favoriteBtn.addEventListener('click', () => {
-
-        isFavorite = !isFavorite;
-
-        favoriteIcon.textContent = isFavorite ? '♥' : '♡';
-
-        favoriteBtn.classList.toggle('active', isFavorite);
-
-        favoriteBtn.setAttribute('aria-pressed', isFavorite);
-
+        favoriteIcon.textContent = active ? "♥" : "♡";
+        favoriteBtn.setAttribute("aria-pressed", String(active));
         favoriteBtn.setAttribute(
-            'aria-label',
-            isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'
+            "aria-label",
+            active ? "Retirer des favoris" : "Ajouter aux favoris"
         );
 
         showToast(
-            isFavorite
-                ? 'Produit ajouté aux favoris.'
-                : 'Produit retiré des favoris.'
+            active
+                ? "Favori activé visuellement."
+                : "Favori désactivé visuellement."
         );
     });
 
-    // AJOUTER AU PANIER
-    document.getElementById('addCartBtn').addEventListener('click', () => {
+    document.getElementById("addCartBtn").addEventListener("click", async () => {
+        let user;
+
+        try {
+            user = JSON.parse(
+                localStorage.getItem("agromarche_user") ||
+                sessionStorage.getItem("agromarche_user") ||
+                "null"
+            );
+        } catch (error) {
+            showToast("Session invalide. Veuillez vous reconnecter.");
+            return;
+        }
+
+        if (!user || !user.id || user.role !== "client") {
+            showToast("Connectez-vous avec un compte client pour continuer.");
+            return;
+        }
+
+        if (!currentProduct) {
+            showToast("Impossible de récupérer le produit.");
+            return;
+        }
 
         const quantity = Number(quantityInput.value);
 
-        showToast(
-            quantity + ' kg de tomates ajoutés provisoirement au panier.'
-        );
+        if (!Number.isFinite(quantity) || quantity <= 0 ||
+            quantity > availableStock) {
+            showToast("Veuillez choisir une quantité valide.");
+            return;
+        }
 
+        const button = document.getElementById("addCartBtn");
+        button.disabled = true;
+
+        try {
+            const response = await fetch(`${API_BASE}/cart/items`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    client_id: Number(user.id),
+                    product_id: Number(currentProduct.id),
+                    quantity: quantity
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Impossible d'ajouter le produit.");
+            }
+
+            showToast("Produit ajouté à votre panier !");
+        } catch (error) {
+            console.error("Erreur d'ajout au panier :", error);
+            showToast(error.message || "Erreur lors de l'ajout au panier.");
+        } finally {
+            button.disabled = availableStock <= 0;
+        }
     });
 
-    // ACHETER MAINTENANT
-    document.getElementById('buyNowBtn').addEventListener('click', () => {
-
-        showToast(
-            'La commande sera disponible après connexion du panier.'
-        );
-
+    document.getElementById("buyNowBtn").addEventListener("click", () => {
+        showToast("La commande sera activée après connexion du panier.");
     });
 
-    // INITIALISATION
-    updateTotal();
+    loadProduct();
 </script>
 
 </body>

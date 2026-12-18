@@ -500,6 +500,10 @@ body {
 
         <div class="section-title">
             <h2>Messages récents</h2>
+            <button id="newDiscussionBtn" type="button"
+                style="background:#27834a;color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:700;font-size:12px;cursor:pointer;">
+                + Nouvelle discussion
+            </button>
             <span class="message-count" id="unreadCount">3 non lus</span>
         </div>
 
@@ -665,231 +669,346 @@ body {
 <div class="toast" id="toast"></div>
 
 <script>
+const API_BASE = "http://localhost:8081/api";
 
-// MESSAGES DE DÉMONSTRATION
-const conversations = {
+let currentUser = null;
+try {
+    currentUser = JSON.parse(
+        localStorage.getItem("agromarche_user") ||
+        sessionStorage.getItem("agromarche_user") || "null"
+    );
+} catch(e) {}
 
-    koffi: [
-        {type: "received", text: "Bonjour Marie ! Merci de votre intérêt pour nos produits.", time: "14:20"},
-        {type: "sent", text: "Bonjour Koffi. Vos tomates sont-elles toujours disponibles ?", time: "14:25"},
-        {type: "received", text: "Oui, les tomates sont disponibles et très fraîches.", time: "14:35"}
-    ],
+const userId = Number(currentUser?.id || currentUser?.user_id || 0);
 
-    sarah: [
-        {type: "received", text: "Bonjour Marie, votre commande d'ananas est prête.", time: "11:50"},
-        {type: "sent", text: "Merci pour votre retour !", time: "12:00"},
-        {type: "received", text: "Merci pour votre commande !", time: "12:10"}
-    ],
-
-    paul: [
-        {type: "sent", text: "Bonjour Paul, je souhaite connaître la qualité de votre maïs.", time: "Hier"},
-        {type: "received", text: "Bonjour ! Notre maïs est bien séché et disponible.", time: "Hier"},
-        {type: "sent", text: "D'accord, merci beaucoup.", time: "Hier"}
-    ],
-
-    marie: [
-        {type: "received", text: "Bonjour, les pommes de terre sont disponibles.", time: "10 déc."},
-        {type: "sent", text: "Merci, elles sont bien fraîches ?", time: "10 déc."},
-        {type: "received", text: "Les pommes de terre sont bien fraîches.", time: "10 déc."}
-    ]
-
-};
-
+const conversationList = document.getElementById("conversationList");
+const conversationPage = document.getElementById("conversationPage");
 const chatWindow = document.getElementById("chatWindow");
 const chatBody = document.getElementById("chatBody");
 const chatName = document.getElementById("chatName");
 const chatAvatar = document.getElementById("chatAvatar");
-const conversationPage = document.getElementById("conversationPage");
-
-let activeChat = null;
-
-// OUVRIR UNE CONVERSATION
-document.querySelectorAll(".conversation").forEach(card => {
-
-    card.addEventListener("click", () => {
-
-        activeChat = card.dataset.chat;
-
-        chatName.textContent = card.dataset.person;
-        chatAvatar.textContent = card.dataset.avatar;
-
-        // Marquer les messages comme lus
-        card.dataset.unread = "false";
-
-        const unreadBadge = card.querySelector(".unread");
-        if (unreadBadge) unreadBadge.remove();
-
-        updateUnreadCount();
-
-        displayMessages();
-
-        conversationPage.style.display = "none";
-        chatWindow.classList.add("open");
-
-    });
-
-});
-
-// AFFICHER LES MESSAGES
-function displayMessages() {
-
-    chatBody.innerHTML = '<div class="date-divider">Aujourd\'hui</div>';
-
-    const messages = conversations[activeChat] || [];
-
-    messages.forEach(message => {
-
-        const bubble = document.createElement("div");
-        bubble.className = "message " + message.type;
-
-        const content = document.createElement("span");
-        content.textContent = message.text;
-
-        const time = document.createElement("span");
-        time.className = "message-time";
-        time.textContent = message.time;
-
-        bubble.appendChild(content);
-        bubble.appendChild(time);
-
-        chatBody.appendChild(bubble);
-
-    });
-
-    chatBody.scrollTop = chatBody.scrollHeight;
-}
-
-// RETOUR AUX CONVERSATIONS
-document.getElementById("backToList").addEventListener("click", () => {
-
-    chatWindow.classList.remove("open");
-    conversationPage.style.display = "block";
-
-    updateUnreadCount();
-
-});
-
-// ENVOYER UN MESSAGE
-document.getElementById("messageForm").addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    const input = document.getElementById("messageInput");
-    const text = input.value.trim();
-
-    if (!text || !activeChat) return;
-
-    const now = new Date();
-
-    const time = now.toLocaleTimeString("fr-FR", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
-    conversations[activeChat].push({
-        type: "sent",
-        text: text,
-        time: time
-    });
-
-    displayMessages();
-
-    // Mettre à jour l'aperçu dans la liste
-    const card = document.querySelector(
-        '.conversation[data-chat="' + activeChat + '"]'
-    );
-
-    if (card) {
-        card.querySelector(".preview").textContent = "Vous : " + text;
-        card.querySelector(".time").textContent = time;
-    }
-
-    input.value = "";
-
-});
-
-// RECHERCHE
 const searchInput = document.getElementById("searchInput");
 const emptySearch = document.getElementById("emptySearch");
+const messageInput = document.getElementById("messageInput");
 
-searchInput.addEventListener("input", filterConversations);
+let conversations = [];
+let activeConversation = null;
+let activeRecipient = null;
+let searchTimer = null;
 
-// FILTRES
-document.querySelectorAll(".tab").forEach(tab => {
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+}
 
-    tab.addEventListener("click", () => {
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[c]));
+}
 
-        document.querySelectorAll(".tab").forEach(item =>
-            item.classList.remove("active")
-        );
+function avatarFor(role) {
+    const r = String(role || "").toLowerCase();
+    if (r.includes("cultivateur")) return "👨🏾‍🌾";
+    if (r.includes("commerc")) return "🧑🏾‍💼";
+    return "👤";
+}
 
-        tab.classList.add("active");
+function formatDate(value) {
+    if (!value) return "";
+    const d = new Date(value.replace(" ", "T"));
+    if (isNaN(d)) return "";
+    const today = new Date();
+    if (d.toDateString() === today.toDateString()) {
+        return d.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    }
+    return d.toLocaleDateString("fr-FR", {day:"2-digit", month:"short"});
+}
 
-        filterConversations();
+async function api(url, options = {}) {
+    const response = await fetch(API_BASE + url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+    const data = await response.json();
+    if (!response.ok || data.success === false) {
+        throw new Error(data.message || "Erreur de communication avec le serveur.");
+    }
+    return data;
+}
 
+async function loadConversations() {
+    if (!userId) {
+        showToast("Connectez-vous pour accéder à la messagerie.");
+        return;
+    }
+
+    try {
+        const data = await api(`/messages/conversations?user_id=${userId}`);
+        conversations = data.conversations || [];
+        renderConversations();
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+function renderConversations() {
+    conversationList.innerHTML = "";
+
+    conversations.forEach(c => {
+        const name = c.other_full_name || "Utilisateur";
+        const unread = Number(c.unread_count || 0);
+        const card = document.createElement("div");
+        card.className = "conversation";
+        card.dataset.name = name.toLowerCase();
+        card.dataset.unread = unread > 0 ? "true" : "false";
+
+        card.innerHTML = `
+            <div class="avatar">${avatarFor(c.other_role)}</div>
+            <div class="conversation-info">
+                <div class="conversation-top">
+                    <h3>${escapeHTML(name)}</h3>
+                    <span class="time">${escapeHTML(formatDate(c.last_message_at))}</span>
+                </div>
+                <p class="preview">${escapeHTML(c.last_message || "Démarrer la conversation")}</p>
+                <div class="conversation-bottom">
+                    <span class="product-label">${escapeHTML(c.other_role || "Utilisateur")}</span>
+                    ${unread ? `<span class="unread">${unread}</span>` : ""}
+                </div>
+            </div>`;
+
+        card.addEventListener("click", () => openConversation(c));
+        conversationList.appendChild(card);
     });
 
+    updateUnreadCount();
+    filterConversations();
+}
+
+async function openConversation(c) {
+    activeConversation = Number(c.id);
+    activeRecipient = Number(c.other_user_id);
+    chatName.textContent = c.other_full_name || "Utilisateur";
+    chatAvatar.textContent = avatarFor(c.other_role);
+
+    conversationPage.style.display = "none";
+    chatWindow.classList.add("open");
+
+    await loadMessages();
+    await loadConversations();
+}
+
+async function loadMessages() {
+    if (!activeConversation) return;
+
+    try {
+        const data = await api(
+            `/messages/conversations/${activeConversation}?user_id=${userId}`
+        );
+
+        chatBody.innerHTML = "";
+
+        (data.messages || []).forEach(m => {
+            const bubble = document.createElement("div");
+            bubble.className = "message " +
+                (Number(m.sender_id) === userId ? "sent" : "received");
+
+            const content = document.createElement("span");
+            content.textContent = m.message;
+
+            const time = document.createElement("span");
+            time.className = "message-time";
+            time.textContent = formatDate(m.created_at);
+
+            bubble.append(content, time);
+            chatBody.appendChild(bubble);
+        });
+
+        if (!data.messages?.length) {
+            chatBody.innerHTML = '<div class="date-divider">Début de la conversation</div>';
+        }
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+document.getElementById("backToList").addEventListener("click", () => {
+    chatWindow.classList.remove("open");
+    conversationPage.style.display = "block";
+    activeConversation = null;
+    activeRecipient = null;
+    loadConversations();
+});
+
+document.getElementById("messageForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = messageInput.value.trim();
+    if (!message || !activeConversation) return;
+
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    button.disabled = true;
+
+    try {
+        await api(`/messages/conversations/${activeConversation}`, {
+            method: "POST",
+            body: JSON.stringify({
+                sender_id: userId,
+                message
+            })
+        });
+
+        messageInput.value = "";
+        await loadMessages();
+        await loadConversations();
+    } catch (error) {
+        showToast(error.message);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+async function searchUsers(term) {
+    try {
+        const data = await api(
+            `/messages/users?user_id=${userId}&search=${encodeURIComponent(term || "")}`
+        );
+        const users = (data.users || []).filter(u => {
+            const role = String(u.role || "").toLowerCase();
+            return role.includes("commercant") ||
+                   role.includes("commercial") ||
+                   role.includes("merchant") ||
+                   role.includes("vendeur");
+        });
+
+        conversationList.innerHTML = "";
+
+        users.forEach(u => {
+
+            const card = document.createElement("div");
+            card.className = "conversation";
+            card.innerHTML = `
+                <div class="avatar">${avatarFor(u.role)}</div>
+                <div class="conversation-info">
+                    <div class="conversation-top">
+                        <h3>${escapeHTML(u.full_name)}</h3>
+                    </div>
+                    <p class="preview">Appuyer pour démarrer une conversation</p>
+                    <div class="conversation-bottom">
+                        <span class="product-label">${escapeHTML(u.role)}</span>
+                    </div>
+                </div>`;
+
+            card.addEventListener("click", async () => {
+                try {
+                    const result = await api("/messages/conversations", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            user_id: userId,
+                            recipient_id: Number(u.id)
+                        })
+                    });
+
+                    await loadConversations();
+                    const conversation = conversations.find(
+                        c => Number(c.id) === Number(result.conversation_id)
+                    );
+
+                    if (conversation) {
+                        await openConversation(conversation);
+                    } else {
+                        activeConversation = Number(result.conversation_id);
+                        activeRecipient = Number(u.id);
+                        chatName.textContent = u.full_name;
+                        chatAvatar.textContent = avatarFor(u.role);
+                        conversationPage.style.display = "none";
+                        chatWindow.classList.add("open");
+                        await loadMessages();
+                    }
+                } catch (error) {
+                    showToast(error.message);
+                }
+            });
+
+            conversationList.appendChild(card);
+        });
+
+        emptySearch.style.display = users.length ? "none" : "block";
+        if (!users.length) emptySearch.textContent = "Aucun utilisateur trouvé.";
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+document.getElementById("newDiscussionBtn").addEventListener("click", () => {
+    searchInput.value = "";
+    searchInput.placeholder = "Rechercher un commerçant...";
+    conversationList.innerHTML = "";
+    emptySearch.style.display = "block";
+    emptySearch.textContent = "Chargement des commerçants...";
+    searchInput.focus();
+    searchUsers("");
+});
+
+searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    const term = searchInput.value.trim();
+
+    searchTimer = setTimeout(() => {
+        if (term.length >= 2) searchUsers(term);
+        else {
+            emptySearch.textContent = "Aucune conversation trouvée.";
+            renderConversations();
+        }
+    }, 300);
+});
+
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        filterConversations();
+    });
 });
 
 function filterConversations() {
-
-    const search = searchInput.value.toLowerCase().trim();
-
-    const activeTab = document.querySelector(".tab.active").dataset.filter;
-
+    const term = searchInput.value.toLowerCase().trim();
+    const filter = document.querySelector(".tab.active")?.dataset.filter || "all";
     let visible = 0;
 
-    document.querySelectorAll(".conversation").forEach(card => {
-
-        const name = card.dataset.name;
+    document.querySelectorAll("#conversationList .conversation").forEach(card => {
+        const matches = (card.dataset.name || "").includes(term);
         const unread = card.dataset.unread === "true";
-
-        const matchesSearch = name.includes(search);
-        const matchesFilter = activeTab === "all" || unread;
-
-        if (matchesSearch && matchesFilter) {
-            card.style.display = "flex";
-            visible++;
-        } else {
-            card.style.display = "none";
-        }
-
+        const show = matches && (filter === "all" || unread);
+        card.style.display = show ? "flex" : "none";
+        if (show) visible++;
     });
 
     emptySearch.style.display = visible === 0 ? "block" : "none";
-
+    if (visible > 0) emptySearch.textContent = "Aucune conversation trouvée.";
 }
 
-// COMPTER LES MESSAGES NON LUS
 function updateUnreadCount() {
-
-    const unreadCards = document.querySelectorAll(
-        '.conversation[data-unread="true"]'
+    const count = conversations.reduce(
+        (total, c) => total + Number(c.unread_count || 0), 0
     );
-
-    const count = unreadCards.length;
-
     document.getElementById("unreadCount").textContent =
         count + (count > 1 ? " non lus" : " non lu");
-
 }
 
-updateUnreadCount();
+loadConversations();
 
-// MESSAGE TEMPORAIRE
-function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
-
-}
-
+setInterval(() => {
+    if (activeConversation) loadMessages();
+    else loadConversations();
+}, 5000);
 </script>
 
 </body>

@@ -161,15 +161,6 @@ body {
     padding-top: 20px;
 }
 
-.profile-photo {
-    width: 94px;
-    height: 94px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #e4efd9;
-    margin-bottom: 10px;
-}
-
 .profile-name {
     font-size: 17px;
     font-weight: 800;
@@ -236,6 +227,26 @@ body {
     font-size: 10px;
     font-weight: 800;
     cursor: pointer;
+}
+
+.logout-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #fff0ef;
+    color: #c0392b;
+    border: 1px solid #f2ceca;
+    border-radius: 11px;
+    margin-top: 10px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.logout-btn:hover {
+    background: #fce2df;
 }
 
 /* STATISTIQUES */
@@ -433,6 +444,105 @@ body {
     color: #879184;
 }
 
+
+/* FORMULAIRE DE MODIFICATION */
+.profile-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.55);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-modal.active {
+    display: flex;
+}
+
+.profile-modal-content {
+    width: 100%;
+    max-width: 410px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffef9;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.profile-modal-content h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.profile-form-group {
+    margin-bottom: 12px;
+}
+
+.profile-form-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.profile-form-group input,
+.profile-form-group textarea,
+.profile-form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce5d5;
+    border-radius: 9px;
+    background: white;
+    font-family: inherit;
+    font-size: 11px;
+    color: #183b23;
+}
+
+.profile-form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.profile-form-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.profile-form-actions button {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cancel-profile-btn {
+    background: #edf0e8;
+    color: #526052;
+}
+
+.save-profile-btn {
+    background: #17602d;
+    color: white;
+}
+
+.save-profile-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.profile-form-message {
+    font-size: 10px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
 /* NAVIGATION */
 .bottom-nav {
     position: fixed;
@@ -512,47 +622,41 @@ body {
     <!-- PROFIL DU COMMERÇANT -->
     <section class="card profile-card">
 
-        <img
-            class="profile-photo"
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300"
-            alt="Photo du commerçant"
-        >
-
-        <h2 class="profile-name">Koffi Yao</h2>
-        <p class="profile-role">Commerçant agricole</p>
+        <h2 class="profile-name" id="profileName">Chargement...</h2>
+        <p class="profile-role" id="profileBusinessTitle">Commerçant agricole</p>
 
         <div class="verified">✓ Profil vérifié</div>
 
-        <p class="profile-description">
-            Passionné par le commerce agricole, je propose des produits
-            frais et de qualité provenant de producteurs locaux.
-            Mon objectif est de rapprocher les cultivateurs et les consommateurs.
-        </p>
+        <p class="profile-description" id="profileDescription">Chargement de la description...</p>
 
         <div class="profile-details">
             <div class="detail-item">
                 📍 Localisation
-                <strong>Yaoundé, Cameroun</strong>
+                <strong id="profileLocation">Non renseignée</strong>
             </div>
 
             <div class="detail-item">
                 📅 Membre depuis
-                <strong>Janvier 2025</strong>
+                <strong>Compte AgroMarché</strong>
             </div>
 
             <div class="detail-item">
                 🏪 Activité
-                <strong>Vente de produits agricoles</strong>
+                <strong id="profileBusinessType">Non renseignée</strong>
             </div>
 
             <div class="detail-item">
                 📞 Téléphone
-                <strong>+237 6XX XXX XXX</strong>
+                <strong id="profilePhone">Non renseigné</strong>
             </div>
         </div>
 
         <button class="edit-btn" onclick="editProfile()">
             ✏️ Modifier mon profil
+        </button>
+
+        <button type="button" class="logout-btn" id="logoutBtn">
+            🚪 Se déconnecter
         </button>
 
     </section>
@@ -568,20 +672,20 @@ body {
 
             <div class="stat-box">
                 <div class="stat-icon">📦</div>
-                <div class="stat-number">48</div>
+                <div class="stat-number" id="statProducts">0</div>
                 <div class="stat-label">Produits</div>
             </div>
 
             <div class="stat-box">
                 <div class="stat-icon">🛒</div>
-                <div class="stat-number">126</div>
-                <div class="stat-label">Ventes</div>
+                <div class="stat-number" id="statOrders">0</div>
+                <div class="stat-label">Commandes</div>
             </div>
 
             <div class="stat-box">
                 <div class="stat-icon">👥</div>
-                <div class="stat-number">89</div>
-                <div class="stat-label">Clients</div>
+                <div class="stat-number" id="statRevenue">0</div>
+                <div class="stat-label">Chiffre d’affaires (FCFA)</div>
             </div>
 
         </div>
@@ -598,53 +702,13 @@ body {
         <div class="rating-overview">
 
             <div class="rating-main">
-                <div class="rating-number">4.8</div>
+                <div class="rating-number" id="ratingAverage">0.0</div>
                 <div class="stars">★★★★★</div>
-                <small>82 avis clients</small>
+                <small id="ratingCount">0 avis clients</small>
             </div>
 
-            <div class="rating-bars">
-
-                <div class="rating-row">
-                    <span>5 ★</span>
-                    <div class="progress">
-                        <div class="progress-fill" style="width:85%"></div>
-                    </div>
-                    <span>70</span>
-                </div>
-
-                <div class="rating-row">
-                    <span>4 ★</span>
-                    <div class="progress">
-                        <div class="progress-fill" style="width:12%"></div>
-                    </div>
-                    <span>10</span>
-                </div>
-
-                <div class="rating-row">
-                    <span>3 ★</span>
-                    <div class="progress">
-                        <div class="progress-fill" style="width:2%"></div>
-                    </div>
-                    <span>2</span>
-                </div>
-
-                <div class="rating-row">
-                    <span>2 ★</span>
-                    <div class="progress">
-                        <div class="progress-fill" style="width:0%"></div>
-                    </div>
-                    <span>0</span>
-                </div>
-
-                <div class="rating-row">
-                    <span>1 ★</span>
-                    <div class="progress">
-                        <div class="progress-fill" style="width:0%"></div>
-                    </div>
-                    <span>0</span>
-                </div>
-
+            <div id="ratingMessage" style="font-size:10px;color:#7b8878;line-height:1.6;">
+                Les évaluations de vos clients apparaîtront ici.
             </div>
         </div>
 
@@ -659,60 +723,9 @@ body {
         </div>
 
         <div id="reviews">
-
-            <article class="review">
-                <div class="review-header">
-                    <div class="review-avatar">👩🏽</div>
-                    <div class="review-user">
-                        <strong>Marie Essi</strong>
-                        <small>Il y a 2 jours</small>
-                    </div>
-                    <div class="review-stars">★★★★★</div>
-                </div>
-
-                <p class="review-text">
-                    Très bonne qualité de tomates. La livraison était rapide
-                    et le commerçant très accueillant. Je recommande !
-                </p>
-
-                <span class="review-product">Produit : Tomates fraîches</span>
-            </article>
-
-            <article class="review">
-                <div class="review-header">
-                    <div class="review-avatar">👨🏽</div>
-                    <div class="review-user">
-                        <strong>Paul Ngono</strong>
-                        <small>Il y a 5 jours</small>
-                    </div>
-                    <div class="review-stars">★★★★★</div>
-                </div>
-
-                <p class="review-text">
-                    Ma commande de maïs était conforme à la description.
-                    Très bon rapport qualité-prix.
-                </p>
-
-                <span class="review-product">Produit : Maïs jaune</span>
-            </article>
-
-            <article class="review">
-                <div class="review-header">
-                    <div class="review-avatar">👩🏾</div>
-                    <div class="review-user">
-                        <strong>Alice Mbarga</strong>
-                        <small>Il y a une semaine</small>
-                    </div>
-                    <div class="review-stars">★★★★☆</div>
-                </div>
-
-                <p class="review-text">
-                    Bons produits et bon accueil. Je suis satisfaite de mon achat.
-                </p>
-
-                <span class="review-product">Produit : Pommes de terre</span>
-            </article>
-
+            <p id="reviewsEmpty" style="font-size:10px;color:#7b8878;line-height:1.6;">
+                Chargement des avis clients...
+            </p>
         </div>
 
     </section>
@@ -751,6 +764,68 @@ body {
     </section>
 
 </main>
+
+
+<!-- FORMULAIRE DE MODIFICATION DU PROFIL -->
+<div class="profile-modal" id="profileModal">
+    <div class="profile-modal-content">
+        <h2>Modifier mon profil ✏️</h2>
+
+        <form id="profileForm">
+            <div class="profile-form-group">
+                <label for="editFullName">Nom complet</label>
+                <input id="editFullName" name="full_name" required maxlength="120">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editEmail">Adresse e-mail</label>
+                <input id="editEmail" name="email" type="email" required maxlength="150">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editPhone">Téléphone</label>
+                <input id="editPhone" name="phone" required maxlength="30">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editBusinessName">Nom de l'entreprise ou du commerce</label>
+                <input id="editBusinessName" name="business_name" required maxlength="150">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editBusinessType">Type d'activité</label>
+                <select id="editBusinessType" name="business_type" required>
+                    <option value="">Choisir une activité</option>
+                    <option value="grossiste">Grossiste</option>
+                    <option value="detail">Vente au détail</option>
+                    <option value="revendeur">Revendeur</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editLocation">Localisation</label>
+                <input id="editLocation" name="location" required maxlength="150">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="editDescription">Description de votre activité</label>
+                <textarea id="editDescription" name="description" maxlength="1000"></textarea>
+            </div>
+
+            <p class="profile-form-message" id="profileFormMessage"></p>
+
+            <div class="profile-form-actions">
+                <button type="button" class="cancel-profile-btn" id="cancelProfileBtn">
+                    Annuler
+                </button>
+                <button type="submit" class="save-profile-btn" id="saveProfileBtn">
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <!-- NAVIGATION -->
 <nav class="bottom-nav">
@@ -798,15 +873,274 @@ body {
 
 </div>
 
+
 <script>
-function editProfile() {
-    alert(
-        "La modification du profil sera activée prochainement.\n\n" +
-        "Les informations du commerçant seront enregistrées " +
-        "dans MariaDB via l'API C++."
+const API = "http://localhost:8081/api";
+
+function getCurrentUser() {
+    const stored = localStorage.getItem("agromarche_user") ||
+                   sessionStorage.getItem("agromarche_user");
+    if (!stored) return null;
+
+    try {
+        return JSON.parse(stored);
+    } catch {
+        return null;
+    }
+}
+
+const currentUser = getCurrentUser();
+let merchantData = null;
+
+const businessTypes = {
+    grossiste: "Grossiste",
+    detail: "Vente au détail",
+    revendeur: "Revendeur",
+    autre: "Autre"
+};
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value ?? "";
+}
+
+function formatNumber(value) {
+    return new Intl.NumberFormat("fr-FR").format(Number(value) || 0);
+}
+
+function showProfileError(message) {
+    setText("profileName", message);
+    setText("profileDescription", "Impossible de charger les informations du profil.");
+}
+
+async function loadMerchantProfile() {
+    if (!currentUser || !currentUser.id || currentUser.role !== "commercant") {
+        showProfileError("Connexion commerçant requise");
+        setText("profileDescription", "Connectez-vous avec un compte commerçant pour consulter ce profil.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API}/merchant/dashboard?merchant_id=${encodeURIComponent(currentUser.id)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !result.dashboard) {
+            throw new Error(result.message || "Impossible de récupérer le profil.");
+        }
+
+        merchantData = result.dashboard;
+        displayMerchantProfile(merchantData);
+        await loadMerchantReviews(currentUser.id);
+
+    } catch (error) {
+        console.error("Erreur chargement profil :", error);
+        showProfileError("Erreur de chargement");
+        setText("ratingMessage", "Les évaluations ne sont pas disponibles.");
+        setText("reviewsEmpty", "Impossible de charger les avis clients.");
+    }
+}
+
+
+async function loadMerchantReviews(merchantId) {
+    const container = document.getElementById("reviews");
+    if (!container) return;
+
+    try {
+        const response = await fetch(
+            `${API}/merchant/reviews?merchant_id=${encodeURIComponent(merchantId)}`
+        );
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Chargement des avis impossible.");
+        }
+
+        const reviews = result.reviews || [];
+        setText("ratingCount", `${reviews.length} avis client${reviews.length > 1 ? "s" : ""}`);
+
+        if (reviews.length === 0) {
+            container.innerHTML = '<p class="reviews-empty">Aucun avis client pour le moment.</p>';
+            return;
+        }
+
+        container.innerHTML = reviews.map(review => {
+            const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+            const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+            const name = escapeReviewText(review.client_name || "Client");
+            const comment = escapeReviewText(review.comment || "Aucun commentaire.");
+            const date = escapeReviewText(review.created_at || "");
+
+            return `
+                <article class="review">
+                    <div class="review-header">
+                        <div class="review-user">
+                            <strong>${name}</strong>
+                            <small>${date}</small>
+                        </div>
+                        <span class="review-stars" aria-label="${rating} sur 5">${stars}</span>
+                    </div>
+                    <p class="review-text">${comment}</p>
+                </article>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("Erreur chargement des avis :", error);
+        container.innerHTML = '<p class="reviews-empty">Impossible de charger les avis clients.</p>';
+    }
+}
+
+function escapeReviewText(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function displayMerchantProfile(data) {
+    setText("profileName", data.full_name || "Commerçant");
+    setText("profileBusinessTitle", data.business_name || "Commerçant agricole");
+    setText("profileDescription", data.description || "Aucune description renseignée pour le moment.");
+    setText("profileLocation", data.location || "Non renseignée");
+    setText("profileBusinessType", businessTypes[data.business_type] || "Non renseignée");
+    setText("profilePhone", data.phone || "Non renseigné");
+
+    setText("statProducts", formatNumber(data.total_products));
+    setText("statOrders", formatNumber(data.total_orders));
+    setText("statRevenue", formatNumber(data.total_revenue));
+
+    const rating = Number(data.average_rating) || 0;
+    const reviews = Number(data.total_reviews) || 0;
+
+    setText("ratingAverage", rating.toFixed(1));
+    setText("ratingCount", `${reviews} avis client${reviews > 1 ? "s" : ""}`);
+
+    setText(
+        "ratingMessage",
+        reviews > 0
+            ? "Votre note moyenne est calculée à partir des avis reçus."
+            : "Vous n'avez pas encore reçu d'avis clients."
+    );
+
+    setText(
+        "reviewsEmpty",
+        reviews > 0
+            ? "Les avis détaillés seront affichés ici."
+            : "Aucun avis client pour le moment."
     );
 }
+
+function editProfile() {
+    if (!merchantData) {
+        alert("Les informations du profil ne sont pas encore chargées.");
+        return;
+    }
+
+    document.getElementById("editFullName").value = merchantData.full_name || "";
+    document.getElementById("editEmail").value = merchantData.email || "";
+    document.getElementById("editPhone").value = merchantData.phone || "";
+    document.getElementById("editBusinessName").value = merchantData.business_name || "";
+    document.getElementById("editBusinessType").value = merchantData.business_type || "";
+    document.getElementById("editLocation").value = merchantData.location || "";
+    document.getElementById("editDescription").value = merchantData.description || "";
+
+    setText("profileFormMessage", "");
+    document.getElementById("profileModal").classList.add("active");
+}
+
+function closeProfileModal() {
+    document.getElementById("profileModal").classList.remove("active");
+}
+
+document.getElementById("cancelProfileBtn").addEventListener("click", closeProfileModal);
+
+document.getElementById("profileModal").addEventListener("click", function(event) {
+    if (event.target === this) closeProfileModal();
+});
+
+document.getElementById("profileForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser || !currentUser.id) return;
+
+    const button = document.getElementById("saveProfileBtn");
+    const message = document.getElementById("profileFormMessage");
+
+    const payload = {
+        merchant_id: Number(currentUser.id),
+        full_name: document.getElementById("editFullName").value.trim(),
+        email: document.getElementById("editEmail").value.trim(),
+        phone: document.getElementById("editPhone").value.trim(),
+        business_name: document.getElementById("editBusinessName").value.trim(),
+        business_type: document.getElementById("editBusinessType").value,
+        location: document.getElementById("editLocation").value.trim(),
+        description: document.getElementById("editDescription").value.trim()
+    };
+
+    button.disabled = true;
+    button.textContent = "Enregistrement...";
+    message.style.color = "#b7791f";
+    message.textContent = "Enregistrement de vos informations...";
+
+    try {
+        const response = await fetch(`${API}/merchant/profile`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Échec de l'enregistrement.");
+        }
+
+        message.style.color = "#218838";
+        message.textContent = "Profil modifié avec succès !";
+
+        currentUser.full_name = payload.full_name;
+
+        const storage = localStorage.getItem("agromarche_user")
+            ? localStorage
+            : sessionStorage;
+
+        storage.setItem("agromarche_user", JSON.stringify(currentUser));
+
+        await loadMerchantProfile();
+
+        setTimeout(closeProfileModal, 700);
+
+    } catch (error) {
+        console.error("Erreur modification profil :", error);
+        message.style.color = "#dc3545";
+        message.textContent = error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Enregistrer";
+    }
+});
+
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
+
+    localStorage.removeItem("agromarche_user");
+    sessionStorage.removeItem("agromarche_user");
+
+    window.location.href = "connexion.html";
+});
+
+loadMerchantProfile();
 </script>
+
 
 </body>
 </html>

@@ -36,8 +36,6 @@ body {
     padding-bottom: 85px;
 }
 
-/* EN-TÊTE */
-
 .header {
     background: white;
     padding: 19px 17px;
@@ -70,12 +68,11 @@ body {
     background: var(--green);
     color: white;
     font-size: 25px;
-    text-decoration: none;
+    border: none;
+    cursor: pointer;
     display: grid;
     place-items: center;
 }
-
-/* FILTRES */
 
 .filters {
     display: flex;
@@ -102,8 +99,6 @@ body {
     border-color: var(--green);
 }
 
-/* LISTE DES CULTURES */
-
 .cultures {
     padding: 0 15px;
 }
@@ -124,6 +119,8 @@ body {
     height: 85px;
     object-fit: cover;
     border-radius: 11px;
+    background: #e4f1d5;
+    flex-shrink: 0;
 }
 
 .crop-info {
@@ -135,6 +132,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 5px;
 }
 
 .crop-top h3 {
@@ -142,10 +140,15 @@ body {
     color: var(--dark);
 }
 
-.menu {
+.crop-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
     border: none;
     background: transparent;
-    font-size: 21px;
+    font-size: 17px;
     cursor: pointer;
     color: #59675e;
 }
@@ -154,6 +157,7 @@ body {
     font-size: 9px;
     margin-top: 7px;
     color: #657368;
+    overflow-wrap: anywhere;
 }
 
 .crop-info strong {
@@ -181,6 +185,54 @@ body {
     color: #a66b00;
 }
 
+.status.harvested {
+    background: #e5e5e5;
+    color: #555;
+}
+
+/* SIGNALER L'ETAT D'UNE CULTURE */
+
+.crop-report {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.crop-report select {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px;
+    border: 1px solid #dce6d9;
+    border-radius: 8px;
+    font-size: 10px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+}
+
+.report-btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.report-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.harvest-date {
+    color: var(--green) !important;
+    font-weight: 700;
+}
+
 .empty {
     display: none;
     text-align: center;
@@ -189,7 +241,12 @@ body {
     font-size: 12px;
 }
 
-/* BOUTON AJOUTER */
+.loading {
+    text-align: center;
+    padding: 30px 15px;
+    color: #728073;
+    font-size: 12px;
+}
 
 .add-culture {
     margin: 12px 15px 25px;
@@ -198,13 +255,13 @@ body {
     padding: 14px;
     background: var(--green);
     color: white;
-    text-decoration: none;
+    border: none;
+    width: calc(100% - 30px);
     border-radius: 25px;
     font-size: 12px;
     font-weight: 700;
+    cursor: pointer;
 }
-
-/* NAVIGATION */
 
 .bottom-nav {
     position: fixed;
@@ -241,6 +298,139 @@ body {
     font-weight: 800;
 }
 
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000070;
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.close-modal {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+    color: #657368;
+}
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe5d9;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--green);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 22px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #edf0e9;
+    color: #526557;
+}
+
+.save-btn {
+    background: var(--green);
+    color: white;
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin: 12px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.message.error {
+    display: block;
+    background: #ffe5e5;
+    color: #a32929;
+}
+
+.message.success {
+    display: block;
+    background: #e1f3df;
+    color: var(--green);
+}
+
 @media (min-width: 500px) {
     .app {
         box-shadow: 0 0 25px #00000020;
@@ -253,168 +443,921 @@ body {
 
 <div class="app">
 
-    <!-- EN-TÊTE -->
     <header class="header">
         <div class="header-left">
             <a href="accueil-cultivateur.html" class="back">←</a>
             <h1>Mes cultures</h1>
         </div>
-
-        <a href="signaler-recolte.html" class="add-btn">+</a>
+        <button class="add-btn" onclick="openModal()">+</button>
     </header>
 
-    <!-- FILTRES -->
     <div class="filters">
-        <button class="filter active" onclick="filterCrops('all', this)">
+        <button class="filter active" onclick="filterCrops('growth', this)">
             En croissance
         </button>
-
         <button class="filter" onclick="filterCrops('ready', this)">
             Prêtes à signaler
         </button>
-
         <button class="filter" onclick="filterCrops('all', this)">
             Toutes
         </button>
     </div>
 
-    <!-- CULTURES -->
-    <main class="cultures">
+    <div id="message" class="message"></div>
 
-        <article class="crop-card" data-status="ready">
-            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
-
-            <div class="crop-info">
-                <div class="crop-top">
-                    <h3>Tomates</h3>
-                    <button class="menu" onclick="showMenu('Tomates')">⋮</button>
-                </div>
-
-                <p>Quantité estimée : <strong>500 kg</strong></p>
-                <p>Date de récolte : <strong>12 déc. 2026</strong></p>
-                <span class="status ready">Prêt à signaler</span>
-            </div>
-        </article>
-
-        <article class="crop-card" data-status="growth">
-            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
-
-            <div class="crop-info">
-                <div class="crop-top">
-                    <h3>Maïs</h3>
-                    <button class="menu" onclick="showMenu('Maïs')">⋮</button>
-                </div>
-
-                <p>Quantité estimée : <strong>800 kg</strong></p>
-                <p>Date de récolte : <strong>20 déc. 2026</strong></p>
-                <span class="status">En croissance</span>
-            </div>
-        </article>
-
-        <article class="crop-card" data-status="growth">
-            <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
-
-            <div class="crop-info">
-                <div class="crop-top">
-                    <h3>Manioc</h3>
-                    <button class="menu" onclick="showMenu('Manioc')">⋮</button>
-                </div>
-
-                <p>Quantité estimée : <strong>600 kg</strong></p>
-                <p>Date de récolte : <strong>28 déc. 2026</strong></p>
-                <span class="status">En croissance</span>
-            </div>
-        </article>
-
-        <article class="crop-card" data-status="growth">
-            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300" alt="Haricots">
-
-            <div class="crop-info">
-                <div class="crop-top">
-                    <h3>Haricots</h3>
-                    <button class="menu" onclick="showMenu('Haricots')">⋮</button>
-                </div>
-
-                <p>Quantité estimée : <strong>300 kg</strong></p>
-                <p>Date de récolte : <strong>15 déc. 2026</strong></p>
-                <span class="status">En croissance</span>
-            </div>
-        </article>
-
-        <div class="empty" id="empty">
-            Aucune culture dans cette catégorie.
-        </div>
-
+    <main class="cultures" id="cultures">
+        <div class="loading">Chargement de vos cultures...</div>
     </main>
 
-    <a href="signaler-recolte.html" class="add-culture">
+    <div class="empty" id="empty">
+        Aucune culture dans cette catégorie.
+    </div>
+
+    <button class="add-culture" onclick="openModal()">
         + Ajouter une culture
-    </a>
+    </button>
 
-    <!-- NAVIGATION -->
     <nav class="bottom-nav">
-
         <a href="accueil-cultivateur.html" class="nav-item">
             <span>🏠</span>
             Accueil
         </a>
-
         <a href="mes-cultures.html" class="nav-item active">
             <span>🌱</span>
             Mes cultures
         </a>
-
         <a href="historique-signalements.html" class="nav-item">
             <span>♡</span>
             Signalements
         </a>
-
         <a href="messagerie.html" class="nav-item">
             <span>💬</span>
             Messages
         </a>
-
         <a href="profil-cultivateur.html" class="nav-item">
             <span>♙</span>
             Profil
         </a>
-
     </nav>
 
 </div>
 
+<div class="modal" id="cropModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Ajouter une culture</h2>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="cropForm">
+
+            <div class="form-group">
+                <label for="cropName">Nom de la culture *</label>
+                <input type="text" id="cropName" required maxlength="150"
+                       placeholder="Exemple : Tomates">
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantité estimée *</label>
+                <input type="number" id="quantity" min="0.01"
+                       step="0.01" required placeholder="Exemple : 500">
+            </div>
+
+            <div class="form-group">
+                <label for="unit">Unité *</label>
+                <select id="unit" required>
+                    <option value="">Choisir une unité</option>
+                    <option value="kg">Kilogramme (kg)</option>
+                    <option value="tonne">Tonne</option>
+                    <option value="sac">Sac</option>
+                    <option value="panier">Panier</option>
+                    <option value="unite">Unité</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Localisation *</label>
+                <input type="text" id="location" required maxlength="255"
+                       placeholder="Exemple : Yaoundé">
+            </div>
+
+            <div class="form-group">
+                <label for="plantingDate">Date de plantation *</label>
+                <input type="date" id="plantingDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="expectedHarvestDate">Récolte prévue *</label>
+                <input type="date" id="expectedHarvestDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"
+                          placeholder="Informations complémentaires..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Adresse de la photo (facultatif)</label>
+                <input type="url" id="photo"
+                       placeholder="https://exemple.com/photo.jpg">
+                <small style="display:block;margin-top:6px;color:#728073;font-size:10px;">
+                    Laissez ce champ vide pour utiliser automatiquement la photo locale de la culture.
+                </small>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="cancel-btn"
+                        onclick="closeModal()">Annuler</button>
+                <button type="submit" class="save-btn" id="saveButton">
+                    Enregistrer
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
 <script>
-function filterCrops(status, button) {
-    const cards = document.querySelectorAll('.crop-card');
-    const filters = document.querySelectorAll('.filter');
-    let visible = 0;
 
-    filters.forEach(filter => filter.classList.remove('active'));
-    button.classList.add('active');
+const API_URL = "http://localhost:8081/api";
+const DEFAULT_CROP_IMAGE = "images/harvest.jpg";
 
-    cards.forEach(card => {
-        const show = status === 'all' || card.dataset.status === status;
+let cultivatorId = null;
+let crops = [];
+let currentFilter = "growth";
+let editingCropId = null;
 
-        card.style.display = show ? 'flex' : 'none';
+// =====================================================
+// ASSOCIATION AUTOMATIQUE DES PHOTOS LOCALES
+// =====================================================
 
-        if (show) visible++;
-    });
+function getCropImage(cropName) {
 
-    document.getElementById('empty').style.display =
-        visible === 0 ? 'block' : 'none';
+    const name = String(cropName || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[-_]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    if (name.includes("tomate")) {
+        return "images/01_tomate.jpg";
+    }
+
+    if (
+        name.includes("pomme de terre") ||
+        name.includes("patate")
+    ) {
+        return "images/02_pomme_de_terre.jpg";
+    }
+
+    if (
+        name.includes("mais") ||
+        name.includes("mil")
+    ) {
+        return "images/03_mais.jpg";
+    }
+
+    if (name.includes("manioc")) {
+        return "images/04_manioc.jpg";
+    }
+
+    if (
+        name.includes("plantain") ||
+        name.includes("banane")
+    ) {
+        return "images/05_banane_plantain.jpg";
+    }
+
+    if (name.includes("haricot")) {
+        return "images/06_haricot_vert.jpg";
+    }
+
+    return DEFAULT_CROP_IMAGE;
 }
 
-function showMenu(crop) {
-    const choice = confirm(
-        'Que souhaitez-vous faire avec la culture : ' + crop + ' ?'
-        + '\n\nOK : Signaler la récolte'
-        + '\nAnnuler : Fermer'
-    );
+function getSafePhotoUrl(photo) {
 
-    if (choice) {
-        window.location.href = 'signaler-recolte.html';
+    if (!photo) return "";
+
+    try {
+        const url = new URL(photo);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    }
+    catch (error) {
+        return "";
+    }
+
+    return "";
+}
+
+// =====================================================
+// UTILISATEUR CONNECTÉ
+// =====================================================
+
+function getConnectedUser() {
+
+    let user = null;
+
+    try {
+        const storedUser =
+            localStorage.getItem("agromarche_user") ||
+            sessionStorage.getItem("agromarche_user");
+
+        if (storedUser) {
+            user = JSON.parse(storedUser);
+        }
+    }
+    catch (error) {
+        console.error("Erreur de lecture du compte :", error);
+    }
+
+    if (!user || !user.id) {
+
+        showMessage(
+            "Veuillez vous connecter pour consulter vos cultures.",
+            "error"
+        );
+
+        setTimeout(() => {
+            window.location.href = "connexion.html";
+        }, 1800);
+
+        return null;
+    }
+
+    if (user.role !== "cultivateur") {
+
+        showMessage(
+            "Cette page est réservée aux cultivateurs.",
+            "error"
+        );
+
+        return null;
+    }
+
+    return user;
+}
+
+// =====================================================
+// MESSAGES
+// =====================================================
+
+function showMessage(text, type) {
+
+    const element = document.getElementById("message");
+
+    element.textContent = text;
+    element.className = "message " + type;
+
+    setTimeout(() => {
+        element.className = "message";
+        element.textContent = "";
+    }, 4000);
+}
+
+// =====================================================
+// CHARGER LES CULTURES
+// =====================================================
+
+async function loadCrops() {
+
+    const container = document.getElementById("cultures");
+    const empty = document.getElementById("empty");
+
+    container.innerHTML =
+        '<div class="loading">Chargement de vos cultures...</div>';
+
+    empty.style.display = "none";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/cultivator/crops?cultivator_id=${encodeURIComponent(cultivatorId)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Impossible de charger les cultures."
+            );
+        }
+
+        crops = data.crops || [];
+        displayCrops();
+
+    }
+    catch (error) {
+
+        console.error(error);
+        container.innerHTML = "";
+
+        showMessage(
+            "Impossible de communiquer avec le serveur. Vérifiez que l'API est démarrée.",
+            "error"
+        );
     }
 }
+
+// =====================================================
+// STATUTS
+// =====================================================
+
+function getStatusLabel(status) {
+
+    const labels = {
+        en_croissance: "En croissance",
+        presque_mure: "Presque mûre",
+        prete: "Prête à récolter",
+        recoltee: "Récoltée",
+        annulee: "Annulée"
+    };
+
+    return labels[status] || status;
+}
+
+function getStatusClass(status) {
+
+    if (status === "prete") return "ready";
+    if (status === "presque_mure") return "pending";
+    if (status === "recoltee") return "harvested";
+
+    return "";
+}
+
+// =====================================================
+// OPTIONS DE SIGNALEMENT
+// =====================================================
+
+function getAvailableStatusOptions(status) {
+
+    if (status === "en_croissance") {
+        return [
+            { value: "presque_mure", label: "Presque mûre" },
+            { value: "prete", label: "Prête à récolter" },
+            { value: "recoltee", label: "Récoltée" }
+        ];
+    }
+
+    if (status === "presque_mure") {
+        return [
+            { value: "prete", label: "Prête à récolter" },
+            { value: "recoltee", label: "Récoltée" }
+        ];
+    }
+
+    if (status === "prete") {
+        return [
+            { value: "recoltee", label: "Récoltée" }
+        ];
+    }
+
+    return [];
+}
+
+// =====================================================
+// SIGNALER L'ETAT D'UNE CULTURE
+// =====================================================
+
+async function reportCropStatus(cropId) {
+
+    const crop = crops.find(
+        item => Number(item.id) === Number(cropId)
+    );
+
+    if (!crop) {
+        showMessage("Culture introuvable.", "error");
+        return;
+    }
+
+    const select = document.getElementById(`crop-status-${cropId}`);
+    const button = document.getElementById(`report-btn-${cropId}`);
+
+    if (!select || !button) return;
+
+    const newStatus = select.value;
+
+    if (!newStatus) {
+        showMessage(
+            "Veuillez choisir le nouvel état de la culture.",
+            "error"
+        );
+        return;
+    }
+
+    const confirmation = confirm(
+        `Confirmer le changement de l'état de "${crop.cropName}" vers "${getStatusLabel(newStatus)}" ?`
+    );
+
+    if (!confirmation) return;
+
+    button.disabled = true;
+    button.textContent = "Envoi...";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/cultivator/crops/${encodeURIComponent(cropId)}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    cultivatorId: cultivatorId,
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Impossible de signaler cet état."
+            );
+        }
+
+        showMessage(
+            data.message || "État de la culture mis à jour avec succès.",
+            "success"
+        );
+
+        await loadCrops();
+
+    }
+    catch (error) {
+
+        console.error("Erreur de signalement :", error);
+
+        showMessage(error.message, "error");
+
+        button.disabled = false;
+        button.textContent = "Signaler l'état";
+    }
+}
+
+// =====================================================
+// AFFICHER LES CULTURES
+// =====================================================
+
+function displayCrops() {
+
+    const container = document.getElementById("cultures");
+    const empty = document.getElementById("empty");
+
+    container.innerHTML = "";
+
+    let filteredCrops = crops.filter(crop => {
+
+        if (currentFilter === "all") return true;
+
+        if (currentFilter === "growth") {
+            return crop.status === "en_croissance";
+        }
+
+        if (currentFilter === "ready") {
+            return ["presque_mure", "prete"].includes(crop.status);
+        }
+
+        return true;
+    });
+
+    if (filteredCrops.length === 0) {
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    filteredCrops.forEach(crop => {
+
+        const card = document.createElement("article");
+        card.className = "crop-card";
+
+        const customImage = getSafePhotoUrl(crop.photo);
+        const automaticImage = getCropImage(crop.cropName);
+        const image = customImage || automaticImage;
+
+        const expectedDate = crop.expectedHarvestDate
+            ? formatDate(crop.expectedHarvestDate)
+            : "Non renseignée";
+
+        const actualHarvestDate = crop.harvestDate
+            ? formatDate(crop.harvestDate)
+            : "";
+
+        const availableOptions = getAvailableStatusOptions(crop.status);
+
+        let reportHTML = "";
+
+        if (availableOptions.length > 0) {
+
+            const optionsHTML = availableOptions.map(option => `
+                <option value="${option.value}">
+                    ${option.label}
+                </option>
+            `).join("");
+
+            reportHTML = `
+                <div class="crop-report">
+
+                    <select id="crop-status-${Number(crop.id)}">
+                        <option value="">Choisir un état</option>
+                        ${optionsHTML}
+                    </select>
+
+                    <button
+                        type="button"
+                        class="report-btn"
+                        id="report-btn-${Number(crop.id)}"
+                        onclick="reportCropStatus(${Number(crop.id)})">
+                        Signaler
+                    </button>
+
+                </div>
+            `;
+        }
+
+        card.innerHTML = `
+
+            <img
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(crop.cropName)}"
+                loading="lazy"
+            >
+
+            <div class="crop-info">
+
+                <div class="crop-top">
+                    <h3>${escapeHTML(crop.cropName)}</h3>
+
+                    <div class="crop-actions">
+
+                        ${
+                            crop.status !== "recoltee" &&
+                            crop.status !== "annulee"
+                            ? `
+                                <button class="action-btn"
+                                    title="Modifier"
+                                    onclick="editCrop(${Number(crop.id)})">
+                                    ✏️
+                                </button>
+
+                                <button class="action-btn"
+                                    title="Supprimer"
+                                    onclick="deleteCrop(${Number(crop.id)})">
+                                    🗑️
+                                </button>
+                            `
+                            : ""
+                        }
+
+                    </div>
+                </div>
+
+                <p>
+                    Quantité estimée :
+                    <strong>
+                        ${Number(crop.quantity)} ${escapeHTML(crop.unit)}
+                    </strong>
+                </p>
+
+                <p>
+                    Récolte prévue :
+                    <strong>${escapeHTML(expectedDate)}</strong>
+                </p>
+
+                <p>
+                    Localisation :
+                    <strong>
+                        ${escapeHTML(crop.location || "Non renseignée")}
+                    </strong>
+                </p>
+
+                ${
+                    actualHarvestDate
+                    ? `
+                        <p class="harvest-date">
+                            Date réelle de récolte :
+                            <strong>${escapeHTML(actualHarvestDate)}</strong>
+                        </p>
+                    `
+                    : ""
+                }
+
+                <span class="status ${getStatusClass(crop.status)}">
+                    ${escapeHTML(getStatusLabel(crop.status))}
+                </span>
+
+                ${reportHTML}
+
+            </div>
+        `;
+
+        const cropImage = card.querySelector("img");
+
+        cropImage.addEventListener("error", function() {
+
+            if (this.src.endsWith("harvest.jpg")) {
+                this.onerror = null;
+                return;
+            }
+
+            this.onerror = null;
+            this.src = DEFAULT_CROP_IMAGE;
+        });
+
+        container.appendChild(card);
+    });
+}
+
+// =====================================================
+// PROTECTION HTML
+// =====================================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
+}
+
+// =====================================================
+// FORMATAGE DES DATES
+// =====================================================
+
+function formatDate(date) {
+
+    if (!date) return "Non renseignée";
+
+    const parts = String(date).split("-");
+
+    if (parts.length !== 3) return date;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+// =====================================================
+// FILTRER
+// =====================================================
+
+function filterCrops(status, button) {
+
+    currentFilter = status;
+
+    document.querySelectorAll(".filter").forEach(filter => {
+        filter.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayCrops();
+}
+
+// =====================================================
+// OUVRIR LE FORMULAIRE
+// =====================================================
+
+function openModal() {
+
+    editingCropId = null;
+
+    document.getElementById("cropForm").reset();
+
+    document.getElementById("modalTitle").textContent =
+        "Ajouter une culture";
+
+    document.getElementById("saveButton").textContent =
+        "Enregistrer";
+
+    document.getElementById("cropModal").classList.add("show");
+}
+
+// =====================================================
+// FERMER LE FORMULAIRE
+// =====================================================
+
+function closeModal() {
+    document.getElementById("cropModal").classList.remove("show");
+}
+
+// =====================================================
+// MODIFIER UNE CULTURE
+// =====================================================
+
+function editCrop(id) {
+
+    const crop = crops.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!crop) return;
+
+    editingCropId = id;
+
+    document.getElementById("modalTitle").textContent =
+        "Modifier la culture";
+
+    document.getElementById("saveButton").textContent =
+        "Enregistrer les modifications";
+
+    document.getElementById("cropName").value =
+        crop.cropName || "";
+
+    document.getElementById("quantity").value =
+        crop.quantity || "";
+
+    document.getElementById("unit").value =
+        crop.unit || "";
+
+    document.getElementById("location").value =
+        crop.location || "";
+
+    document.getElementById("plantingDate").value =
+        crop.plantingDate || "";
+
+    document.getElementById("expectedHarvestDate").value =
+        crop.expectedHarvestDate || "";
+
+    document.getElementById("description").value =
+        crop.description || "";
+
+    document.getElementById("photo").value =
+        crop.photo || "";
+
+    document.getElementById("cropModal").classList.add("show");
+}
+
+// =====================================================
+// ENREGISTRER UNE CULTURE
+// =====================================================
+
+document.getElementById("cropForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const cropData = {
+
+            cultivatorId: cultivatorId,
+
+            cropName: document.getElementById("cropName").value.trim(),
+
+            quantity: Number(
+                document.getElementById("quantity").value
+            ),
+
+            unit: document.getElementById("unit").value,
+
+            location: document.getElementById("location").value.trim(),
+
+            plantingDate:
+                document.getElementById("plantingDate").value,
+
+            expectedHarvestDate:
+                document.getElementById("expectedHarvestDate").value,
+
+            description:
+                document.getElementById("description").value.trim(),
+
+            photo:
+                document.getElementById("photo").value.trim()
+        };
+
+        const saveButton = document.getElementById("saveButton");
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Enregistrement...";
+
+        try {
+
+            const isEditing = editingCropId !== null;
+
+            const url = isEditing
+                ? `${API_URL}/cultivator/crops/${editingCropId}`
+                : `${API_URL}/cultivator/crops`;
+
+            const response = await fetch(url, {
+
+                method: isEditing ? "PUT" : "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(cropData)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Une erreur est survenue."
+                );
+            }
+
+            closeModal();
+            editingCropId = null;
+
+            showMessage(
+                data.message || "Culture enregistrée avec succès.",
+                "success"
+            );
+
+            await loadCrops();
+
+        }
+        catch (error) {
+            showMessage(error.message, "error");
+        }
+        finally {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent = editingCropId !== null
+                ? "Enregistrer les modifications"
+                : "Enregistrer";
+        }
+    }
+);
+
+// =====================================================
+// SUPPRIMER UNE CULTURE
+// =====================================================
+
+async function deleteCrop(id) {
+
+    const crop = crops.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!crop) return;
+
+    const confirmation = confirm(
+        `Voulez-vous vraiment supprimer la culture ${crop.cropName} ?`
+    );
+
+    if (!confirmation) return;
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/cultivator/crops/${id}?cultivator_id=${encodeURIComponent(cultivatorId)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Impossible de supprimer cette culture."
+            );
+        }
+
+        showMessage(
+            data.message || "Culture supprimée avec succès.",
+            "success"
+        );
+
+        await loadCrops();
+
+    }
+    catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+// =====================================================
+// INITIALISATION
+// =====================================================
+
+const connectedUser = getConnectedUser();
+
+if (connectedUser) {
+    cultivatorId = connectedUser.id;
+    loadCrops();
+}
+
 </script>
 
 </body>

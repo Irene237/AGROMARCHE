@@ -476,166 +476,8 @@ body {
         <button class="filter-btn" data-filter="read">Lues</button>
     </div>
 
-    <!-- AUJOURD'HUI -->
-    <div class="date-label">AUJOURD'HUI</div>
-
-    <div class="notification-list" id="notificationList">
-
-        <article class="notification unread" data-category="order">
-            <div class="notification-icon icon-order">🛒</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Nouvelle commande reçue</h3>
-                    <span class="notification-time">Il y a 10 min</span>
-                </div>
-
-                <p class="notification-message">
-                    Marie Essi vient de commander 5 kg de tomates fraîches.
-                    Consultez votre espace ventes pour traiter la commande.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Commande</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-        <article class="notification unread" data-category="message">
-            <div class="notification-icon icon-message">💬</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Nouveau message</h3>
-                    <span class="notification-time">Il y a 35 min</span>
-                </div>
-
-                <p class="notification-message">
-                    Paul Ngono vous a envoyé un message concernant
-                    sa commande de maïs.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Messagerie</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-        <article class="notification unread" data-category="review">
-            <div class="notification-icon icon-review">⭐</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Nouvelle évaluation client</h3>
-                    <span class="notification-time">Il y a 1 h</span>
-                </div>
-
-                <p class="notification-message">
-                    Alice Mbarga vous a attribué 5 étoiles après
-                    la réception de sa commande.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Évaluation</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-        <article class="notification unread" data-category="stock">
-            <div class="notification-icon icon-stock">⚠️</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Stock bientôt épuisé</h3>
-                    <span class="notification-time">Il y a 2 h</span>
-                </div>
-
-                <p class="notification-message">
-                    Votre stock de pommes de terre est presque épuisé.
-                    Pensez à le renouveler.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Stock</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-        <article class="notification" data-category="delivery">
-            <div class="notification-icon icon-delivery">🚚</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Commande livrée</h3>
-                    <span class="notification-time">Il y a 4 h</span>
-                </div>
-
-                <p class="notification-message">
-                    La commande CMD-004 de Jean-Pierre Manguier
-                    a été marquée comme livrée.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Livraison</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-    </div>
-
-    <!-- HIER -->
-    <div class="date-label">HIER</div>
-
-    <div class="notification-list">
-
-        <article class="notification" data-category="order">
-            <div class="notification-icon icon-order">🛒</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Commande annulée</h3>
-                    <span class="notification-time">Hier, 16:30</span>
-                </div>
-
-                <p class="notification-message">
-                    David Eto a annulé sa commande de maïs.
-                    Votre stock a été réajusté.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Commande</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-        <article class="notification" data-category="review">
-            <div class="notification-icon icon-review">⭐</div>
-
-            <div class="notification-content">
-                <div class="notification-top">
-                    <h3 class="notification-title">Nouvel avis client</h3>
-                    <span class="notification-time">Hier, 11:20</span>
-                </div>
-
-                <p class="notification-message">
-                    Sarah Ebong a laissé un commentaire positif
-                    sur vos produits.
-                </p>
-
-                <div class="notification-bottom">
-                    <span class="notification-category">Évaluation</span>
-                    <span class="unread-dot"></span>
-                </div>
-            </div>
-        </article>
-
-    </div>
+    <!-- NOTIFICATIONS DYNAMIQUES -->
+    <div id="notificationList"></div>
 
     <!-- AUCUN RESULTAT -->
     <div class="empty-state" id="emptyState">
@@ -693,84 +535,299 @@ body {
 </div>
 
 <script>
-const notifications = document.querySelectorAll('.notification');
-const filterButtons = document.querySelectorAll('.filter-btn');
-const unreadCount = document.getElementById('unreadCount');
-const summaryText = document.getElementById('summaryText');
-const emptyState = document.getElementById('emptyState');
+const API_URL = "http://localhost:8081/api";
 
-let currentFilter = 'all';
+const session =
+    localStorage.getItem("agromarche_user") ||
+    sessionStorage.getItem("agromarche_user");
+
+if (!session) {
+    window.location.href = "connexion.html";
+    throw new Error("Utilisateur non connecté.");
+}
+
+let currentUser;
+
+try {
+    currentUser = JSON.parse(session);
+} catch (error) {
+    console.error("Session invalide :", error);
+    window.location.href = "connexion.html";
+    throw error;
+}
+
+if (!currentUser.id || currentUser.role !== "commercant") {
+    alert("Veuillez vous connecter avec un compte commerçant.");
+    window.location.href = "connexion.html";
+    throw new Error("Accès réservé aux commerçants.");
+}
+
+const notificationList = document.getElementById("notificationList");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const unreadCount = document.getElementById("unreadCount");
+const summaryText = document.getElementById("summaryText");
+const emptyState = document.getElementById("emptyState");
+const markAllBtn = document.getElementById("markAllBtn");
+
+let notifications = [];
+let currentFilter = "all";
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function getNotificationStyle(type) {
+    const styles = {
+        order: ["🛒", "icon-order", "Commande"],
+        message: ["💬", "icon-message", "Messagerie"],
+        review: ["⭐", "icon-review", "Évaluation"],
+        stock: ["⚠️", "icon-stock", "Stock"],
+        delivery: ["🚚", "icon-delivery", "Livraison"],
+        system: ["🔔", "icon-delivery", "Information"]
+    };
+
+    return styles[type] || ["🔔", "icon-delivery", "Information"];
+}
+
+function getDate(value) {
+    if (!value) return new Date(0);
+
+    const date = new Date(String(value).replace(" ", "T"));
+
+    return Number.isNaN(date.getTime()) ? new Date(0) : date;
+}
+
+function getDateLabel(date) {
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+
+    const sameDay = (a, b) =>
+        a.getFullYear() === b.getFullYear() &&
+        a.getMonth() === b.getMonth() &&
+        a.getDate() === b.getDate();
+
+    if (sameDay(date, today)) return "AUJOURD'HUI";
+    if (sameDay(date, yesterday)) return "HIER";
+
+    const weekAgo = new Date();
+    weekAgo.setDate(today.getDate() - 7);
+
+    if (date >= weekAgo) return "CETTE SEMAINE";
+
+    return "PLUS ANCIENNES";
+}
+
+function formatTime(value) {
+    const date = getDate(value);
+
+    if (date.getTime() === 0) return "";
+
+    return new Intl.DateTimeFormat("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    }).format(date);
+}
 
 function updateCount() {
-    const unread = document.querySelectorAll('.notification.unread').length;
+    const unread = notifications.filter(item => !item.is_read).length;
 
     unreadCount.textContent = unread;
 
     summaryText.textContent = unread === 0
-        ? 'Vous êtes à jour. Aucune notification non lue.'
+        ? "Vous êtes à jour. Aucune notification non lue."
         : `Vous avez ${unread} notification(s) non lue(s).`;
 }
 
-function applyFilter() {
-    let visibleCount = 0;
+function renderNotifications() {
+    updateCount();
 
-    notifications.forEach(notification => {
-        const isUnread = notification.classList.contains('unread');
-
-        const shouldShow =
-            currentFilter === 'all' ||
-            (currentFilter === 'unread' && isUnread) ||
-            (currentFilter === 'read' && !isUnread);
-
-        notification.classList.toggle('hidden', !shouldShow);
-
-        if (shouldShow) visibleCount++;
+    const filtered = notifications.filter(item => {
+        if (currentFilter === "unread") return !item.is_read;
+        if (currentFilter === "read") return item.is_read;
+        return true;
     });
 
-    document.querySelectorAll('.date-label').forEach(label => {
-        const nextList = label.nextElementSibling;
-        if (!nextList || !nextList.classList.contains('notification-list')) return;
+    filtered.sort((a, b) => getDate(b.created_at) - getDate(a.created_at));
 
-        const hasVisible = Array.from(nextList.children).some(
-            item => !item.classList.contains('hidden')
+    const groups = {};
+
+    filtered.forEach(item => {
+        const label = getDateLabel(getDate(item.created_at));
+
+        if (!groups[label]) groups[label] = [];
+        groups[label].push(item);
+    });
+
+    notificationList.innerHTML = Object.entries(groups).map(([label, items]) => `
+        <div class="date-label">${label}</div>
+        <div class="notification-list">
+            ${items.map(item => {
+                const [icon, iconClass, category] =
+                    getNotificationStyle(item.type);
+
+                return `
+                    <article
+                        class="notification ${item.is_read ? "" : "unread"}"
+                        data-id="${Number(item.id)}"
+                    >
+                        <div class="notification-icon ${iconClass}">
+                            ${icon}
+                        </div>
+
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <div class="notification-title">
+                                    ${escapeHTML(item.title)}
+                                </div>
+
+                                <div class="notification-time">
+                                    ${escapeHTML(formatTime(item.created_at))}
+                                </div>
+                            </div>
+
+                            <div class="notification-message">
+                                ${escapeHTML(item.message)}
+                            </div>
+
+                            <div class="notification-bottom">
+                                <span class="notification-category">
+                                    ${category}
+                                </span>
+
+                                <span class="unread-dot"></span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+    `).join("");
+
+    emptyState.classList.toggle("show", filtered.length === 0);
+
+    notificationList.querySelectorAll(".notification").forEach(element => {
+        element.addEventListener("click", async () => {
+            const id = Number(element.dataset.id);
+            const notification = notifications.find(item => item.id === id);
+
+            if (notification && !notification.is_read) {
+                await markAsRead(notification);
+            }
+        });
+    });
+}
+
+async function loadNotifications() {
+    try {
+        const response = await fetch(
+            `${API_URL}/notifications?user_id=${encodeURIComponent(currentUser.id)}`
         );
 
-        label.style.display = hasVisible ? 'block' : 'none';
-        nextList.style.display = hasVisible ? 'flex' : 'none';
-    });
+        if (!response.ok) {
+            throw new Error("Impossible de récupérer les notifications.");
+        }
 
-    emptyState.classList.toggle('show', visibleCount === 0);
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message || "Erreur de chargement.");
+        }
+
+        notifications = (data.notifications || []).map(item => ({
+            ...item,
+            id: Number(item.id),
+            is_read: Boolean(Number(item.is_read))
+        }));
+
+        emptyState.querySelector("h3").textContent = "Aucune notification";
+        emptyState.querySelector("p").textContent =
+            "Il n'y a aucune notification dans cette catégorie pour le moment.";
+
+        renderNotifications();
+
+    } catch (error) {
+        console.error("Erreur notifications :", error);
+
+        notificationList.innerHTML = "";
+
+        emptyState.querySelector("h3").textContent =
+            "Chargement impossible";
+
+        emptyState.querySelector("p").textContent =
+            "Vérifiez votre connexion au serveur et réessayez.";
+
+        emptyState.classList.add("show");
+        updateCount();
+    }
+}
+
+async function markAsRead(notification, refresh = true) {
+    try {
+        const response = await fetch(`${API_URL}/notifications/read`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                notification_id: notification.id,
+                user_id: Number(currentUser.id)
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de marquer comme lue.");
+        }
+
+        notification.is_read = true;
+
+        if (refresh) renderNotifications();
+
+        return true;
+
+    } catch (error) {
+        console.error("Erreur de lecture :", error);
+        alert("Impossible de mettre à jour cette notification.");
+        return false;
+    }
+}
+
+async function markAllAsRead() {
+    const unread = notifications.filter(item => !item.is_read);
+
+    if (unread.length === 0) return;
+
+    for (const notification of unread) {
+        const success = await markAsRead(notification, false);
+
+        if (!success) break;
+    }
+
+    renderNotifications();
 }
 
 filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        filterButtons.forEach(item => item.classList.remove('active'));
-        button.classList.add('active');
+    button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
 
+        button.classList.add("active");
         currentFilter = button.dataset.filter;
-        applyFilter();
+
+        renderNotifications();
     });
 });
 
-notifications.forEach(notification => {
-    notification.addEventListener('click', () => {
-        notification.classList.remove('unread');
-        updateCount();
-        applyFilter();
-    });
-});
+markAllBtn.addEventListener("click", markAllAsRead);
 
-document.getElementById('markAllBtn').addEventListener('click', () => {
-    notifications.forEach(notification => {
-        notification.classList.remove('unread');
-    });
-
-    updateCount();
-    applyFilter();
-});
-
-updateCount();
-applyFilter();
+loadNotifications();
 </script>
 
 </body>

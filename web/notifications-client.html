@@ -451,169 +451,7 @@
             <button class="filter-btn" data-filter="read">Lues</button>
         </div>
 
-        <div class="notification-list" id="notificationList">
-
-            <p class="day-label">Aujourd'hui</p>
-
-            <article class="notification-card unread" data-status="unread">
-                <div class="notification-icon icon-order">📦</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Commande en livraison</h3>
-
-                    <p class="notification-text">
-                        Votre commande AGM-2026-0048 est en route.
-                        Consultez son suivi pour connaître son avancement.
-                    </p>
-
-                    <span class="notification-time">Il y a 15 minutes</span>
-                    <br>
-
-                    <a href="suivi-commande.html" class="notification-action">
-                        Suivre ma commande
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification-card unread" data-status="unread">
-                <div class="notification-icon icon-message">💬</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Nouveau message</h3>
-
-                    <p class="notification-text">
-                        Koffi Yao vous a envoyé un message concernant
-                        votre commande de tomates.
-                    </p>
-
-                    <span class="notification-time">Il y a 35 minutes</span>
-                    <br>
-
-                    <a href="messagerie-client.html" class="notification-action">
-                        Lire le message
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification-card unread" data-status="unread">
-                <div class="notification-icon icon-promo">🎁</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Offre spéciale</h3>
-
-                    <p class="notification-text">
-                        Profitez des nouveautés de saison proposées
-                        par nos commerçants partenaires.
-                    </p>
-
-                    <span class="notification-time">Il y a 2 heures</span>
-                    <br>
-
-                    <a href="recherche-produits.html" class="notification-action">
-                        Découvrir les produits
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <p class="day-label">Hier</p>
-
-            <article class="notification-card unread" data-status="unread">
-                <div class="notification-icon icon-order">✅</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Commande confirmée</h3>
-
-                    <p class="notification-text">
-                        Votre commande AGM-2026-0048 a été confirmée
-                        par le commerçant.
-                    </p>
-
-                    <span class="notification-time">Hier à 16:30</span>
-                    <br>
-
-                    <a href="suivi-commande.html" class="notification-action">
-                        Voir la commande
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification-card read" data-status="read">
-                <div class="notification-icon icon-review">⭐</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Évaluez votre vendeur</h3>
-
-                    <p class="notification-text">
-                        Votre commande AGM-2026-0035 est terminée.
-                        Partagez votre expérience avec le vendeur.
-                    </p>
-
-                    <span class="notification-time">Hier à 10:15</span>
-                    <br>
-
-                    <a href="evaluation-vendeur.html" class="notification-action">
-                        Évaluer le vendeur
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <p class="day-label">Plus anciennes</p>
-
-            <article class="notification-card read" data-status="read">
-                <div class="notification-icon icon-message">💬</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Réponse du commerçant</h3>
-
-                    <p class="notification-text">
-                        Sarah M. a répondu à votre demande concernant
-                        la disponibilité des produits.
-                    </p>
-
-                    <span class="notification-time">Il y a 2 jours</span>
-                    <br>
-
-                    <a href="messagerie-client.html" class="notification-action">
-                        Ouvrir la messagerie
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-            <article class="notification-card read" data-status="read">
-                <div class="notification-icon icon-promo">🌱</div>
-
-                <div class="notification-content">
-                    <h3 class="notification-title">Bienvenue sur AgroMarché</h3>
-
-                    <p class="notification-text">
-                        Merci de rejoindre AgroMarché.
-                        Découvrez les produits agricoles près de chez vous.
-                    </p>
-
-                    <span class="notification-time">Il y a 4 jours</span>
-                    <br>
-
-                    <a href="accueil-client.html" class="notification-action">
-                        Découvrir l'accueil
-                    </a>
-                </div>
-
-                <span class="unread-dot"></span>
-            </article>
-
-        </div>
+        <div class="notification-list" id="notificationList"></div>
 
         <div class="empty-state" id="emptyState">
             <div class="empty-icon">🔔</div>
@@ -658,127 +496,198 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const cards = [...document.querySelectorAll('.notification-card')];
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const emptyState = document.getElementById('emptyState');
-    const notificationList = document.getElementById('notificationList');
-    const toast = document.getElementById('toast');
+const API = 'http://localhost:8081/api';
+const filterButtons = document.querySelectorAll('.filter-btn');
+const notificationList = document.getElementById('notificationList');
+const emptyState = document.getElementById('emptyState');
+const toast = document.getElementById('toast');
 
-    let currentFilter = 'all';
-    let toastTimer;
+let notifications = [];
+let currentFilter = 'all';
+let toastTimer;
 
-    // Mettre à jour les compteurs
-    function updateCounters() {
-        const unread = cards.filter(
-            card => card.dataset.status === 'unread'
-        ).length;
-
-        const read = cards.filter(
-            card => card.dataset.status === 'read'
-        ).length;
-
-        document.getElementById('totalCount').textContent = cards.length;
-        document.getElementById('unreadCount').textContent = unread;
-        document.getElementById('readCount').textContent = read;
+function getUserId() {
+    try {
+        const user = JSON.parse(
+            localStorage.getItem('agromarche_user') ||
+            sessionStorage.getItem('agromarche_user') || '{}'
+        );
+        return Number(user.id || user.userId || user.user_id || 0);
+    } catch {
+        return 0;
     }
+}
 
-    // Afficher les notifications selon le filtre choisi
-    function applyFilter() {
-        let visibleCount = 0;
+const userId = getUserId();
 
-        cards.forEach(card => {
-            const status = card.dataset.status;
-            const visible = currentFilter === 'all' || status === currentFilter;
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
 
-            card.classList.toggle('hidden', !visible);
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;',
+        '"': '&quot;', "'": '&#039;'
+    })[c]);
+}
 
-            if (visible) {
-                visibleCount++;
-            }
-        });
+function notificationIcon(type) {
+    const t = String(type || '').toLowerCase();
+    if (t.includes('order') || t.includes('commande')) return ['📦', 'icon-order'];
+    if (t.includes('message')) return ['💬', 'icon-message'];
+    if (t.includes('promo')) return ['🎁', 'icon-promo'];
+    if (t.includes('review') || t.includes('avis') || t.includes('evaluation')) return ['⭐', 'icon-review'];
+    return ['🔔', 'icon-order'];
+}
 
-        notificationList.style.display = visibleCount ? 'flex' : 'none';
-        emptyState.classList.toggle('show', visibleCount === 0);
-
-        // Masquer les titres de date lorsqu'ils n'ont aucune notification visible
-        document.querySelectorAll('.day-label').forEach(label => {
-            let next = label.nextElementSibling;
-            let hasVisibleCard = false;
-
-            while (next && !next.classList.contains('day-label')) {
-                if (
-                    next.classList.contains('notification-card') &&
-                    !next.classList.contains('hidden')
-                ) {
-                    hasVisibleCard = true;
-                    break;
-                }
-
-                next = next.nextElementSibling;
-            }
-
-            label.style.display = hasVisibleCard ? 'block' : 'none';
-        });
-    }
-
-    // Afficher un message temporaire
-    function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('show');
-
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
-    }
-
-    // Marquer une notification comme lue en cliquant dessus
-    cards.forEach(card => {
-        card.addEventListener('click', event => {
-            if (event.target.closest('a')) {
-                return;
-            }
-
-            if (card.dataset.status === 'unread') {
-                card.dataset.status = 'read';
-                card.classList.remove('unread');
-                card.classList.add('read');
-
-                updateCounters();
-                applyFilter();
-            }
-        });
+function formatDate(value) {
+    if (!value) return 'Date inconnue';
+    const date = new Date(String(value).replace(' ', 'T'));
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString('fr-FR', {
+        day: '2-digit', month: 'short',
+        hour: '2-digit', minute: '2-digit'
     });
+}
 
-    // Gérer les filtres
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
+function updateCounters() {
+    const unread = notifications.filter(n => !n.is_read).length;
+    document.getElementById('totalCount').textContent = notifications.length;
+    document.getElementById('unreadCount').textContent = unread;
+    document.getElementById('readCount').textContent = notifications.length - unread;
+}
 
-            currentFilter = button.dataset.filter;
-            applyFilter();
-        });
-    });
+function renderNotifications() {
+    const visible = notifications.filter(n =>
+        currentFilter === 'all' ||
+        (currentFilter === 'unread' && !n.is_read) ||
+        (currentFilter === 'read' && n.is_read)
+    );
 
-    // Marquer toutes les notifications comme lues
-    document.getElementById('markAllBtn').addEventListener('click', () => {
-        cards.forEach(card => {
-            card.dataset.status = 'read';
-            card.classList.remove('unread');
-            card.classList.add('read');
-        });
+    notificationList.innerHTML = visible.map(n => {
+        const [icon, iconClass] = notificationIcon(n.type);
+        const read = Boolean(n.is_read);
+        return `
+            <article class="notification-card ${read ? 'read' : 'unread'}"
+                     data-id="${Number(n.id)}">
+                <div class="notification-icon ${iconClass}">${icon}</div>
+                <div class="notification-content">
+                    <h3 class="notification-title">${escapeHTML(n.title)}</h3>
+                    <p class="notification-text">${escapeHTML(n.message)}</p>
+                    <span class="notification-time">${escapeHTML(formatDate(n.created_at))}</span>
+                </div>
+                <span class="unread-dot"></span>
+            </article>`;
+    }).join('');
 
-        updateCounters();
-        applyFilter();
-
-        showToast('Toutes les notifications sont marquées comme lues.');
-    });
-
-    // Initialisation
+    notificationList.style.display = visible.length ? 'flex' : 'none';
+    emptyState.classList.toggle('show', visible.length === 0);
     updateCounters();
-    applyFilter();
+}
+
+async function loadNotifications() {
+    if (!userId) {
+        showToast('Connectez-vous pour consulter vos notifications.');
+        notifications = [];
+        renderNotifications();
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API}/notifications?user_id=${userId}`);
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Chargement impossible');
+        }
+
+        notifications = (data.notifications || []).map(n => ({
+            ...n,
+            is_read: n.is_read === true || n.is_read === 1 || n.is_read === '1'
+        }));
+        renderNotifications();
+    } catch (error) {
+        showToast(error.message || 'Erreur de chargement des notifications.');
+    }
+}
+
+async function markAsRead(notificationId) {
+    try {
+        const response = await fetch(`${API}/notifications/read`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                notification_id: Number(notificationId),
+                user_id: userId
+            })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Impossible de marquer comme lue');
+        }
+
+        const item = notifications.find(n => Number(n.id) === Number(notificationId));
+        if (item) item.is_read = true;
+        renderNotifications();
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+notificationList.addEventListener('click', event => {
+    if (event.target.closest('a')) return;
+    const card = event.target.closest('.notification-card');
+    if (!card) return;
+
+    const item = notifications.find(n => Number(n.id) === Number(card.dataset.id));
+    if (item && !item.is_read) markAsRead(item.id);
+});
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        currentFilter = button.dataset.filter;
+        renderNotifications();
+    });
+});
+
+document.getElementById('markAllBtn').addEventListener('click', async () => {
+    const unread = notifications.filter(n => !n.is_read);
+    if (!unread.length) {
+        showToast('Aucune notification non lue.');
+        return;
+    }
+
+    for (const item of unread) {
+        try {
+            const response = await fetch(`${API}/notifications/read`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    notification_id: Number(item.id),
+                    user_id: userId
+                })
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Erreur');
+            }
+            item.is_read = true;
+        } catch (error) {
+            showToast('Certaines notifications n’ont pas pu être mises à jour.');
+            renderNotifications();
+            return;
+        }
+    }
+
+    renderNotifications();
+    showToast('Toutes les notifications sont marquées comme lues.');
+});
+
+loadNotifications();
 </script>
 
 </body>

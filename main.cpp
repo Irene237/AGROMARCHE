@@ -1,50 +1,43 @@
 #include <iostream>
 #include <cstdlib>
-#include "database.h"
 
-using namespace std;
+#include "database.h"
+#include "api.h"
 
 int main()
 {
-    Database db;
+    std::cout << "Demarrage d'AGROMARCHE..." << std::endl;
 
-    const char* password = getenv("AGRO_DB_PASSWORD");
+    // Recuperer le mot de passe MariaDB
+    const char* password = std::getenv("AGRO_DB_PASSWORD");
 
-    cout << "==================================" << endl;
-    cout << "       AGROMARCHE - BACKEND       " << endl;
-    cout << "==================================" << endl;
-
-    if (password == nullptr || password[0] == '\0')
-    {
-        cerr << "[ERREUR] Variable AGRO_DB_PASSWORD non definie." << endl;
+    if (password == nullptr || password[0] == '\0') {
+        std::cerr << "Erreur : variable AGRO_DB_PASSWORD introuvable."
+                  << std::endl;
         return 1;
     }
 
-    cout << "Connexion a MariaDB..." << endl;
+    // Creer la connexion a la base de donnees
+    Database database;
 
-    bool success = db.connect(
-        "172.24.64.1",
+    if (!database.connect(
+        "127.0.0.1",
         "agromarche_app",
         password,
         "agromarche_db",
-        3307
-    );
-
-    if (success)
-    {
-        cout << "[SUCCES] Connexion a MariaDB reussie !" << endl;
-        cout << "Base utilisee : agromarche_db" << endl;
-
-        db.disconnect();
-
-        cout << "Connexion fermee proprement." << endl;
-    }
-    else
-    {
-        cerr << "[ERREUR] Connexion impossible !" << endl;
-        cerr << db.getError() << endl;
+        3308
+    )) {
+        std::cerr << "Echec de connexion MariaDB : "
+                  << database.getError() << std::endl;
         return 1;
     }
+
+    std::cout << "Connexion MariaDB reussie." << std::endl;
+
+    // Creer et demarrer l'API HTTP
+    Api api(database);
+
+    api.start(8081);
 
     return 0;
 }

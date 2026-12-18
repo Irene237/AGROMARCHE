@@ -561,24 +561,24 @@ body{
     <section class="stats-grid">
         <div class="stat-card">
             <div class="stat-icon">📦</div>
-            <div class="stat-number" id="totalOrders">06</div>
+            <div class="stat-number" id="totalOrders">0</div>
             <div class="stat-label">Commandes</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">⏳</div>
-            <div class="stat-number" id="pendingOrders">02</div>
+            <div class="stat-number" id="pendingOrders">0</div>
             <div class="stat-label">À traiter</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">✅</div>
-            <div class="stat-number" id="deliveredOrders">02</div>
+            <div class="stat-number" id="deliveredOrders">0</div>
             <div class="stat-label">Livrées</div>
         </div>
     </section>
 
     <div class="section-heading">
         <h2>Liste des commandes</h2>
-        <span id="resultCount">6 commandes</span>
+        <span id="resultCount">0 commande</span>
     </div>
 
     <div class="search-box">
@@ -589,243 +589,14 @@ body{
     <div class="filters">
         <button class="filter-btn active" data-filter="all">Toutes</button>
         <button class="filter-btn" data-filter="pending">À confirmer</button>
+        <button class="filter-btn" data-filter="confirmed">Confirmées</button>
         <button class="filter-btn" data-filter="preparing">En préparation</button>
-        <button class="filter-btn" data-filter="ready">Prêtes</button>
+        <button class="filter-btn" data-filter="shipping">En livraison</button>
         <button class="filter-btn" data-filter="delivered">Livrées</button>
         <button class="filter-btn" data-filter="cancelled">Annulées</button>
     </div>
 
-    <div id="ordersList">
-
-        <article class="order-card" data-status="pending" data-search="CMD001 marie essi tomates fraîches">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-001</div>
-                    <div class="order-date">13 décembre 2026 • 09:35</div>
-                </div>
-                <span class="status pending">À confirmer</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👩🏽</div>
-                <div class="customer-info">
-                    <strong>Marie Essi</strong>
-                    <small>📍 Yaoundé, Bastos</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🍅 Tomates fraîches</div>
-                        <div class="product-quantity">10 kg × 1 000 FCFA</div>
-                    </div>
-                    <div class="product-price">10 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>10 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-        <article class="order-card" data-status="preparing" data-search="CMD002 paul ngono maïs">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-002</div>
-                    <div class="order-date">12 décembre 2026 • 15:20</div>
-                </div>
-                <span class="status preparing">En préparation</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👨🏿</div>
-                <div class="customer-info">
-                    <strong>Paul Ngono</strong>
-                    <small>📍 Yaoundé, Mvan</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🌽 Maïs jaune</div>
-                        <div class="product-quantity">2 sacs × 15 000 FCFA</div>
-                    </div>
-                    <div class="product-price">30 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>30 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-        <article class="order-card" data-status="ready" data-search="CMD003 alice mbarga pommes de terre">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-003</div>
-                    <div class="order-date">12 décembre 2026 • 11:10</div>
-                </div>
-                <span class="status ready">Prête à livrer</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👩🏾</div>
-                <div class="customer-info">
-                    <strong>Alice Mbarga</strong>
-                    <small>📍 Yaoundé, Essos</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🥔 Pommes de terre</div>
-                        <div class="product-quantity">15 kg × 800 FCFA</div>
-                    </div>
-                    <div class="product-price">12 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>12 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-        <article class="order-card" data-status="delivered" data-search="CMD004 jean pierre manguier bananes">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-004</div>
-                    <div class="order-date">11 décembre 2026 • 14:00</div>
-                </div>
-                <span class="status delivered">Livrée</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👨🏽</div>
-                <div class="customer-info">
-                    <strong>Jean-Pierre Manguier</strong>
-                    <small>📍 Yaoundé, Nlongkak</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🍌 Bananes plantains</div>
-                        <div class="product-quantity">1 régime × 8 000 FCFA</div>
-                    </div>
-                    <div class="product-price">8 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>8 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-        <article class="order-card" data-status="delivered" data-search="CMD005 sarah ebong légumes">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-005</div>
-                    <div class="order-date">10 décembre 2026 • 10:25</div>
-                </div>
-                <span class="status delivered">Livrée</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👩🏿</div>
-                <div class="customer-info">
-                    <strong>Sarah Ebong</strong>
-                    <small>📍 Yaoundé, Odza</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🥬 Légumes frais</div>
-                        <div class="product-quantity">5 bottes × 1 000 FCFA</div>
-                    </div>
-                    <div class="product-price">5 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>5 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-        <article class="order-card" data-status="cancelled" data-search="CMD006 david eto maïs">
-            <div class="order-top">
-                <div>
-                    <div class="order-reference">Commande #CMD-006</div>
-                    <div class="order-date">09 décembre 2026 • 16:45</div>
-                </div>
-                <span class="status cancelled">Annulée</span>
-            </div>
-
-            <div class="customer">
-                <div class="customer-avatar">👨🏾</div>
-                <div class="customer-info">
-                    <strong>David Eto</strong>
-                    <small>📍 Yaoundé, Nsam</small>
-                </div>
-            </div>
-
-            <div class="order-products">
-                <div class="product-line">
-                    <div>
-                        <div class="product-name">🌽 Maïs blanc</div>
-                        <div class="product-quantity">1 sac × 14 000 FCFA</div>
-                    </div>
-                    <div class="product-price">14 000 FCFA</div>
-                </div>
-            </div>
-
-            <div class="order-total">
-                <span>Montant total</span>
-                <strong>14 000 FCFA</strong>
-            </div>
-
-            <div class="order-actions">
-                <button class="detail-btn" onclick="showDetails(this)">Voir détails</button>
-                <button class="status-btn" onclick="openStatus(this)">Gérer la commande</button>
-            </div>
-        </article>
-
-    </div>
+    <div id="ordersList"></div>
 
     <div class="empty-state" id="emptyState">
         <div>📭</div>
@@ -848,8 +619,9 @@ body{
         <div id="statusEditor" style="display:none">
             <select class="modal-select" id="newStatus">
                 <option value="pending">À confirmer</option>
+                <option value="confirmed">Confirmée</option>
                 <option value="preparing">En préparation</option>
-                <option value="ready">Prête à livrer</option>
+                <option value="shipping">En livraison</option>
                 <option value="delivered">Livrée</option>
                 <option value="cancelled">Annulée</option>
             </select>
@@ -901,42 +673,273 @@ body{
 </div>
 
 <script>
+const API_URL = "http://localhost:8081/api";
+
 let selectedOrder = null;
-
-const statusInfo = {
-    pending: {label:"À confirmer", className:"pending"},
-    preparing: {label:"En préparation", className:"preparing"},
-    ready: {label:"Prête à livrer", className:"ready"},
-    delivered: {label:"Livrée", className:"delivered"},
-    cancelled: {label:"Annulée", className:"cancelled"}
-};
-
-/* RECHERCHE ET FILTRES */
-const searchInput = document.getElementById("searchInput");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const orderCards = document.querySelectorAll(".order-card");
-
+let orders = [];
 let currentFilter = "all";
 
-function filterOrders(){
+const statusInfo = {
+    pending:   {label: "À confirmer", className: "pending", db: "en_attente"},
+    confirmed: {label: "Confirmée", className: "confirmed", db: "confirmee"},
+    preparing: {label: "En préparation", className: "preparing", db: "en_preparation"},
+    shipping:  {label: "En livraison", className: "shipping", db: "en_livraison"},
+    delivered: {label: "Livrée", className: "delivered", db: "livree"},
+    cancelled: {label: "Annulée", className: "cancelled", db: "annulee"}
+};
+
+const dbStatusToUI = {
+    en_attente: "pending",
+    confirmee: "confirmed",
+    en_preparation: "preparing",
+    en_livraison: "shipping",
+    livree: "delivered",
+    annulee: "cancelled"
+};
+
+const searchInput = document.getElementById("searchInput");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const ordersList = document.getElementById("ordersList");
+const emptyState = document.getElementById("emptyState");
+
+function getCurrentUser() {
+    try {
+        const stored =
+            localStorage.getItem("agromarche_user") ||
+            sessionStorage.getItem("agromarche_user");
+
+        if (!stored) return null;
+
+        const user = JSON.parse(stored);
+
+        if (!user.id || user.role !== "commercant") return null;
+
+        return user;
+    } catch (error) {
+        console.error("Erreur de session :", error);
+        return null;
+    }
+}
+
+const currentUser = getCurrentUser();
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatMoney(value) {
+    return Number(value || 0).toLocaleString("fr-FR") + " FCFA";
+}
+
+function formatDate(value) {
+    if (!value) return "Date non disponible";
+
+    const date = new Date(String(value).replace(" ", "T"));
+
+    if (Number.isNaN(date.getTime())) return escapeHtml(value);
+
+    return date.toLocaleString("fr-FR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function getOrderItems(order) {
+    return Array.isArray(order.items) ? order.items : [];
+}
+
+function getOrderSearchText(order) {
+    return [
+        order.order_number,
+        order.client_name,
+        order.address,
+        order.city,
+        ...getOrderItems(order).map(item => item.product_name)
+    ].join(" ").toLowerCase();
+}
+
+function renderOrderCard(order) {
+    const status = dbStatusToUI[order.status] || "pending";
+    const info = statusInfo[status];
+
+    const itemsHtml = getOrderItems(order).map(item => `
+        <div class="product-line">
+            <div>
+                <div class="product-name">📦 ${escapeHtml(item.product_name)}</div>
+                <div class="product-quantity">
+                    ${escapeHtml(item.quantity)} × ${formatMoney(item.unit_price)}
+                </div>
+            </div>
+            <div class="product-price">${formatMoney(item.subtotal)}</div>
+        </div>
+    `).join("");
+
+    const location = [order.city, order.address]
+        .filter(Boolean)
+        .map(escapeHtml)
+        .join(", ");
+
+    return `
+        <article class="order-card"
+            data-id="${Number(order.id)}"
+            data-status="${status}"
+            data-search="${escapeHtml(getOrderSearchText(order))}">
+
+            <div class="order-top">
+                <div>
+                    <div class="order-reference">
+                        Commande #${escapeHtml(order.order_number)}
+                    </div>
+                    <div class="order-date">
+                        ${formatDate(order.created_at)}
+                    </div>
+                </div>
+                <span class="status ${info.className}">
+                    ${info.label}
+                </span>
+            </div>
+
+            <div class="customer">
+                <div class="customer-avatar">👤</div>
+                <div class="customer-info">
+                    <strong>${escapeHtml(order.client_name)}</strong>
+                    <small>📍 ${location || "Adresse non renseignée"}</small>
+                </div>
+            </div>
+
+            <div class="order-products">
+                ${itemsHtml || "<p>Aucun article renseigné.</p>"}
+            </div>
+
+            <div class="order-total">
+                <span>Montant total</span>
+                <strong>${formatMoney(order.total_amount)}</strong>
+            </div>
+
+            <div class="order-actions">
+                <button class="detail-btn" data-action="details">
+                    Voir détails
+                </button>
+                <button class="status-btn" data-action="status">
+                    Gérer la commande
+                </button>
+            </div>
+        </article>
+    `;
+}
+
+function updateStatistics() {
+    const total = orders.length;
+
+    const pending = orders.filter(order =>
+        ["en_attente", "confirmee", "en_preparation", "en_livraison"]
+            .includes(order.status)
+    ).length;
+
+    const delivered = orders.filter(order =>
+        order.status === "livree"
+    ).length;
+
+    document.getElementById("totalOrders").textContent = total;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("deliveredOrders").textContent = delivered;
+}
+
+function renderOrders() {
+    ordersList.innerHTML = orders.map(renderOrderCard).join("");
+
+    updateStatistics();
+    filterOrders();
+}
+
+function filterOrders() {
     const search = searchInput.value.toLowerCase().trim();
     let visible = 0;
 
-    orderCards.forEach(card => {
-        const matchesSearch = card.dataset.search.toLowerCase().includes(search);
-        const matchesFilter = currentFilter === "all" || card.dataset.status === currentFilter;
+    document.querySelectorAll(".order-card").forEach(card => {
+        const matchesSearch =
+            card.dataset.search.includes(search);
+
+        const matchesFilter =
+            currentFilter === "all" ||
+            card.dataset.status === currentFilter;
 
         const show = matchesSearch && matchesFilter;
+
         card.style.display = show ? "block" : "none";
 
-        if(show) visible++;
+        if (show) visible++;
     });
 
     document.getElementById("resultCount").textContent =
         visible + (visible > 1 ? " commandes" : " commande");
 
-    document.getElementById("emptyState").style.display =
-        visible === 0 ? "block" : "none";
+    emptyState.style.display = visible === 0 ? "block" : "none";
+
+    if (orders.length === 0) {
+        emptyState.querySelector("strong").textContent =
+            "Aucune vente pour le moment";
+
+        emptyState.querySelector("p").textContent =
+            "Vos nouvelles commandes apparaîtront ici.";
+    } else {
+        emptyState.querySelector("strong").textContent =
+            "Aucune commande trouvée";
+
+        emptyState.querySelector("p").textContent =
+            "Essayez de modifier votre recherche ou votre filtre.";
+    }
+}
+
+async function loadOrders() {
+    if (!currentUser) {
+        ordersList.innerHTML = "";
+        emptyState.style.display = "block";
+        emptyState.querySelector("strong").textContent =
+            "Connexion commerçant requise";
+        emptyState.querySelector("p").textContent =
+            "Connectez-vous avec votre compte commerçant pour consulter vos ventes.";
+        return;
+    }
+
+    ordersList.innerHTML = "<p style='text-align:center;padding:20px'>Chargement des commandes...</p>";
+
+    try {
+        const response = await fetch(
+            `${API_URL}/merchant/orders?merchant_id=${encodeURIComponent(currentUser.id)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible de charger les commandes.");
+        }
+
+        orders = Array.isArray(data.orders) ? data.orders : [];
+
+        renderOrders();
+
+    } catch (error) {
+        console.error("Erreur chargement commandes :", error);
+
+        ordersList.innerHTML = "";
+
+        emptyState.style.display = "block";
+        emptyState.querySelector("strong").textContent =
+            "Erreur de chargement";
+
+        emptyState.querySelector("p").textContent =
+            error.message || "Vérifiez que le serveur API est démarré.";
+    }
 }
 
 searchInput.addEventListener("input", filterOrders);
@@ -951,97 +954,144 @@ filterButtons.forEach(button => {
     });
 });
 
-/* DETAILS D'UNE COMMANDE */
-function showDetails(button){
-    const card = button.closest(".order-card");
-    const reference = card.querySelector(".order-reference").textContent;
-    const date = card.querySelector(".order-date").textContent;
-    const customer = card.querySelector(".customer-info strong").textContent;
-    const location = card.querySelector(".customer-info small").textContent;
-    const product = card.querySelector(".product-name").textContent;
-    const quantity = card.querySelector(".product-quantity").textContent;
-    const total = card.querySelector(".order-total strong").textContent;
-    const status = card.querySelector(".status").textContent;
+ordersList.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
 
-    document.getElementById("modalTitle").textContent = "Détail de la commande";
+    const card = button.closest(".order-card");
+    if (!card) return;
+
+    const order = orders.find(item => Number(item.id) === Number(card.dataset.id));
+    if (!order) return;
+
+    if (button.dataset.action === "details") {
+        showDetails(order);
+    } else if (button.dataset.action === "status") {
+        openStatus(order);
+    }
+});
+
+function showDetails(order) {
+    const status = dbStatusToUI[order.status] || "pending";
+    const info = statusInfo[status];
+
+    const itemsHtml = getOrderItems(order).map(item => `
+        <div style="margin:10px 0">
+            <strong>${escapeHtml(item.product_name)}</strong><br>
+            ${escapeHtml(item.quantity)} × ${formatMoney(item.unit_price)}
+            = ${formatMoney(item.subtotal)}
+        </div>
+    `).join("");
+
+    document.getElementById("modalTitle").textContent =
+        "Détail de la commande";
 
     document.getElementById("modalContent").innerHTML = `
-        <strong>${reference}</strong><br>
-        Date : ${date}<br>
-        Statut : ${status}<br><br>
+        <strong>Commande #${escapeHtml(order.order_number)}</strong><br>
+        Date : ${formatDate(order.created_at)}<br>
+        Statut : ${info.label}<br><br>
+
         <strong>Informations du client</strong><br>
-        ${customer}<br>
-        ${location}<br><br>
-        <strong>Produit commandé</strong><br>
-        ${product}<br>
-        ${quantity}<br><br>
-        <strong>Montant total : ${total}</strong>
+        ${escapeHtml(order.client_name)}<br>
+        ${escapeHtml(order.address)}<br>
+        ${escapeHtml(order.city)}<br><br>
+
+        <strong>Articles commandés</strong><br>
+        ${itemsHtml || "Aucun article"}<br>
+
+        Sous-total : ${formatMoney(order.subtotal)}<br>
+        Livraison : ${formatMoney(order.delivery_fee)}<br>
+        <strong>Montant total : ${formatMoney(order.total_amount)}</strong>
     `;
 
     document.getElementById("statusEditor").style.display = "none";
     document.getElementById("modalOverlay").classList.add("show");
 }
 
-/* OUVRIR LA MODIFICATION DU STATUT */
-function openStatus(button){
-    selectedOrder = button.closest(".order-card");
+function openStatus(order) {
+    selectedOrder = order;
 
-    document.getElementById("modalTitle").textContent = "Gérer la commande";
+    document.getElementById("modalTitle").textContent =
+        "Gérer la commande";
 
-    document.getElementById("modalContent").innerHTML =
-        "Commande : <strong>" +
-        selectedOrder.querySelector(".order-reference").textContent +
-        "</strong><br><br>Choisissez le nouveau statut de cette commande.";
+    document.getElementById("modalContent").innerHTML = `
+        Commande :
+        <strong>#${escapeHtml(order.order_number)}</strong><br><br>
+        Choisissez le nouveau statut de cette commande.
+    `;
 
-    document.getElementById("newStatus").value = selectedOrder.dataset.status;
+    document.getElementById("newStatus").value =
+        dbStatusToUI[order.status] || "pending";
+
     document.getElementById("statusEditor").style.display = "block";
     document.getElementById("modalOverlay").classList.add("show");
 }
 
-/* ENREGISTRER LE NOUVEAU STATUT */
-function saveStatus(){
-    if(!selectedOrder) return;
+async function saveStatus() {
+    if (!selectedOrder || !currentUser) return;
 
     const newValue = document.getElementById("newStatus").value;
     const info = statusInfo[newValue];
 
-    selectedOrder.dataset.status = newValue;
+    if (!info) {
+        alert("Statut invalide.");
+        return;
+    }
 
-    const badge = selectedOrder.querySelector(".status");
-    badge.className = "status " + info.className;
-    badge.textContent = info.label;
+    if (selectedOrder.status === info.db) {
+        closeModal();
+        return;
+    }
 
-    updateStatistics();
-    closeModal();
-    filterOrders();
+    const saveButton = document.querySelector(".save-status");
+    saveButton.disabled = true;
+    saveButton.textContent = "Enregistrement...";
 
-    alert("Le statut de la commande a été modifié dans cette démonstration. La sauvegarde réelle sera effectuée avec l'API C++ et MariaDB.");
+    try {
+        const response = await fetch(
+            `${API_URL}/merchant/orders/${selectedOrder.id}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    merchant_id: Number(currentUser.id),
+                    status: info.db
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "La modification a échoué.");
+        }
+
+        alert("Le statut de la commande a été enregistré.");
+
+        closeModal();
+        await loadOrders();
+
+    } catch (error) {
+        console.error("Erreur modification statut :", error);
+        alert(error.message);
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Enregistrer le statut";
+    }
 }
 
-/* MISE À JOUR DES STATISTIQUES */
-function updateStatistics(){
-    let pending = 0;
-    let delivered = 0;
-
-    orderCards.forEach(card => {
-        if(card.dataset.status === "pending") pending++;
-        if(card.dataset.status === "delivered") delivered++;
-    });
-
-    document.getElementById("totalOrders").textContent = orderCards.length;
-    document.getElementById("pendingOrders").textContent = pending;
-    document.getElementById("deliveredOrders").textContent = delivered;
-}
-
-/* FERMER LA FENÊTRE */
-function closeModal(){
+function closeModal() {
     document.getElementById("modalOverlay").classList.remove("show");
     selectedOrder = null;
 }
 
-document.getElementById("modalOverlay").addEventListener("click", function(event){
-    if(event.target === this) closeModal();
+document.getElementById("modalOverlay").addEventListener("click", event => {
+    if (event.target === event.currentTarget) closeModal();
 });
+
+loadOrders();
 </script>
 
 </body>

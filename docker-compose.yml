@@ -1,0 +1,19 @@
+services:
+  agromarche_db:
+    image: mariadb:10.11
+    container_name: agromarche_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - agromarche_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  agromarche_mariadb_data:

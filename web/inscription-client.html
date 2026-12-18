@@ -305,27 +305,124 @@
 <script>
     const form = document.getElementById('registrationForm');
     const message = document.getElementById('message');
+    const submitButton = form.querySelector('.submit');
 
-    form.addEventListener('submit', function(event) {
-        event.preventDefault();
+    function afficherMessage(texte, type) {
+        message.style.display = 'block';
+        message.textContent = texte;
 
-        const motdepasse = document.getElementById('motdepasse').value;
-        const confirmation = document.getElementById('confirmation').value;
-
-        if (motdepasse !== confirmation) {
-            message.style.display = 'block';
+        if (type === 'success') {
+            message.style.background = '#edf7eb';
+            message.style.color = '#24633b';
+        } else {
             message.style.background = '#fff0ed';
             message.style.color = '#b33b2e';
-            message.textContent =
-                'Les deux mots de passe ne correspondent pas.';
+        }
+    }
+
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const motdepasse =
+            document.getElementById('motdepasse').value;
+
+        const confirmation =
+            document.getElementById('confirmation').value;
+
+        if (motdepasse !== confirmation) {
+            afficherMessage(
+                'Les deux mots de passe ne correspondent pas.',
+                'error'
+            );
+            document.getElementById('confirmation').focus();
             return;
         }
 
-        message.style.display = 'block';
-        message.style.background = '#edf7eb';
-        message.style.color = '#24633b';
-        message.textContent =
-            'Formulaire vérifié ! La connexion au serveur sera ajoutée prochainement.';
+        const donnees = {
+            full_name: document.getElementById('nom').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('telephone').value.trim(),
+            address: document.getElementById('adresse').value.trim(),
+            password: motdepasse
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'INSCRIPTION EN COURS...';
+        message.style.display = 'none';
+
+        try {
+            const response = await fetch(
+                'http://localhost:8081/api/register/client',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(donnees)
+                }
+            );
+
+            const resultat = await response.json();
+
+            if (!response.ok || !resultat.success) {
+                throw new Error(
+                    resultat.message || 'Une erreur est survenue.'
+                );
+            }
+
+            if (!resultat.user || !resultat.user.id) {
+                throw new Error(
+                    "Le compte a été créé, mais l'identifiant utilisateur est absent."
+                );
+            }
+
+            const user = {
+                id: resultat.user.id,
+                full_name: resultat.user.full_name,
+                email: resultat.user.email,
+                phone: resultat.user.phone,
+                role: resultat.user.role
+            };
+
+            // Supprimer toute ancienne session.
+            localStorage.removeItem('agromarche_user');
+            sessionStorage.removeItem('agromarche_user');
+
+            // Ouvrir une session pour le nouveau client.
+            sessionStorage.setItem(
+                'agromarche_user',
+                JSON.stringify(user)
+            );
+
+            afficherMessage(
+                'Votre compte a été créé avec succès ! Ouverture de votre espace client...',
+                'success'
+            );
+
+            submitButton.textContent = 'REDIRECTION EN COURS...';
+
+            setTimeout(function() {
+                window.location.href = 'accueil-client.html';
+            }, 1000);
+
+        } catch (erreur) {
+            console.error('Erreur inscription client :', erreur);
+
+            if (erreur.message === 'Failed to fetch') {
+                afficherMessage(
+                    'Impossible de contacter le serveur. Vérifiez que l’API AgroMarché est démarrée.',
+                    'error'
+                );
+            } else {
+                afficherMessage(
+                    erreur.message || 'Une erreur est survenue pendant l’inscription.',
+                    'error'
+                );
+            }
+
+            submitButton.disabled = false;
+            submitButton.textContent = 'CRÉER MON COMPTE →';
+        }
     });
 </script>
 

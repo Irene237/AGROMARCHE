@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -160,6 +161,7 @@ body {
     font-size: 11px;
     font-weight: 700;
     border: none;
+    cursor: pointer;
 }
 
 /* SECTIONS */
@@ -328,7 +330,7 @@ section {
             </div>
         </div>
 
-        <a href="notifications.html" class="notification">
+        <a href="notifications.html" class="notification" aria-label="Notifications">
             🔔
             <span class="badge">3</span>
         </a>
@@ -337,7 +339,7 @@ section {
 
     <!-- BANNIÈRE -->
     <div class="hero">
-        <h1>Bonjour Jean !</h1>
+        <h1 id="welcomeMessage">Bonjour !</h1>
         <p>Votre terre produit, nous vous aidons à la valoriser.</p>
     </div>
 
@@ -452,6 +454,45 @@ section {
     </nav>
 
 </div>
+
+<!-- GESTION DU PROFIL CONNECTÉ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const welcomeMessage = document.getElementById('welcomeMessage');
+
+    // Vérifier les deux types de stockage utilisés par la connexion
+    const userData =
+        localStorage.getItem('agromarche_user') ||
+        sessionStorage.getItem('agromarche_user');
+
+    if (!userData) {
+        welcomeMessage.textContent = 'Bonjour !';
+        console.warn('Aucun utilisateur connecté trouvé.');
+        return;
+    }
+
+    try {
+        const user = JSON.parse(userData);
+
+        if (user.full_name && user.full_name.trim() !== '') {
+
+            // Récupérer uniquement le prénom
+            const firstName = user.full_name.trim().split(/\s+/)[0];
+
+            welcomeMessage.textContent = `Bonjour ${firstName} !`;
+
+        } else {
+            welcomeMessage.textContent = 'Bonjour !';
+        }
+
+    } catch (error) {
+        console.error('Erreur lors de la récupération du profil :', error);
+        welcomeMessage.textContent = 'Bonjour !';
+    }
+
+});
+</script>
 
 </body>
 </html>

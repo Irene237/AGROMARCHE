@@ -201,6 +201,8 @@ body{
 }
 
 /* LISTE DES CONVERSATIONS */
+.new-message-btn{border:none;background:#e5f1df;color:#1c7134;padding:7px 10px;border-radius:9px;font-size:9px;font-weight:800;cursor:pointer;margin-left:auto;}
+
 .conversation-list{
     background:#fffef8;
     border:1px solid #e8e6da;
@@ -594,139 +596,22 @@ body{
 
     <div class="tabs">
         <button class="tab-btn active" data-filter="all">Toutes</button>
-        <button class="tab-btn" data-filter="unread">Non lues <span id="unreadTotal">3</span></button>
+        <button class="tab-btn" data-filter="unread">Non lues <span id="unreadTotal">0</span></button>
     </div>
 
-    <section class="conversation-list">
-        <div class="list-heading">
-            <h2>Mes conversations</h2>
-            <span id="conversationCount">5 discussions</span>
-        </div>
 
-        <div class="conversation"
-             data-name="Marie Essi"
-             data-unread="2"
-             data-avatar="👩🏽"
-             data-status="En ligne"
-             data-order="Commande CMD-001 • Tomates fraîches"
-             data-price="10 000 FCFA"
-             data-messages="Bonjour, je voudrais savoir si les tomates sont toujours disponibles.|Bonjour Madame Marie ! Oui, elles sont disponibles.|Parfait. Est-ce possible de recevoir ma commande demain matin ?"
-             onclick="openChat(this)">
-            <div class="avatar-wrap">
-                <div class="avatar">👩🏽</div>
-                <span class="online-dot"></span>
-            </div>
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Marie Essi</strong>
-                    <time>14:32</time>
-                </div>
-                <div class="last-message">Parfait. Est-ce possible de recevoir ma commande demain matin ?</div>
-                <div class="conversation-bottom">
-                    <span class="message-context">🍅 Commande CMD-001</span>
-                    <span class="unread-count">2</span>
-                </div>
-            </div>
-        </div>
+<section class="conversation-list">
+    <div class="list-heading">
+        <h2>Mes conversations</h2>
+        <button type="button" id="newMessageBtn" class="new-message-btn">
+            + Nouveau
+        </button>
+        <span id="conversationCount">0 discussion</span>
+    </div>
 
-        <div class="conversation"
-             data-name="Paul Ngono"
-             data-unread="1"
-             data-avatar="👨🏿"
-             data-status="En ligne"
-             data-order="Commande CMD-002 • Maïs jaune"
-             data-price="30 000 FCFA"
-             data-messages="Bonjour, votre maïs est-il bien séché ?|Bonjour Paul, oui, il est bien séché et prêt à être livré.|Merci pour votre réponse."
-             onclick="openChat(this)">
-            <div class="avatar-wrap">
-                <div class="avatar">👨🏿</div>
-                <span class="online-dot"></span>
-            </div>
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Paul Ngono</strong>
-                    <time>13:10</time>
-                </div>
-                <div class="last-message">Merci pour votre réponse.</div>
-                <div class="conversation-bottom">
-                    <span class="message-context">🌽 Commande CMD-002</span>
-                    <span class="unread-count">1</span>
-                </div>
-            </div>
-        </div>
+    <div id="conversationItems"></div>
+</section>
 
-        <div class="conversation"
-             data-name="Alice Mbarga"
-             data-unread="0"
-             data-avatar="👩🏾"
-             data-status="Hors ligne"
-             data-order="Commande CMD-003 • Pommes de terre"
-             data-price="12 000 FCFA"
-             data-messages="Bonsoir, je viens de passer une commande.|Bonsoir Alice, merci pour votre confiance. Votre commande est en préparation."
-             onclick="openChat(this)">
-            <div class="avatar-wrap">
-                <div class="avatar">👩🏾</div>
-            </div>
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Alice Mbarga</strong>
-                    <time>Hier</time>
-                </div>
-                <div class="last-message">Votre commande est en préparation.</div>
-                <div class="conversation-bottom">
-                    <span class="message-context">🥔 Commande CMD-003</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="conversation"
-             data-name="Jean-Pierre Manguier"
-             data-unread="0"
-             data-avatar="👨🏽"
-             data-status="Hors ligne"
-             data-order="Commande CMD-004 • Bananes plantains"
-             data-price="8 000 FCFA"
-             data-messages="Bonjour, merci pour la livraison.|Avec plaisir Monsieur Jean-Pierre. Merci pour votre achat.|Les bananes étaient très bonnes !"
-             onclick="openChat(this)">
-            <div class="avatar-wrap">
-                <div class="avatar">👨🏽</div>
-            </div>
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Jean-Pierre Manguier</strong>
-                    <time>Hier</time>
-                </div>
-                <div class="last-message">Les bananes étaient très bonnes !</div>
-                <div class="conversation-bottom">
-                    <span class="message-context">🍌 Commande CMD-004</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="conversation"
-             data-name="Sarah Ebong"
-             data-unread="0"
-             data-avatar="👩🏿"
-             data-status="Hors ligne"
-             data-order="Commande CMD-005 • Légumes frais"
-             data-price="5 000 FCFA"
-             data-messages="Bonjour, proposez-vous aussi des légumes de saison ?|Bonjour Sarah, oui, nous avons plusieurs légumes disponibles."
-             onclick="openChat(this)">
-            <div class="avatar-wrap">
-                <div class="avatar">👩🏿</div>
-            </div>
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Sarah Ebong</strong>
-                    <time>10 déc.</time>
-                </div>
-                <div class="last-message">Nous avons plusieurs légumes disponibles.</div>
-                <div class="conversation-bottom">
-                    <span class="message-context">🥬 Commande CMD-005</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <div class="empty-state" id="emptyState">
         <div>💬</div>
@@ -743,15 +628,14 @@ body{
         <button class="back-chat" onclick="closeChat()">‹</button>
         <div class="chat-avatar" id="chatAvatar">👩🏽</div>
         <div class="chat-user">
-            <strong id="chatName">Marie Essi</strong>
-            <small id="chatStatus">En ligne</small>
+            <strong id="chatName">Discussion</strong>
+            <small id="chatStatus">Messagerie</small>
         </div>
         <div class="chat-menu">⋮</div>
     </header>
 
     <div class="chat-order" id="chatOrder">
-        Commande associée : <strong>CMD-001</strong><br>
-        Produit : Tomates fraîches • 10 000 FCFA
+        Discussion directe
     </div>
 
     <div class="messages-area" id="messagesArea">
@@ -808,149 +692,459 @@ body{
 
 </div>
 
+
 <script>
+const API = "http://localhost:8081/api";
+
+let currentUser = null;
 let activeConversation = null;
+let conversationData = [];
+let contactMode = false;
 let currentTab = "all";
 
 const searchInput = document.getElementById("searchInput");
-const conversations = document.querySelectorAll(".conversation");
-const tabButtons = document.querySelectorAll(".tab-btn");
+const conversationItems = document.getElementById("conversationItems");
+const emptyState = document.getElementById("emptyState");
+const chatView = document.getElementById("chatView");
+const messagesArea = document.getElementById("messagesArea");
+const messageInput = document.getElementById("messageInput");
+const newMessageBtn = document.getElementById("newMessageBtn");
 
-function filterConversations(){
-    const search = searchInput.value.toLowerCase().trim();
-    let visible = 0;
+function getCurrentUser() {
+    const stored =
+        localStorage.getItem("agromarche_user") ||
+        sessionStorage.getItem("agromarche_user");
 
-    conversations.forEach(conversation => {
-        const name = conversation.dataset.name.toLowerCase();
-        const matchesSearch = name.includes(search);
-        const matchesTab = currentTab === "all" ||
-            Number(conversation.dataset.unread) > 0;
+    if (!stored) return null;
 
-        const show = matchesSearch && matchesTab;
-        conversation.style.display = show ? "flex" : "none";
-
-        if(show) visible++;
-    });
-
-    document.getElementById("conversationCount").textContent =
-        visible + (visible > 1 ? " discussions" : " discussion");
-
-    document.getElementById("emptyState").style.display =
-        visible === 0 ? "block" : "none";
+    try {
+        return JSON.parse(stored);
+    } catch {
+        return null;
+    }
 }
 
-searchInput.addEventListener("input", filterConversations);
+function formatTime(value) {
+    if (!value) return "";
 
-tabButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        tabButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-        currentTab = button.dataset.filter;
-        filterConversations();
+    const date = new Date(value.replace(" ", "T"));
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
     });
-});
+}
 
-function updateUnreadTotal(){
-    let total = 0;
+function showEmpty(message) {
+    emptyState.style.display = "block";
+    emptyState.querySelector("strong").textContent = message;
+}
 
-    conversations.forEach(conversation => {
-        total += Number(conversation.dataset.unread);
-    });
+function hideEmpty() {
+    emptyState.style.display = "none";
+}
+
+function updateUnreadTotal() {
+    const total = conversationData.reduce(
+        (sum, item) => sum + Number(item.unread_count || 0),
+        0
+    );
 
     document.getElementById("unreadTotal").textContent = total;
 }
 
-function addMessage(text, type){
-    const area = document.getElementById("messagesArea");
-    const message = document.createElement("div");
-    message.className = "message " + type;
+function renderConversations() {
+    conversationItems.innerHTML = "";
+
+    const search = searchInput.value.trim().toLowerCase();
+
+    const filtered = conversationData.filter(item => {
+        const name = (item.other_full_name || "").toLowerCase();
+
+        const matchesSearch = name.includes(search);
+        const matchesTab =
+            currentTab === "all" || Number(item.unread_count) > 0;
+
+        return matchesSearch && matchesTab;
+    });
+
+    document.getElementById("conversationCount").textContent =
+        filtered.length + (filtered.length > 1 ? " discussions" : " discussion");
+
+    if (!filtered.length) {
+        showEmpty("Aucune conversation pour le moment");
+        return;
+    }
+
+    hideEmpty();
+
+    filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "conversation";
+        row.style.cursor = "pointer";
+
+        const avatarWrap = document.createElement("div");
+        avatarWrap.className = "avatar-wrap";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = "👤";
+        avatarWrap.appendChild(avatar);
+
+        const info = document.createElement("div");
+        info.className = "conversation-info";
+
+        const top = document.createElement("div");
+        top.className = "conversation-top";
+
+        const name = document.createElement("strong");
+        name.textContent = item.other_full_name;
+
+        const time = document.createElement("time");
+        time.textContent = formatTime(item.last_message_at);
+
+        top.append(name, time);
+
+        const preview = document.createElement("div");
+        preview.className = "last-message";
+        preview.textContent = item.last_message || "Nouvelle conversation";
+
+        const bottom = document.createElement("div");
+        bottom.className = "conversation-bottom";
+
+        const role = document.createElement("span");
+        role.className = "message-context";
+        role.textContent =
+            item.other_role === "client" ? "Client" :
+            item.other_role === "cultivateur" ? "Cultivateur" :
+            "Commerçant";
+
+        bottom.appendChild(role);
+
+        const unread = Number(item.unread_count || 0);
+
+        if (unread > 0) {
+            const badge = document.createElement("span");
+            badge.className = "unread-count";
+            badge.textContent = unread;
+            bottom.appendChild(badge);
+        }
+
+        info.append(top, preview, bottom);
+        row.append(avatarWrap, info);
+
+        row.addEventListener("click", () => openChat(item));
+
+        conversationItems.appendChild(row);
+    });
+}
+
+async function loadConversations() {
+    try {
+        const response = await fetch(
+            `${API}/messages/conversations?user_id=${currentUser.id}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Chargement impossible.");
+        }
+
+        conversationData = data.conversations || [];
+        updateUnreadTotal();
+        renderConversations();
+
+    } catch (error) {
+        console.error(error);
+        showEmpty("Impossible de charger les conversations.");
+    }
+}
+
+async function loadContacts(search = "") {
+    conversationItems.innerHTML = "";
+
+    try {
+        const response = await fetch(
+            `${API}/messages/users?user_id=${currentUser.id}&search=${encodeURIComponent(search)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Recherche impossible.");
+        }
+
+        const users = data.users || [];
+
+        if (!users.length) {
+            showEmpty("Aucun utilisateur trouvé.");
+            document.getElementById("conversationCount").textContent =
+                "0 contact";
+            return;
+        }
+
+        hideEmpty();
+
+        document.getElementById("conversationCount").textContent =
+            users.length + (users.length > 1 ? " contacts" : " contact");
+
+        users.forEach(user => {
+            const row = document.createElement("div");
+            row.className = "conversation";
+            row.style.cursor = "pointer";
+
+            const avatarWrap = document.createElement("div");
+            avatarWrap.className = "avatar-wrap";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+            avatar.textContent = "👤";
+            avatarWrap.appendChild(avatar);
+
+            const info = document.createElement("div");
+            info.className = "conversation-info";
+
+            const top = document.createElement("div");
+            top.className = "conversation-top";
+
+            const name = document.createElement("strong");
+            name.textContent = user.full_name;
+
+            top.appendChild(name);
+
+            const role = document.createElement("div");
+            role.className = "last-message";
+            role.textContent =
+                user.role === "client" ? "Client" :
+                user.role === "cultivateur" ? "Cultivateur" :
+                "Commerçant";
+
+            info.append(top, role);
+            row.append(avatarWrap, info);
+
+            row.addEventListener("click", () => createConversation(user));
+
+            conversationItems.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error(error);
+        showEmpty("Impossible de rechercher les contacts.");
+    }
+}
+
+async function createConversation(user) {
+    try {
+        const response = await fetch(`${API}/messages/conversations`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                user_id: Number(currentUser.id),
+                recipient_id: Number(user.id)
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Impossible d'ouvrir la discussion.");
+        }
+
+        contactMode = false;
+        newMessageBtn.textContent = "+ Nouveau";
+        searchInput.value = "";
+        searchInput.placeholder = "Rechercher une conversation...";
+
+        await loadConversations();
+
+        const conversation = conversationData.find(
+            item => Number(item.id) === Number(data.conversation_id)
+        );
+
+        if (conversation) {
+            await openChat(conversation);
+        } else {
+            await loadConversations();
+            showEmpty("Conversation créée. Actualisez la liste si nécessaire.");
+        }
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function addMessage(message, type, createdAt) {
+    const bubble = document.createElement("div");
+    bubble.className = "message " + type;
 
     const content = document.createElement("span");
-    content.textContent = text;
+    content.textContent = message.message;
 
     const time = document.createElement("small");
     time.className = "message-time";
-    time.textContent = new Date().toLocaleTimeString("fr-FR", {
-        hour:"2-digit",
-        minute:"2-digit"
-    });
+    time.textContent = formatTime(createdAt || message.created_at);
 
-    message.appendChild(content);
-    message.appendChild(time);
-    area.appendChild(message);
-
-    area.scrollTop = area.scrollHeight;
+    bubble.append(content, time);
+    messagesArea.appendChild(bubble);
+    messagesArea.scrollTop = messagesArea.scrollHeight;
 }
 
-function openChat(conversation){
+async function openChat(conversation) {
     activeConversation = conversation;
 
-    document.getElementById("chatAvatar").textContent =
-        conversation.dataset.avatar;
-
+    document.getElementById("chatAvatar").textContent = "👤";
     document.getElementById("chatName").textContent =
-        conversation.dataset.name;
-
+        conversation.other_full_name;
     document.getElementById("chatStatus").textContent =
-        conversation.dataset.status;
+        conversation.other_role === "client" ? "Client" :
+        conversation.other_role === "cultivateur" ? "Cultivateur" :
+        "Commerçant";
 
-    document.getElementById("chatOrder").innerHTML =
-        "Commande associée : <strong>" +
-        conversation.dataset.order +
-        "</strong><br>Montant : " +
-        conversation.dataset.price;
+    document.getElementById("chatOrder").textContent =
+        "Discussion avec " + conversation.other_full_name;
 
-    const area = document.getElementById("messagesArea");
-    area.innerHTML = '<div class="day-separator">Historique de la conversation</div>';
+    messagesArea.innerHTML =
+        '<div class="day-separator">Historique de la conversation</div>';
 
-    const messages = conversation.dataset.messages.split("|");
+    chatView.classList.add("active");
 
-    messages.forEach((message, index) => {
-        addMessage(message, index % 2 === 0 ? "received" : "sent");
-    });
+    try {
+        const response = await fetch(
+            `${API}/messages/conversations/${conversation.id}?user_id=${currentUser.id}`
+        );
 
-    conversation.dataset.unread = "0";
+        const data = await response.json();
 
-    const badge = conversation.querySelector(".unread-count");
-    if(badge) badge.remove();
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Chargement des messages impossible.");
+        }
 
-    updateUnreadTotal();
+        messagesArea.innerHTML =
+            '<div class="day-separator">Historique de la conversation</div>';
 
-    document.getElementById("chatView").classList.add("active");
-    document.getElementById("messageInput").focus();
+        (data.messages || []).forEach(message => {
+            const type =
+                Number(message.sender_id) === Number(currentUser.id)
+                    ? "sent"
+                    : "received";
+
+            addMessage(message, type);
+        });
+
+        await loadConversations();
+
+    } catch (error) {
+        console.error(error);
+        showEmpty("Impossible de charger les messages.");
+    }
+
+    messageInput.focus();
 }
 
-function closeChat(){
-    document.getElementById("chatView").classList.remove("active");
+function closeChat() {
+    chatView.classList.remove("active");
     activeConversation = null;
-    filterConversations();
+    loadConversations();
 }
 
-document.getElementById("messageForm").addEventListener("submit", function(event){
+document.getElementById("messageForm").addEventListener("submit", async event => {
     event.preventDefault();
 
-    const input = document.getElementById("messageInput");
-    const message = input.value.trim();
+    const message = messageInput.value.trim();
 
-    if(!message || !activeConversation) return;
+    if (!message || !activeConversation) return;
 
-    addMessage(message, "sent");
-    input.value = "";
+    const button = document.querySelector(".send-btn");
+    button.disabled = true;
 
-    const preview = activeConversation.querySelector(".last-message");
-    if(preview) preview.textContent = message;
+    try {
+        const response = await fetch(
+            `${API}/messages/conversations/${activeConversation.id}`,
+            {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    sender_id: Number(currentUser.id),
+                    message: message
+                })
+            }
+        );
 
-    const time = activeConversation.querySelector(".conversation-top time");
-    if(time) time.textContent = "À l'instant";
+        const data = await response.json();
 
-    const oldMessages = activeConversation.dataset.messages;
-    activeConversation.dataset.messages = oldMessages + "|" + message;
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Envoi impossible.");
+        }
 
-    alert("Message ajouté à la démonstration. L'envoi réel sera activé avec l'API C++ et MariaDB.");
+        messageInput.value = "";
+
+        addMessage({
+            message: message,
+            created_at: new Date().toISOString()
+        }, "sent");
+
+        await loadConversations();
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        button.disabled = false;
+        messageInput.focus();
+    }
 });
 
-updateUnreadTotal();
+searchInput.addEventListener("input", () => {
+    if (contactMode) {
+        loadContacts(searchInput.value.trim());
+    } else {
+        renderConversations();
+    }
+});
+
+newMessageBtn.addEventListener("click", () => {
+    contactMode = !contactMode;
+
+    if (contactMode) {
+        newMessageBtn.textContent = "← Conversations";
+        searchInput.placeholder = "Rechercher un utilisateur...";
+        searchInput.value = "";
+        loadContacts();
+    } else {
+        newMessageBtn.textContent = "+ Nouveau";
+        searchInput.placeholder = "Rechercher une conversation...";
+        searchInput.value = "";
+        renderConversations();
+    }
+});
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        if (contactMode) return;
+
+        document.querySelectorAll(".tab-btn").forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentTab = button.dataset.filter;
+        renderConversations();
+    });
+});
+
+currentUser = getCurrentUser();
+
+if (!currentUser || !currentUser.id) {
+    showEmpty("Connectez-vous pour accéder à votre messagerie.");
+} else if (currentUser.role !== "commercant") {
+    showEmpty("Cette messagerie est réservée aux commerçants.");
+} else {
+    loadConversations();
+}
 </script>
+
 
 </body>
 </html>

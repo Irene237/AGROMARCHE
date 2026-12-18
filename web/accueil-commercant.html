@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -636,7 +637,6 @@
             </div>
 
             <div class="header-actions">
-                <!-- PARAMÈTRES -->
                 <a href="parametres-commercant.html" class="settings-btn" aria-label="Paramètres" title="Paramètres">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"/>
@@ -644,7 +644,6 @@
                     </svg>
                 </a>
 
-                <!-- NOTIFICATIONS -->
                 <a href="notifications-commercant.html" class="notif-btn" aria-label="Notifications">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
@@ -657,11 +656,12 @@
         <!-- PROFIL COMMERÇANT -->
         <section class="profile-row">
             <div class="avatar-ring">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Photo de profil de M. Koffi Yao">
+                <img id="merchant-avatar" src="" alt="Photo de profil du commerçant">
             </div>
 
             <div class="profile-details">
-                <h2>M. Koffi Yao</h2>
+                <h2 id="merchant-name">Commerçant</h2>
+                <p id="merchant-business" class="merchant-business"></p>
 
                 <div class="role-pill">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -675,8 +675,8 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="#F4B41A">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span class="rating-score">4.8</span>
-                    <span class="rating-count">(82 avis)</span>
+                    <span class="rating-score" id="merchant-rating">0.0</span>
+                    <span class="rating-count" id="merchant-reviews">(0 avis)</span>
                 </div>
             </div>
         </section>
@@ -688,8 +688,8 @@
                     <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
                 </svg>
-                <strong>12</strong>
-                <span>Ventes</span>
+                <strong id="sales-count">0</strong>
+                <span>Commandes</span>
             </div>
 
             <div class="stat-col">
@@ -698,7 +698,7 @@
                     <ellipse cx="16" cy="10" rx="3" ry="4" transform="rotate(25 16 10)"/>
                     <ellipse cx="11" cy="16" rx="3.5" ry="2.5"/>
                 </svg>
-                <strong>48</strong>
+                <strong id="products-count">...</strong>
                 <span>Produits</span>
             </div>
 
@@ -708,8 +708,8 @@
                     <path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/>
                     <path d="M12 12c4 0 6-3 6-6-3 0-6 2-6 6z"/>
                 </svg>
-                <strong>+20%</strong>
-                <span>Croissance</span>
+                <strong id="revenue-count">0 FCFA</strong>
+                <span>Chiffre d'affaires</span>
             </div>
         </section>
     </div>
@@ -771,7 +771,7 @@
             </a>
         </section>
 
-        <!-- VENTES RÉCENTES -->
+        <!-- VENTES RÉCENTES (DONNÉES PROVISOIRES) -->
         <div class="section-header">
             <h3>Mes ventes récentes</h3>
             <a href="mes-ventes.html">
@@ -807,7 +807,7 @@
                     <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=250&q=80" alt="Maïs jaune">
                     <span class="fav-dot">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                         </svg>
                     </span>
                 </div>
@@ -872,6 +872,106 @@
     </nav>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const getElement = (id) => document.getElementById(id);
+
+    // Récupérer la session du commerçant connecté.
+    const session =
+        localStorage.getItem("agromarche_user") ||
+        sessionStorage.getItem("agromarche_user");
+
+    if (!session) {
+        window.location.href = "connexion.html";
+        return;
+    }
+
+    let user;
+
+    try {
+        user = JSON.parse(session);
+    } catch (error) {
+        console.error("Session utilisateur invalide :", error);
+        window.location.href = "connexion.html";
+        return;
+    }
+
+    if (!user.id || user.role !== "commercant") {
+        alert("Veuillez vous connecter avec un compte commerçant.");
+        window.location.href = "connexion.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8081/api/merchant/dashboard?merchant_id=${encodeURIComponent(user.id)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !result.dashboard) {
+            throw new Error(
+                result.message || "Impossible de récupérer le tableau de bord."
+            );
+        }
+
+        const dashboard = result.dashboard;
+
+        // Identité du commerçant.
+        getElement("merchant-name").textContent =
+            dashboard.full_name || user.full_name || "Commerçant";
+
+        getElement("merchant-business").textContent =
+            dashboard.business_name || "Ma boutique";
+
+        // Photo réelle, si elle existe.
+        const avatar = getElement("merchant-avatar");
+
+        if (dashboard.profile_photo) {
+            avatar.src = dashboard.profile_photo;
+            avatar.style.display = "block";
+        } else {
+            avatar.style.display = "none";
+        }
+
+        // Évaluations réelles.
+        getElement("merchant-rating").textContent =
+            Number(dashboard.average_rating || 0).toFixed(1);
+
+        const reviewCount = Number(dashboard.total_reviews || 0);
+
+        getElement("merchant-reviews").textContent =
+            `(${reviewCount} avis)`;
+
+        // Statistiques réelles.
+        getElement("products-count").textContent =
+            Number(dashboard.total_products || 0);
+
+        getElement("sales-count").textContent =
+            Number(dashboard.total_orders || 0);
+
+        const revenue = Number(dashboard.total_revenue || 0);
+
+        getElement("revenue-count").textContent =
+            new Intl.NumberFormat("fr-FR", {
+                maximumFractionDigits: 0
+            }).format(revenue) + " FCFA";
+
+        console.log("Tableau de bord commerçant chargé :", dashboard);
+
+    } catch (error) {
+        console.error("Erreur de chargement du tableau de bord :", error);
+
+        getElement("products-count").textContent = "—";
+        getElement("sales-count").textContent = "—";
+        getElement("revenue-count").textContent = "—";
+        getElement("merchant-rating").textContent = "—";
+        getElement("merchant-reviews").textContent = "(indisponible)";
+    }
+});
+</script>
 
 </body>
 </html>

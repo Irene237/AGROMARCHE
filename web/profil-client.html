@@ -606,69 +606,186 @@ button, input {
 <div class="toast" id="toast"></div>
 
 <script>
+const API = "http://localhost:8081/api";
 const toast = document.getElementById("toast");
+
+let profile = null;
+let currentUser = null;
 
 function showToast(message) {
     toast.textContent = message;
     toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
+    setTimeout(() => toast.classList.remove("show"), 2500);
 }
 
-// MODIFICATION DU PROFIL
-document.getElementById("editProfileBtn").addEventListener("click", () => {
+function getStoredUser() {
+    const raw = localStorage.getItem("agromarche_user")
+        || sessionStorage.getItem("agromarche_user");
 
-    const currentName = document.getElementById("profileName").textContent;
-    const currentEmail = document.getElementById("profileEmail").textContent;
-    const currentPhone = document.getElementById("profilePhone").textContent;
-    const currentAddress = document.getElementById("profileAddress").textContent;
+    if (!raw) return null;
 
-    const name = prompt("Votre nom complet :", currentName);
-    if (name === null) return;
+    try {
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
 
-    const email = prompt("Votre adresse e-mail :", currentEmail);
-    if (email === null) return;
+function saveStoredUser(user) {
+    const value = JSON.stringify(user);
 
-    const phone = prompt("Votre numéro de téléphone :", currentPhone);
-    if (phone === null) return;
+    if (localStorage.getItem("agromarche_user") !== null) {
+        localStorage.setItem("agromarche_user", value);
+    }
 
-    const address = prompt("Votre adresse de livraison :", currentAddress);
-    if (address === null) return;
+    if (sessionStorage.getItem("agromarche_user") !== null) {
+        sessionStorage.setItem("agromarche_user", value);
+    }
+}
 
-    if (!name.trim() || !email.trim() || !phone.trim() || !address.trim()) {
-        showToast("Veuillez remplir toutes les informations.");
+function displayProfile(data) {
+    profile = data;
+
+    document.getElementById("profileName").textContent =
+        data.full_name || "Nom non renseigné";
+
+    document.getElementById("profileEmail").textContent =
+        data.email || "Non renseigné";
+
+    document.getElementById("profilePhone").textContent =
+        data.phone || "Non renseigné";
+
+    const address = [data.address, data.city].filter(Boolean).join(", ");
+
+    document.getElementById("profileAddress").textContent =
+        address || "Adresse non renseignée";
+}
+
+async function loadProfile() {
+    currentUser = getStoredUser();
+
+    if (!currentUser || !currentUser.id) {
+        window.location.href = "connexion.html";
         return;
     }
 
-    document.getElementById("profileName").textContent = name.trim();
-    document.getElementById("profileEmail").textContent = email.trim();
-    document.getElementById("profilePhone").textContent = phone.trim();
-    document.getElementById("profileAddress").textContent = address.trim();
+    if (currentUser.role && currentUser.role !== "client") {
+        showToast("Ce profil est réservé aux clients.");
+        return;
+    }
 
-    showToast("Profil modifié provisoirement avec succès.");
+    try {
+        const response = await fetch(
+            `${API}/client/profile?client_id=${encodeURIComponent(currentUser.id)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Chargement du profil impossible.");
+        }
+
+        displayProfile(result.profile);
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+// MODIFICATION DU PROFIL
+document.getElementById("editProfileBtn").addEventListener("click", async () => {
+    if (!profile || !currentUser) {
+        showToast("Profil non chargé. Réessayez.");
+        return;
+    }
+
+    const name = prompt("Votre nom complet :", profile.full_name || "");
+    if (name === null) return;
+
+    const email = prompt("Votre adresse e-mail :", profile.email || "");
+    if (email === null) return;
+
+    const phone = prompt("Votre numéro de téléphone :", profile.phone || "");
+    if (phone === null) return;
+
+    const address = prompt("Votre adresse de livraison :", profile.address || "");
+    if (address === null) return;
+
+    const city = prompt("Votre ville :", profile.city || "");
+    if (city === null) return;
+
+    if (!name.trim() || !email.trim() || !phone.trim()) {
+        showToast("Nom, e-mail et téléphone sont obligatoires.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        showToast("Adresse e-mail invalide.");
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API}/client/profile`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                client_id: Number(currentUser.id),
+                full_name: name.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+                address: address.trim(),
+                city: city.trim()
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Modification impossible.");
+        }
+
+        profile = {
+            ...profile,
+            full_name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            address: address.trim(),
+            city: city.trim()
+        };
+
+        currentUser.full_name = profile.full_name;
+        currentUser.email = profile.email;
+        currentUser.phone = profile.phone;
+        saveStoredUser(currentUser);
+
+        displayProfile(profile);
+        showToast("Profil enregistré avec succès !");
+    } catch (error) {
+        showToast(error.message);
+    }
 });
 
 // PHOTO DE PROFIL
 document.getElementById("photoBtn").addEventListener("click", () => {
-    showToast("La modification de la photo sera connectée ultérieurement.");
+    showToast("Modification de photo non disponible pour le moment.");
 });
 
 // AIDE
 document.getElementById("helpBtn").addEventListener("click", (event) => {
     event.preventDefault();
-    showToast("Le service d'assistance sera bientôt disponible.");
+    showToast("Service d'assistance bientôt disponible.");
 });
 
 // DÉCONNEXION
 document.getElementById("logoutBtn").addEventListener("click", () => {
-    const confirmation = confirm("Voulez-vous vraiment vous déconnecter ?");
+    if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
 
-    if (confirmation) {
-        showToast("La déconnexion sera connectée au système d'authentification.");
-    }
+    localStorage.removeItem("agromarche_user");
+    sessionStorage.removeItem("agromarche_user");
+
+    window.location.href = "connexion.html";
 });
+
+loadProfile();
 </script>
 
 </body>

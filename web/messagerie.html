@@ -1,469 +1,592 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgroMarché - Messagerie</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarché - Messagerie</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-    --green: #075b35;
-    --dark: #06452b;
-    --light: #e4f1d5;
-    --cream: #faf8ed;
-    --text: #183c2b;
-}
+    <style>
+        :root {
+            --green: #075b35;
+            --dark: #06452b;
+            --light: #e4f1d5;
+            --cream: #faf8ed;
+            --text: #183c2b;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: 'Montserrat', sans-serif;
-    background: #e8e6d9;
-    color: var(--text);
-}
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8e6d9;
+            color: var(--text);
+        }
 
-.app {
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    background: var(--cream);
-    padding-bottom: 95px;
-}
+        button, input {
+            font-family: inherit;
+        }
 
-/* EN-TÊTE */
+        button {
+            cursor: pointer;
+        }
 
-.header {
-    background: white;
-    padding: 20px 17px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+        .app {
+            max-width: 430px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--cream);
+            padding-bottom: 95px;
+        }
 
-.header h1 {
-    font-size: 20px;
-    color: var(--dark);
-}
+        /* EN-TÊTE */
 
-.new-message {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: none;
-    background: var(--green);
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-}
+        .header {
+            background: white;
+            padding: 20px 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-/* RECHERCHE */
+        .header h1 {
+            font-size: 20px;
+            color: var(--dark);
+        }
 
-.search-box {
-    margin: 17px 15px;
-    background: white;
-    border: 1px solid #e4e7dc;
-    border-radius: 25px;
-    padding: 12px 15px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
 
-.search-box span {
-    font-size: 17px;
-}
+        .new-message {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: var(--green);
+            color: white;
+            font-size: 23px;
+        }
 
-.search-box input {
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: inherit;
-    font-size: 11px;
-    width: 100%;
-}
+        .notification-btn {
+            font-size: 17px;
+        }
 
-/* FILTRES */
+        /* RECHERCHE */
 
-.filters {
-    display: flex;
-    gap: 9px;
-    padding: 0 15px 18px;
-}
+        .search-box {
+            margin: 17px 15px;
+            background: white;
+            border: 1px solid #e4e7dc;
+            border-radius: 25px;
+            padding: 12px 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
 
-.filter {
-    flex: 1;
-    padding: 10px 5px;
-    border: 1px solid #e2e6db;
-    border-radius: 22px;
-    background: transparent;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    color: #53675a;
-}
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 11px;
+            width: 100%;
+        }
 
-.filter.active {
-    background: var(--green);
-    border-color: var(--green);
-    color: white;
-}
+        /* FILTRES */
 
-/* CONVERSATIONS */
+        .filters {
+            display: flex;
+            gap: 7px;
+            padding: 0 15px 18px;
+        }
 
-.conversations {
-    padding: 0 15px;
-}
+        .filter {
+            flex: 1;
+            padding: 10px 3px;
+            border: 1px solid #e2e6db;
+            border-radius: 22px;
+            background: transparent;
+            font-size: 9px;
+            font-weight: 600;
+            color: #53675a;
+        }
 
-.conversation {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 14px 0;
-    border-bottom: 1px solid #e8e9df;
-    cursor: pointer;
-}
+        .filter.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
 
-.avatar {
-    position: relative;
-    flex-shrink: 0;
-}
+        /* CONVERSATIONS */
 
-.avatar img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-}
+        .conversations {
+            padding: 0 15px;
+        }
 
-.online {
-    position: absolute;
-    right: 0;
-    bottom: 2px;
-    width: 11px;
-    height: 11px;
-    border: 2px solid var(--cream);
-    border-radius: 50%;
-    background: #42ad55;
-}
+        .conversation {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e8e9df;
+            cursor: pointer;
+        }
 
-.conversation-info {
-    flex: 1;
-    min-width: 0;
-}
+        .avatar {
+            flex-shrink: 0;
+        }
 
-.conversation-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-}
+        .avatar img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--light);
+        }
 
-.conversation-top strong {
-    font-size: 11px;
-}
+        .conversation-info {
+            flex: 1;
+            min-width: 0;
+        }
 
-.time {
-    font-size: 9px;
-    color: #819084;
-}
+        .conversation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+        }
 
-.role {
-    display: block;
-    color: #718075;
-    font-size: 9px;
-    margin-top: 3px;
-}
+        .conversation-top strong {
+            font-size: 11px;
+        }
 
-.last-message {
-    font-size: 10px;
-    color: #657468;
-    margin-top: 7px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
+        .time {
+            font-size: 9px;
+            color: #819084;
+            white-space: nowrap;
+        }
 
-.unread {
-    background: var(--green);
-    color: white;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 9px;
-    font-weight: 700;
-}
+        .role {
+            display: block;
+            color: #718075;
+            font-size: 9px;
+            margin-top: 3px;
+        }
 
-.empty {
-    display: none;
-    padding: 35px 10px;
-    text-align: center;
-    font-size: 12px;
-    color: #77877b;
-}
+        .last-message {
+            font-size: 10px;
+            color: #657468;
+            margin-top: 7px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-/* BOUTON NOUVEAU MESSAGE */
+        .unread {
+            background: var(--green);
+            color: white;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 0 4px;
+        }
 
-.floating-btn {
-    position: fixed;
-    bottom: 90px;
-    left: calc(50% + 80px);
-    background: var(--green);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 13px 16px;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px #00000020;
-    cursor: pointer;
-    z-index: 5;
-}
+        .empty {
+            display: none;
+            padding: 35px 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #77877b;
+            line-height: 1.7;
+        }
 
-/* NAVIGATION */
+        .loading {
+            padding: 30px 10px;
+            text-align: center;
+            font-size: 11px;
+            color: #77877b;
+        }
 
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    padding: 10px 3px 13px;
-    box-shadow: 0 -3px 12px #00000012;
-    z-index: 10;
-}
+        /* BOUTON NOUVEAU MESSAGE */
 
-.nav-item {
-    text-decoration: none;
-    color: #68776d;
-    font-size: 9px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-}
+        .floating-btn {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(80px);
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px #00000020;
+            z-index: 5;
+        }
 
-.nav-item span {
-    font-size: 20px;
-}
+        /* NAVIGATION */
 
-.nav-item.active {
-    color: var(--green);
-    font-weight: 800;
-}
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 3px 13px;
+            box-shadow: 0 -3px 12px #00000012;
+            z-index: 10;
+        }
 
-@media (min-width: 500px) {
-    .app {
-        box-shadow: 0 0 25px #00000020;
-    }
-}
-</style>
+        .nav-item {
+            text-decoration: none;
+            color: #68776d;
+            font-size: 9px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-item span {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* FENÊTRES MODALES */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #00000065;
+            z-index: 30;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 430px;
+            height: 90vh;
+            max-height: 750px;
+            background: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* EN-TÊTE DISCUSSION */
+
+        .chat-header {
+            background: white;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e8e9df;
+        }
+
+        .back-btn {
+            border: none;
+            background: transparent;
+            font-size: 23px;
+            color: var(--green);
+        }
+
+        .chat-user {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-user strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .chat-user small {
+            display: block;
+            font-size: 9px;
+            color: #718075;
+            margin-top: 4px;
+        }
+
+        /* MESSAGES */
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .message {
+            max-width: 82%;
+            padding: 11px 13px;
+            border-radius: 14px;
+            font-size: 11px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            border-bottom-left-radius: 3px;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--green);
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+        .message-time {
+            display: block;
+            font-size: 8px;
+            opacity: .75;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .message-status {
+            margin-left: 4px;
+            font-weight: 700;
+        }
+
+        .message-status.read {
+            color: #a9e9bb;
+        }
+
+        .chat-empty {
+            margin: auto;
+            text-align: center;
+            font-size: 11px;
+            color: #718075;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        /* SAISIE MESSAGE */
+
+        .chat-form {
+            background: white;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border-top: 1px solid #e8e9df;
+        }
+
+        .chat-form input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #e1e6dc;
+            border-radius: 25px;
+            padding: 12px 14px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .chat-form button {
+            border: none;
+            background: var(--green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .chat-form button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* NOUVELLE CONVERSATION */
+
+        .new-header {
+            background: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .new-header h2 {
+            font-size: 15px;
+            color: var(--dark);
+        }
+
+        .recipient-search {
+            margin: 14px;
+            padding: 12px 14px;
+            border: 1px solid #e2e6db;
+            border-radius: 25px;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .users-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 15px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #e8e9df;
+            cursor: pointer;
+        }
+
+        .user-item strong {
+            font-size: 11px;
+        }
+
+        .user-item small {
+            display: block;
+            margin-top: 4px;
+            color: #718075;
+            font-size: 9px;
+        }
+
+        .user-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: var(--light);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        /* NOTIFICATIONS */
+
+        .toast {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 400px;
+            padding: 13px;
+            border-radius: 10px;
+            background: var(--dark);
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            z-index: 100;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @media (min-width: 500px) {
+            .app {
+                box-shadow: 0 0 25px #00000020;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="app">
 
-    <!-- EN-TÊTE -->
     <header class="header">
         <h1>Messagerie</h1>
-        <button class="new-message" onclick="newMessage()">+</button>
+
+        <div class="header-actions">
+            <button
+                class="new-message notification-btn"
+                onclick="enableNotifications()"
+                title="Activer les notifications"
+                aria-label="Activer les notifications">
+                🔔
+            </button>
+
+            <button
+                class="new-message"
+                onclick="newMessage()"
+                title="Nouvelle conversation"
+                aria-label="Nouvelle conversation">
+                +
+            </button>
+        </div>
     </header>
 
-    <!-- RECHERCHE -->
     <div class="search-box">
         <span>🔍</span>
-        <input type="search" id="search"
-               placeholder="Rechercher une conversation..."
-               oninput="searchConversations()">
+        <input
+            type="search"
+            id="search"
+            placeholder="Rechercher une conversation..."
+            oninput="searchConversations()">
     </div>
 
-    <!-- FILTRES -->
     <div class="filters">
-
-        <button class="filter active"
-                onclick="filterMessages('all', this)">
+        <button class="filter active" onclick="filterMessages('all', this)">
             Tous
         </button>
 
-        <button class="filter"
-                onclick="filterMessages('commercant', this)">
+        <button class="filter" onclick="filterMessages('commercant', this)">
             Commerçants
         </button>
 
-        <button class="filter"
-                onclick="filterMessages('client', this)">
+        <button class="filter" onclick="filterMessages('client', this)">
             Clients
         </button>
 
+        <button class="filter" onclick="filterMessages('cultivateur', this)">
+            Cultivateurs
+        </button>
     </div>
 
-    <!-- LISTE DES CONVERSATIONS -->
     <main class="conversations" id="conversations">
-
-        <article class="conversation"
-                 data-role="commercant"
-                 data-name="M. Ibrahim"
-                 onclick="openConversation('M. Ibrahim')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=12" alt="M. Ibrahim">
-                <span class="online"></span>
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>M. Ibrahim (Commerçant)</strong>
-                    <span class="time">10:24</span>
-                </div>
-
-                <p class="last-message">
-                    Bonjour ! Je suis intéressé par vos tomates.
-                </p>
-            </div>
-
-            <span class="unread">2</span>
-
-        </article>
-
-        <article class="conversation"
-                 data-role="commercant"
-                 data-name="Mme Sali"
-                 onclick="openConversation('Mme Sali')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=47" alt="Mme Sali">
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Mme Sali (Commerçante)</strong>
-                    <span class="time">Hier</span>
-                </div>
-
-                <p class="last-message">
-                    Ok, je prends 500 kg de maïs.
-                </p>
-            </div>
-
-        </article>
-
-        <article class="conversation"
-                 data-role="client"
-                 data-name="Pierre"
-                 onclick="openConversation('Pierre')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=11" alt="Pierre">
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Pierre (Client)</strong>
-                    <span class="time">Hier</span>
-                </div>
-
-                <p class="last-message">
-                    Bonjour, est-ce que vous avez encore des tomates ?
-                </p>
-            </div>
-
-        </article>
-
-        <article class="conversation"
-                 data-role="commercant"
-                 data-name="M. Ali"
-                 onclick="openConversation('M. Ali')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=68" alt="M. Ali">
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>M. Ali (Commerçant)</strong>
-                    <span class="time">10 nov.</span>
-                </div>
-
-                <p class="last-message">
-                    Pouvez-vous me donner plus de détails ?
-                </p>
-            </div>
-
-        </article>
-
-        <article class="conversation"
-                 data-role="commercant"
-                 data-name="Mme Diallo"
-                 onclick="openConversation('Mme Diallo')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=44" alt="Mme Diallo">
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Mme Diallo (Commerçante)</strong>
-                    <span class="time">8 nov.</span>
-                </div>
-
-                <p class="last-message">
-                    Merci pour la qualité de vos produits !
-                </p>
-            </div>
-
-        </article>
-
-        <article class="conversation"
-                 data-role="client"
-                 data-name="Jean"
-                 onclick="openConversation('Jean')">
-
-            <div class="avatar">
-                <img src="https://i.pravatar.cc/100?img=13" alt="Jean">
-            </div>
-
-            <div class="conversation-info">
-                <div class="conversation-top">
-                    <strong>Jean (Client)</strong>
-                    <span class="time">5 nov.</span>
-                </div>
-
-                <p class="last-message">
-                    Ok merci beaucoup !
-                </p>
-            </div>
-
-        </article>
-
-        <div class="empty" id="empty">
-            Aucune conversation trouvée.
-        </div>
-
+        <div class="loading">Chargement des conversations...</div>
     </main>
 
     <button class="floating-btn" onclick="newMessage()">
         ✎ Nouveau message
     </button>
 
-    <!-- NAVIGATION -->
     <nav class="bottom-nav">
-
         <a href="accueil-cultivateur.html" class="nav-item">
             <span>🏠</span>
             Accueil
@@ -488,74 +611,874 @@ body {
             <span>♙</span>
             Profil
         </a>
-
     </nav>
 
 </div>
 
+<!-- FENÊTRE DE DISCUSSION -->
+
+<div class="modal" id="chatModal">
+    <div class="modal-content">
+
+        <header class="chat-header">
+            <button class="back-btn" onclick="closeChat()">‹</button>
+
+            <div class="chat-user">
+                <strong id="chatName">Discussion</strong>
+                <small id="chatRole"></small>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-empty">Chargement des messages...</div>
+        </div>
+
+        <form class="chat-form" id="messageForm">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Écrire un message..."
+                maxlength="5000"
+                autocomplete="off"
+                required>
+
+            <button type="submit" id="sendButton">➤</button>
+        </form>
+
+    </div>
+</div>
+
+<!-- FENÊTRE NOUVELLE CONVERSATION -->
+
+<div class="modal" id="newModal">
+    <div class="modal-content">
+
+        <header class="new-header">
+            <button class="back-btn" onclick="closeNewMessage()">‹</button>
+            <h2>Nouvelle conversation</h2>
+        </header>
+
+        <input
+            type="search"
+            id="recipientSearch"
+            class="recipient-search"
+            placeholder="Rechercher un utilisateur..."
+            oninput="searchUsers()">
+
+        <div class="users-list" id="usersList">
+            <div class="loading">Chargement des utilisateurs...</div>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
+    // =====================================================
+    // CONFIGURATION
+    // =====================================================
 
-let currentFilter = 'all';
+    const API_URL = 'http://localhost:8081/api';
 
-function filterMessages(role, button) {
+    let currentUser = null;
+    let conversationsData = [];
+    let currentFilter = 'all';
 
-    currentFilter = role;
+    let currentConversationId = null;
+    let currentRecipient = null;
 
-    document.querySelectorAll('.filter').forEach(item => {
-        item.classList.remove('active');
-    });
+    let messageRefreshInterval = null;
+    let conversationRefreshInterval = null;
 
-    button.classList.add('active');
+    let toastTimeout = null;
+    let userSearchTimeout = null;
 
-    searchConversations();
-}
+    let knownUnreadCounts = null;
+    let conversationsLoading = false;
+    let messagesLoading = false;
 
-function searchConversations() {
 
-    const search = document.getElementById('search').value.toLowerCase();
+    // =====================================================
+    // UTILISATEUR CONNECTÉ
+    // =====================================================
 
-    const conversations = document.querySelectorAll('.conversation');
+    function getConnectedUser() {
+        const raw =
+            localStorage.getItem('agromarche_user') ||
+            sessionStorage.getItem('agromarche_user');
 
-    let visible = 0;
+        if (!raw) {
+            window.location.href = 'connexion.html';
+            return null;
+        }
 
-    conversations.forEach(item => {
+        try {
+            const user = JSON.parse(raw);
 
-        const role = item.dataset.role;
-        const name = item.dataset.name.toLowerCase();
-        const message = item.querySelector('.last-message').textContent.toLowerCase();
+            if (!user.id || !user.role) {
+                throw new Error('Informations utilisateur incomplètes.');
+            }
 
-        const matchesRole =
-            currentFilter === 'all' || role === currentFilter;
+            return user;
 
-        const matchesSearch =
-            name.includes(search) || message.includes(search);
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    }
 
-        const show = matchesRole && matchesSearch;
 
-        item.style.display = show ? 'flex' : 'none';
+    // =====================================================
+    // REQUÊTES API
+    // =====================================================
 
-        if (show) visible++;
-    });
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(API_URL + url, {
+            ...options,
 
-    document.getElementById('empty').style.display =
-        visible === 0 ? 'block' : 'none';
-}
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
 
-function openConversation(name) {
+        let data;
 
-    alert(
-        'Ouverture de la conversation avec ' + name +
-        '.\n\nLa discussion détaillée sera développée dans une prochaine étape.'
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error('Réponse invalide du serveur.');
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || 'Une erreur est survenue.');
+        }
+
+        return data;
+    }
+
+
+    // =====================================================
+    // NOTIFICATIONS
+    // =====================================================
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+
+    async function enableNotifications() {
+        if (!('Notification' in window)) {
+            showToast('Ton navigateur ne prend pas en charge les notifications.');
+            return;
+        }
+
+        if (Notification.permission === 'granted') {
+            showToast('Les notifications sont déjà activées.');
+            return;
+        }
+
+        if (Notification.permission === 'denied') {
+            showToast('Autorise les notifications dans les paramètres du navigateur.');
+            return;
+        }
+
+        try {
+            const permission = await Notification.requestPermission();
+
+            if (permission === 'granted') {
+                showToast('Notifications activées avec succès !');
+            } else {
+                showToast('Autorisation des notifications refusée.');
+            }
+
+        } catch (error) {
+            console.error(error);
+            showToast('Impossible d’activer les notifications.');
+        }
+    }
+
+
+    function notifyNewMessage(conversation) {
+        const name = conversation.other_full_name || 'Utilisateur';
+        const message = conversation.last_message || 'Tu as reçu un nouveau message.';
+
+        showToast(`Nouveau message de ${name}`);
+
+        if (
+            document.hidden &&
+            'Notification' in window &&
+            Notification.permission === 'granted'
+        ) {
+            const notification = new Notification(
+                'AgroMarché - Nouveau message',
+                {
+                    body: `${name} : ${message}`,
+                    tag: `conversation-${conversation.id}`
+                }
+            );
+
+            notification.onclick = function() {
+                window.focus();
+
+                openConversation(
+                    Number(conversation.id),
+                    Number(conversation.other_user_id),
+                    name,
+                    conversation.other_role
+                );
+
+                notification.close();
+            };
+        }
+    }
+
+
+    // =====================================================
+    // UTILITAIRES
+    // =====================================================
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[character]);
+    }
+
+
+    function getRoleLabel(role) {
+        const roles = {
+            cultivateur: 'Cultivateur',
+            commercant: 'Commerçant',
+            client: 'Client'
+        };
+
+        return roles[role] || 'Utilisateur';
+    }
+
+
+    function getRoleEmoji(role) {
+        const emojis = {
+            cultivateur: '🌱',
+            commercant: '🛒',
+            client: '👤'
+        };
+
+        return emojis[role] || '👤';
+    }
+
+
+    function formatDate(dateValue) {
+        if (!dateValue) return '';
+
+        const date = new Date(
+            String(dateValue).replace(' ', 'T')
+        );
+
+        if (isNaN(date.getTime())) return '';
+
+        const now = new Date();
+
+        if (date.toDateString() === now.toDateString()) {
+            return date.toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        if (date.toDateString() === yesterday.toDateString()) {
+            return 'Hier';
+        }
+
+        return date.toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'short'
+        });
+    }
+
+
+    // =====================================================
+    // CHARGEMENT DES CONVERSATIONS
+    // =====================================================
+
+    async function loadConversations() {
+        if (conversationsLoading || !currentUser) return;
+
+        conversationsLoading = true;
+
+        try {
+            const data = await apiRequest(
+                `/messages/conversations?user_id=${currentUser.id}`
+            );
+
+            conversationsData = data.conversations || [];
+
+            // Détection des nouveaux messages non lus.
+            if (knownUnreadCounts !== null) {
+                conversationsData.forEach(conversation => {
+                    const id = Number(conversation.id);
+                    const unread = Number(conversation.unread_count || 0);
+                    const previousUnread = knownUnreadCounts[id] || 0;
+
+                    if (unread > previousUnread) {
+                        notifyNewMessage(conversation);
+                    }
+                });
+            }
+
+            // Mémorisation des compteurs actuels.
+            knownUnreadCounts = {};
+
+            conversationsData.forEach(conversation => {
+                knownUnreadCounts[Number(conversation.id)] =
+                    Number(conversation.unread_count || 0);
+            });
+
+            displayConversations();
+
+        } catch (error) {
+            console.error(error);
+
+            document.getElementById('conversations').innerHTML = `
+                <div class="empty" style="display:block">
+                    Impossible de charger les conversations.<br>
+                    Vérifie que le serveur est démarré.
+                </div>
+            `;
+
+        } finally {
+            conversationsLoading = false;
+        }
+    }
+
+
+    // =====================================================
+    // AFFICHAGE DES CONVERSATIONS
+    // =====================================================
+
+    function displayConversations() {
+        const container = document.getElementById('conversations');
+
+        const search = document
+            .getElementById('search')
+            .value
+            .toLowerCase()
+            .trim();
+
+        const filtered = conversationsData.filter(conversation => {
+            const role = conversation.other_role || '';
+
+            const name = (
+                conversation.other_full_name || ''
+            ).toLowerCase();
+
+            const message = (
+                conversation.last_message || ''
+            ).toLowerCase();
+
+            const matchesRole =
+                currentFilter === 'all' ||
+                role === currentFilter;
+
+            const matchesSearch =
+                name.includes(search) ||
+                message.includes(search);
+
+            return matchesRole && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="empty" style="display:block">
+                    ${
+                        conversationsData.length === 0
+                            ? 'Aucune conversation pour le moment.<br><br>Appuie sur + pour commencer une discussion.'
+                            : 'Aucune conversation trouvée.'
+                    }
+                </div>
+            `;
+
+            return;
+        }
+
+        container.innerHTML = filtered.map(conversation => {
+            const name = conversation.other_full_name || 'Utilisateur';
+            const role = conversation.other_role || '';
+            const message = escapeHTML(
+                conversation.last_message || 'Commencez à discuter'
+            );
+
+            const date = formatDate(conversation.last_message_at);
+            const unread = Number(conversation.unread_count || 0);
+
+            const encodedName = encodeURIComponent(name);
+            const encodedRole = encodeURIComponent(role);
+
+            const avatarUrl =
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=e4f1d5&color=075b35&size=100`;
+
+            return `
+                <article class="conversation"
+                    onclick="openConversation(
+                        ${Number(conversation.id)},
+                        ${Number(conversation.other_user_id)},
+                        decodeURIComponent('${encodedName}'),
+                        decodeURIComponent('${encodedRole}')
+                    )">
+
+                    <div class="avatar">
+                        <img
+                            src="${avatarUrl}"
+                            alt="Avatar de ${escapeHTML(name)}">
+                    </div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top">
+                            <strong>${escapeHTML(name)}</strong>
+                            <span class="time">${date}</span>
+                        </div>
+
+                        <span class="role">
+                            ${getRoleLabel(role)}
+                        </span>
+
+                        <p class="last-message">
+                            ${message}
+                        </p>
+                    </div>
+
+                    ${
+                        unread > 0
+                            ? `<span class="unread">${unread > 99 ? '99+' : unread}</span>`
+                            : ''
+                    }
+
+                </article>
+            `;
+        }).join('');
+    }
+
+
+    // =====================================================
+    // RECHERCHE ET FILTRES
+    // =====================================================
+
+    function searchConversations() {
+        displayConversations();
+    }
+
+
+    function filterMessages(role, button) {
+        currentFilter = role;
+
+        document.querySelectorAll('.filter').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        displayConversations();
+    }
+
+
+    // =====================================================
+    // OUVRIR UNE CONVERSATION
+    // =====================================================
+
+    async function openConversation(
+        conversationId,
+        recipientId,
+        recipientName,
+        recipientRole
+    ) {
+        currentConversationId = conversationId;
+
+        currentRecipient = {
+            id: recipientId,
+            full_name: recipientName,
+            role: recipientRole
+        };
+
+        document.getElementById('chatName').textContent = recipientName;
+        document.getElementById('chatRole').textContent =
+            getRoleLabel(recipientRole);
+
+        document.getElementById('chatModal').classList.add('show');
+
+        clearInterval(messageRefreshInterval);
+
+        await loadMessages();
+
+        messageRefreshInterval = setInterval(() => {
+            loadMessages(true);
+        }, 5000);
+    }
+
+
+    // =====================================================
+    // CHARGER LES MESSAGES
+    // =====================================================
+
+    async function loadMessages(silent = false) {
+        if (!currentConversationId || messagesLoading) return;
+
+        messagesLoading = true;
+
+        const conversationId = currentConversationId;
+        const container = document.getElementById('chatMessages');
+
+        const previousScroll = container.scrollTop;
+
+        const wasAtBottom =
+            container.scrollHeight -
+            container.scrollTop -
+            container.clientHeight < 80;
+
+        if (!silent) {
+            container.innerHTML = `
+                <div class="chat-empty">Chargement des messages...</div>
+            `;
+        }
+
+        try {
+            const data = await apiRequest(
+                `/messages/conversations/${conversationId}?user_id=${currentUser.id}`
+            );
+
+            // Vérifier que la conversation est toujours ouverte.
+            if (currentConversationId !== conversationId) return;
+
+            const messages = data.messages || [];
+
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div class="chat-empty">
+                        Aucun message pour le moment.<br>
+                        Envoie le premier message !
+                    </div>
+                `;
+            } else {
+                container.innerHTML = messages.map(message => {
+                    const sent =
+                        Number(message.sender_id) === Number(currentUser.id);
+
+                    let status = '';
+
+                    if (sent) {
+                        const isRead =
+                            message.is_read === true ||
+                            Number(message.is_read) === 1;
+
+                        status = isRead
+                            ? '<span class="message-status read">✓✓ Lu</span>'
+                            : '<span class="message-status">✓ Envoyé</span>';
+                    }
+
+                    return `
+                        <div class="message ${sent ? 'sent' : 'received'}">
+                            ${escapeHTML(message.message)}
+
+                            <span class="message-time">
+                                ${formatDate(message.created_at)}
+                                ${status}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (wasAtBottom || !silent) {
+                container.scrollTop = container.scrollHeight;
+            } else {
+                container.scrollTop = previousScroll;
+            }
+
+            // Actualiser les compteurs de messages non lus.
+            await loadConversations();
+
+        } catch (error) {
+            console.error(error);
+
+            if (!silent) {
+                container.innerHTML = `
+                    <div class="chat-empty">
+                        Impossible de charger les messages.
+                    </div>
+                `;
+            }
+
+        } finally {
+            messagesLoading = false;
+        }
+    }
+
+
+    // =====================================================
+    // ENVOYER UN MESSAGE
+    // =====================================================
+
+    document.getElementById('messageForm').addEventListener(
+        'submit',
+        async function(event) {
+            event.preventDefault();
+
+            const input = document.getElementById('messageInput');
+            const button = document.getElementById('sendButton');
+
+            const message = input.value.trim();
+
+            if (!message || !currentConversationId) return;
+
+            button.disabled = true;
+
+            try {
+                await apiRequest(
+                    `/messages/conversations/${currentConversationId}`,
+                    {
+                        method: 'POST',
+
+                        body: JSON.stringify({
+                            sender_id: Number(currentUser.id),
+                            message: message
+                        })
+                    }
+                );
+
+                input.value = '';
+
+                await loadMessages();
+
+            } catch (error) {
+                console.error(error);
+
+                showToast(
+                    error.message || 'Impossible d’envoyer le message.'
+                );
+
+            } finally {
+                button.disabled = false;
+                input.focus();
+            }
+        }
     );
-}
 
-function newMessage() {
 
-    alert(
-        'La recherche de destinataires sera activée après le branchement à la base de données.'
-    );
-}
+    // =====================================================
+    // FERMER UNE CONVERSATION
+    // =====================================================
 
+    function closeChat() {
+        document.getElementById('chatModal').classList.remove('show');
+
+        clearInterval(messageRefreshInterval);
+
+        currentConversationId = null;
+        currentRecipient = null;
+
+        loadConversations();
+    }
+
+
+    // =====================================================
+    // NOUVEAU MESSAGE
+    // =====================================================
+
+    async function newMessage() {
+        // La demande d'autorisation doit venir d'une action utilisateur.
+        if (
+            'Notification' in window &&
+            Notification.permission === 'default'
+        ) {
+            enableNotifications();
+        }
+
+        document.getElementById('newModal').classList.add('show');
+        document.getElementById('recipientSearch').value = '';
+
+        await loadUsers();
+    }
+
+
+    function closeNewMessage() {
+        document.getElementById('newModal').classList.remove('show');
+    }
+
+
+    // =====================================================
+    // RECHERCHE DES DESTINATAIRES
+    // =====================================================
+
+    function searchUsers() {
+        clearTimeout(userSearchTimeout);
+
+        userSearchTimeout = setTimeout(() => {
+            loadUsers();
+        }, 300);
+    }
+
+
+    async function loadUsers() {
+        const container = document.getElementById('usersList');
+
+        const search = document
+            .getElementById('recipientSearch')
+            .value
+            .trim();
+
+        container.innerHTML = `
+            <div class="loading">Recherche des utilisateurs...</div>
+        `;
+
+        try {
+            const data = await apiRequest(
+                `/messages/users?user_id=${currentUser.id}&search=${encodeURIComponent(search)}`
+            );
+
+            const users = data.users || [];
+
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty" style="display:block">
+                        Aucun utilisateur trouvé.
+                    </div>
+                `;
+
+                return;
+            }
+
+            container.innerHTML = users.map(user => {
+                const encodedName = encodeURIComponent(
+                    user.full_name || ''
+                );
+
+                const encodedRole = encodeURIComponent(
+                    user.role || ''
+                );
+
+                return `
+                    <div class="user-item"
+                        onclick="startConversation(
+                            ${Number(user.id)},
+                            decodeURIComponent('${encodedName}'),
+                            decodeURIComponent('${encodedRole}')
+                        )">
+
+                        <div class="user-avatar">
+                            ${getRoleEmoji(user.role)}
+                        </div>
+
+                        <div>
+                            <strong>${escapeHTML(user.full_name)}</strong>
+
+                            <small>
+                                ${getRoleLabel(user.role)}
+                            </small>
+                        </div>
+
+                    </div>
+                `;
+            }).join('');
+
+        } catch (error) {
+            console.error(error);
+
+            container.innerHTML = `
+                <div class="empty" style="display:block">
+                    Impossible de rechercher les utilisateurs.
+                </div>
+            `;
+        }
+    }
+
+
+    // =====================================================
+    // CRÉER OU RETROUVER UNE CONVERSATION
+    // =====================================================
+
+    async function startConversation(
+        recipientId,
+        recipientName,
+        recipientRole
+    ) {
+        try {
+            const data = await apiRequest(
+                '/messages/conversations',
+                {
+                    method: 'POST',
+
+                    body: JSON.stringify({
+                        user_id: Number(currentUser.id),
+                        recipient_id: Number(recipientId)
+                    })
+                }
+            );
+
+            closeNewMessage();
+
+            await loadConversations();
+
+            openConversation(
+                Number(data.conversation_id),
+                Number(recipientId),
+                recipientName,
+                recipientRole
+            );
+
+        } catch (error) {
+            console.error(error);
+
+            showToast(
+                error.message || 'Impossible de démarrer la conversation.'
+            );
+        }
+    }
+
+
+    // =====================================================
+    // ACTUALISATION AUTOMATIQUE
+    // =====================================================
+
+    function startConversationRefresh() {
+        clearInterval(conversationRefreshInterval);
+
+        conversationRefreshInterval = setInterval(() => {
+            // La liste est actualisée régulièrement.
+            // Les messages de la discussion ouverte sont actualisés
+            // séparément toutes les 5 secondes.
+            loadConversations();
+        }, 10000);
+    }
+
+
+    // =====================================================
+    // INITIALISATION
+    // =====================================================
+
+    document.addEventListener('DOMContentLoaded', async function() {
+        currentUser = getConnectedUser();
+
+        if (!currentUser) return;
+
+        await loadConversations();
+
+        startConversationRefresh();
+    });
 </script>
 
 </body>

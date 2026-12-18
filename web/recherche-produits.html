@@ -83,6 +83,11 @@ button,input,select { font-family:inherit; }
 }
 .product-image { height:125px; position:relative; background:#e8eee7; }
 .product-image img { width:100%; height:100%; object-fit:cover; }
+.product-placeholder {
+    width:100%; height:100%; display:flex;
+    align-items:center; justify-content:center;
+    font-size:42px; background:#e8eee7;
+}
 .favorite-btn {
     position:absolute; top:8px; right:8px; width:29px; height:29px;
     border:0; border-radius:50%; background:white; font-size:16px; cursor:pointer;
@@ -175,6 +180,7 @@ button,input,select { font-family:inherit; }
             <button class="category-btn" data-category="cereales">🌽 Céréales</button>
             <button class="category-btn" data-category="tubercules">🥔 Tubercules</button>
             <button class="category-btn" data-category="legumineuses">🫘 Légumineuses</button>
+            <button class="category-btn" data-category="epices">🌶️ Épices</button>
         </div>
 
         <p class="filter-label">Affiner les résultats</p>
@@ -196,137 +202,13 @@ button,input,select { font-family:inherit; }
 
         <div class="products-grid" id="productsGrid">
 
-            <article class="product-card" data-name="Tomates fraîches" data-category="legumes" data-stock="disponible" data-price="1200" data-date="8">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500" alt="Tomates fraîches">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Tomates fraîches')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Légumes</p>
-                    <h3 class="product-name">Tomates fraîches</h3>
-                    <p class="product-seller">👨‍🌾 Koffi Yao</p>
-                    <p class="rating">★★★★★ 4.8</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">1 200 FCFA</p><p class="product-unit">/ kg</p></div>
-                        <a href="details-produit.html?produit=tomates" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Maïs jaune" data-category="cereales" data-stock="disponible" data-price="800" data-date="7">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500" alt="Maïs jaune">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Maïs jaune')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Céréales</p>
-                    <h3 class="product-name">Maïs jaune</h3>
-                    <p class="product-seller">👨‍🌾 Jean Mballa</p>
-                    <p class="rating">★★★★★ 4.7</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">800 FCFA</p><p class="product-unit">/ kg</p></div>
-                        <a href="details-produit.html?produit=mais" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Pommes de terre" data-category="tubercules" data-stock="disponible" data-price="1500" data-date="6">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" alt="Pommes de terre">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Pommes de terre')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Tubercules</p>
-                    <h3 class="product-name">Pommes de terre</h3>
-                    <p class="product-seller">👨‍🌾 Alice Mbarga</p>
-                    <p class="rating">★★★★☆ 4.5</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">1 500 FCFA</p><p class="product-unit">/ kg</p></div>
-                        <a href="details-produit.html?produit=pommes-de-terre" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Ananas frais" data-category="fruits" data-stock="disponible" data-price="700" data-date="5">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500" alt="Ananas frais">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Ananas frais')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Fruits</p>
-                    <h3 class="product-name">Ananas frais</h3>
-                    <p class="product-seller">👨‍🌾 Paul Ngono</p>
-                    <p class="rating">★★★★★ 4.9</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">700 FCFA</p><p class="product-unit">/ pièce</p></div>
-                        <a href="details-produit.html?produit=ananas" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Haricots rouges" data-category="legumineuses" data-stock="faible" data-price="1800" data-date="4">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500" alt="Haricots rouges">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Haricots rouges')">♡</button>
-                    <span class="stock-badge low">Stock faible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Légumineuses</p>
-                    <h3 class="product-name">Haricots rouges</h3>
-                    <p class="product-seller">👨‍🌾 Marie Tchoumi</p>
-                    <p class="rating">★★★★☆ 4.4</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">1 800 FCFA</p><p class="product-unit">/ kg</p></div>
-                        <a href="details-produit.html?produit=haricots" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Carottes" data-category="legumes" data-stock="disponible" data-price="1000" data-date="3">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500" alt="Carottes">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Carottes')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Légumes</p>
-                    <h3 class="product-name">Carottes</h3>
-                    <p class="product-seller">👨‍🌾 Koffi Yao</p>
-                    <p class="rating">★★★★★ 4.8</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">1 000 FCFA</p><p class="product-unit">/ kg</p></div>
-                        <a href="details-produit.html?produit=carottes" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-name="Plantains" data-category="fruits" data-stock="disponible" data-price="2500" data-date="2">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=500" alt="Plantains">
-                    <button class="favorite-btn" onclick="toggleFavorite(this,'Plantains')">♡</button>
-                    <span class="stock-badge">Disponible</span>
-                </div>
-                <div class="product-info">
-                    <p class="product-category">Fruits</p>
-                    <h3 class="product-name">Plantains</h3>
-                    <p class="product-seller">👨‍🌾 Jean Mballa</p>
-                    <p class="rating">★★★★☆ 4.6</p>
-                    <div class="product-bottom">
-                        <div><p class="product-price">2 500 FCFA</p><p class="product-unit">/ régime</p></div>
-                        <a href="details-produit.html?produit=plantains" class="details-btn">Détails</a>
-                    </div>
-                </div>
-            </article>
-
             <div class="empty-state" id="emptyState">
                 <span>🔎</span>
                 <h3>Aucun produit trouvé</h3>
                 <p>Essayez un autre mot-clé ou modifiez vos filtres.</p>
             </div>
+
+
 
         </div>
     </main>
@@ -352,6 +234,144 @@ const emptyState = document.getElementById('emptyState');
 const categoryButtons = document.querySelectorAll('.category-btn');
 
 let selectedCategory = 'tous';
+let allProducts = [];
+
+// RECUPERER LA CATEGORIE TRANSMISE PAR L'ACCUEIL
+const requestedCategory = new URLSearchParams(window.location.search)
+    .get('categorie');
+
+if (requestedCategory) {
+    const normalizedCategory = categorySlug(requestedCategory);
+    const matchingButton = [...categoryButtons].find(
+        button => button.dataset.category === normalizedCategory
+    );
+
+    if (matchingButton) {
+        selectedCategory = normalizedCategory;
+        categoryButtons.forEach(button => {
+            button.classList.toggle('active', button === matchingButton);
+        });
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+function categorySlug(name) {
+    const slug = String(name || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+
+    return slug === 'epicesetcondiments' ||
+           slug === 'epicescondiments' ? 'epices' : slug;
+}
+
+function getProductStock(product) {
+    if (product.status !== 'disponible' || Number(product.quantity) <= 0) {
+        return 'indisponible';
+    }
+
+    return Number(product.quantity) <= 10 ? 'faible' : 'disponible';
+}
+
+function getProductImage(product) {
+    if (!product.image) {
+        return '<div class="product-placeholder">🌱</div>';
+    }
+
+    const path = String(product.image);
+
+    const url = path.startsWith('http')
+        ? path
+        : 'http://localhost:8081' + (path.startsWith('/') ? path : '/' + path);
+
+    return `<img src="${escapeHTML(url)}"
+                 alt="${escapeHTML(product.name)}"
+                 onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;>🌱</div>'">`;
+}
+
+function renderProducts(products) {
+    productsGrid.querySelectorAll('.product-card').forEach(card => card.remove());
+
+    products.forEach(product => {
+        const stock = getProductStock(product);
+        const category = categorySlug(product.categoryName);
+
+        const card = document.createElement('article');
+        card.className = 'product-card';
+
+        card.dataset.name = product.name || '';
+        card.dataset.category = category;
+        card.dataset.stock = stock;
+        card.dataset.price = Number(product.sellingPrice || 0);
+        card.dataset.date = Number(product.id || 0);
+
+        const badgeText = stock === 'indisponible'
+            ? 'Indisponible'
+            : stock === 'faible'
+                ? 'Stock faible'
+                : 'Disponible';
+
+        const imageHTML = getProductImage(product);
+
+        const isFavorite = favoriteIds.has(Number(product.id));
+
+        card.innerHTML = `
+            <div class="product-image">
+                ${imageHTML}
+                <button class="favorite-btn"
+                        data-product-id="${Number(product.id)}"
+                        onclick="toggleFavorite(this, ${Number(product.id)})">${isFavorite ? '♥' : '♡'}</button>
+                <span class="stock-badge ${stock === 'faible' ? 'low' : ''}">
+                    ${badgeText}
+                </span>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">
+                    ${escapeHTML(product.categoryName || 'Autres')}
+                </p>
+
+                <h3 class="product-name">
+                    ${escapeHTML(product.name)}
+                </h3>
+
+                <p class="product-seller">
+                    👨‍🌾 ${escapeHTML(product.merchantName || 'Commerçant')}
+                </p>
+
+                <p class="rating">☆ Nouveau produit</p>
+
+                <div class="product-bottom">
+                    <div>
+                        <p class="product-price">
+                            ${Number(product.sellingPrice || 0).toLocaleString('fr-FR')} FCFA
+                        </p>
+                        <p class="product-unit">
+                            / ${escapeHTML(product.unit || '')}
+                        </p>
+                    </div>
+
+                    <a href="details-produit.html?id=${Number(product.id)}"
+                       class="details-btn">Détails</a>
+                </div>
+            </div>
+        `;
+
+        productsGrid.insertBefore(card, emptyState);
+    });
+
+    applyFilters();
+}
 
 function getCards() {
     return [...productsGrid.querySelectorAll('.product-card')];
@@ -368,18 +388,27 @@ function applyFilters() {
         const availability = card.dataset.stock;
 
         const matchesSearch = name.includes(search);
-        const matchesCategory = selectedCategory === 'tous' || category === selectedCategory;
-        const matchesStock = stock === 'tous' || availability === stock;
+        const matchesCategory =
+            selectedCategory === 'tous' || category === selectedCategory;
+
+        const matchesStock =
+            stock === 'tous' || availability === stock;
 
         return matchesSearch && matchesCategory && matchesStock;
     });
 
     if (sortFilter.value === 'asc') {
-        visibleCards.sort((a,b) => Number(a.dataset.price) - Number(b.dataset.price));
+        visibleCards.sort((a, b) =>
+            Number(a.dataset.price) - Number(b.dataset.price)
+        );
     } else if (sortFilter.value === 'desc') {
-        visibleCards.sort((a,b) => Number(b.dataset.price) - Number(a.dataset.price));
+        visibleCards.sort((a, b) =>
+            Number(b.dataset.price) - Number(a.dataset.price)
+        );
     } else {
-        visibleCards.sort((a,b) => Number(b.dataset.date) - Number(a.dataset.date));
+        visibleCards.sort((a, b) =>
+            Number(b.dataset.date) - Number(a.dataset.date)
+        );
     }
 
     cards.forEach(card => card.style.display = 'none');
@@ -389,14 +418,18 @@ function applyFilters() {
         productsGrid.insertBefore(card, emptyState);
     });
 
-    resultCount.textContent = visibleCards.length + (visibleCards.length > 1 ? ' produits' : ' produit');
-    emptyState.style.display = visibleCards.length === 0 ? 'block' : 'none';
+    resultCount.textContent =
+        visibleCards.length + (visibleCards.length > 1 ? ' produits' : ' produit');
+
+    emptyState.style.display =
+        visibleCards.length === 0 ? 'block' : 'none';
 }
 
 categoryButtons.forEach(button => {
     button.addEventListener('click', () => {
         categoryButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
+
         selectedCategory = button.dataset.category;
         applyFilters();
     });
@@ -426,14 +459,125 @@ function showToast(message) {
     setTimeout(() => toast.classList.remove('show'), 2300);
 }
 
-function toggleFavorite(button, product) {
-    const active = button.textContent.trim() === '♡';
+const API_BASE = 'http://localhost:8081/api';
+const favoriteIds = new Set();
 
+function getLoggedUserId() {
+    try {
+        const raw = localStorage.getItem('agromarche_user')
+            || sessionStorage.getItem('agromarche_user');
+        const user = JSON.parse(raw || '{}');
+        return Number(user.id || user.userId || user.user_id || 0);
+    } catch {
+        return 0;
+    }
+}
+
+async function loadFavoriteIds() {
+    const clientId = getLoggedUserId();
+    if (!clientId) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/favorites?client_id=${clientId}`
+        );
+        if (!response.ok) return;
+
+        const data = await response.json();
+        favoriteIds.clear();
+
+        (data.items || []).forEach(product => {
+            favoriteIds.add(Number(product.id));
+        });
+    } catch (error) {
+        console.error('Chargement des favoris impossible :', error);
+    }
+}
+
+function updateFavoriteButton(button, active) {
     button.textContent = active ? '♥' : '♡';
     button.style.color = active ? '#d94b4b' : '#26352c';
-
-    showToast(active ? product + ' ajouté aux favoris.' : product + ' retiré des favoris.');
 }
+
+async function toggleFavorite(button, productId) {
+    const clientId = getLoggedUserId();
+
+    if (!clientId) {
+        showToast('Connectez-vous pour gérer vos favoris.');
+        return;
+    }
+
+    const active = !favoriteIds.has(Number(productId));
+    button.disabled = true;
+
+    try {
+        const response = await fetch(
+            active
+                ? `${API_BASE}/favorites`
+                : `${API_BASE}/favorites/${productId}?client_id=${clientId}`,
+            active
+                ? {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        client_id: clientId,
+                        product_id: Number(productId)
+                    })
+                }
+                : { method: 'DELETE' }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || 'Opération impossible');
+        }
+
+        if (active) favoriteIds.add(Number(productId));
+        else favoriteIds.delete(Number(productId));
+
+        updateFavoriteButton(button, active);
+        const card = button.closest('.product-card');
+        const name = card?.querySelector('.product-name')?.textContent.trim() || 'Produit';
+
+        showToast(active
+            ? name + ' ajouté aux favoris.'
+            : name + ' retiré des favoris.');
+    } catch (error) {
+        showToast(error.message || 'Erreur lors de la mise à jour.');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+async function loadProducts() {
+    try {
+        resultCount.textContent = 'Chargement...';
+
+        const response = await fetch('http://localhost:8081/api/products');
+
+        if (!response.ok) {
+            throw new Error('Erreur HTTP ' + response.status);
+        }
+
+        allProducts = await response.json();
+
+        await loadFavoriteIds();
+        renderProducts(allProducts);
+
+    } catch (error) {
+        console.error('Erreur chargement produits :', error);
+
+        resultCount.textContent = 'Erreur de chargement';
+        emptyState.style.display = 'block';
+        emptyState.querySelector('h3').textContent =
+            'Impossible de charger les produits';
+        emptyState.querySelector('p').textContent =
+            'Vérifiez que le serveur AgroMarché est démarré.';
+    }
+}
+
+loadProducts();
 </script>
 
 </body>

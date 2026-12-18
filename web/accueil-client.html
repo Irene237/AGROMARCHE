@@ -582,7 +582,7 @@ a {
         </div>
 
         <div class="welcome">
-            <h1>Bonjour, Marie ! 👋</h1>
+            <h1 id="welcomeMessage">Bonjour ! 👋</h1>
             <p>Découvrez les meilleurs produits agricoles près de chez vous.</p>
             <div class="location">📍 Yaoundé, Cameroun</div>
         </div>
@@ -612,28 +612,10 @@ a {
             <a href="recherche-produits.html" class="see-all">Voir tout →</a>
         </div>
 
-        <div class="categories">
-
-            <a href="recherche-produits.html?categorie=legumes" class="category">
-                <div class="category-icon">🥬</div>
-                <p>Légumes</p>
-            </a>
-
-            <a href="recherche-produits.html?categorie=fruits" class="category">
-                <div class="category-icon">🍍</div>
-                <p>Fruits</p>
-            </a>
-
-            <a href="recherche-produits.html?categorie=cereales" class="category">
-                <div class="category-icon">🌽</div>
-                <p>Céréales</p>
-            </a>
-
-            <a href="recherche-produits.html?categorie=tubercules" class="category">
-                <div class="category-icon">🥔</div>
-                <p>Tubercules</p>
-            </a>
-
+        <div class="categories" id="categoriesContainer">
+            <p style="grid-column:1/-1;text-align:center;font-size:11px;">
+                Chargement des catégories...
+            </p>
         </div>
 
     </section>
@@ -904,6 +886,100 @@ a {
 <div class="toast" id="toast"></div>
 
 <script>
+
+// ============================================
+// SESSION DU CLIENT
+// ============================================
+
+const API_BASE = 'http://localhost:8081/api';
+
+function getCurrentUser() {
+    const storedUser =
+        sessionStorage.getItem('agromarche_user') ||
+        localStorage.getItem('agromarche_user');
+
+    if (!storedUser) return null;
+
+    try {
+        return JSON.parse(storedUser);
+    } catch (error) {
+        console.error('Session utilisateur invalide :', error);
+        return null;
+    }
+}
+
+const currentUser = getCurrentUser();
+
+if (!currentUser || !currentUser.id || currentUser.role !== 'client') {
+    sessionStorage.removeItem('agromarche_user');
+    localStorage.removeItem('agromarche_user');
+    window.location.replace('connexion.html');
+} else {
+    const firstName = currentUser.full_name.trim().split(/\s+/)[0];
+
+    document.getElementById('welcomeMessage').textContent =
+        `Bonjour, ${firstName} ! 👋`;
+}
+
+
+
+// CHARGER LES CATEGORIES DEPUIS L'API
+async function loadCategories() {
+    const container = document.getElementById('categoriesContainer');
+
+    const categoryIcons = {
+        'legumes': '🥬',
+        'fruits': '🍎',
+        'cereales': '🌽',
+        'tubercules': '🥔',
+        'legumineuses': '🫘',
+        'epicesetcondiments': '🌶️'
+    };
+
+    try {
+        const response = await fetch(`${API_BASE}/categories`);
+
+        if (!response.ok) {
+            throw new Error('Impossible de récupérer les catégories.');
+        }
+
+        const categories = await response.json();
+
+        if (!Array.isArray(categories) || categories.length === 0) {
+            container.innerHTML = '<p>Aucune catégorie disponible.</p>';
+            return;
+        }
+
+        container.innerHTML = categories.map(category => {
+            const slug = String(category.name || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/\s+et\s+/g, ' ')
+                .replace(/[^a-z0-9]+/g, '');
+
+            const icon = categoryIcons[slug] || '🌱';
+
+            return `
+                <a href="recherche-produits.html?categorie=${encodeURIComponent(slug)}"
+                   class="category">
+                    <div class="category-icon">${icon}</div>
+                    <p>${category.name}</p>
+                </a>
+            `;
+        }).join('');
+
+    } catch (error) {
+        console.error('Erreur de chargement des catégories :', error);
+        container.innerHTML = `
+            <p style="grid-column:1/-1;text-align:center;font-size:11px;">
+                Impossible de charger les catégories.
+            </p>
+        `;
+    }
+}
+
+loadCategories();
 
 // AFFICHER UN MESSAGE
 function showToast(message) {

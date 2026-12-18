@@ -591,7 +591,7 @@ a {
         </div>
 
         <!-- ACTIONS -->
-        <button class="submit-btn" id="submitBtn">
+        <button type="button" class="submit-btn" id="submitBtn">
             Envoyer mon évaluation →
         </button>
 
@@ -613,8 +613,7 @@ a {
         <h2>Merci pour votre avis !</h2>
 
         <p>
-            Votre évaluation a été prise en compte dans cette démonstration.
-            Elle pourra contribuer à la note moyenne du commerçant.
+            Votre évaluation a été enregistrée et contribue maintenant à la note du commerçant.
         </p>
 
         <button id="successBtn">Retour à mes commandes</button>
@@ -624,104 +623,171 @@ a {
 </div>
 
 <script>
-// SÉLECTION DES ÉTOILES
+
+const API = "http://localhost:8081/api";
 let selectedRating = 0;
+
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get("order_id");
+const user = JSON.parse(
+    localStorage.getItem("agromarche_user") ||
+    sessionStorage.getItem("agromarche_user") || "null"
+);
+const clientId = params.get("client_id") || (user && (user.id || user.userId || user.user_id));
 
 const stars = document.querySelectorAll(".star");
 const ratingLabel = document.getElementById("ratingLabel");
-
-const ratingMessages = {
-    1: "Très insatisfait",
-    2: "Insatisfait",
-    3: "Moyen",
-    4: "Satisfait",
-    5: "Excellent !"
-};
-
-stars.forEach(star => {
-
-    star.addEventListener("click", () => {
-
-        selectedRating = Number(star.dataset.rating);
-
-        stars.forEach(item => {
-            const value = Number(item.dataset.rating);
-            item.classList.toggle("active", value <= selectedRating);
-        });
-
-        ratingLabel.textContent = ratingMessages[selectedRating];
-
-    });
-
-});
-
-// COMPTEUR DE CARACTÈRES
 const commentInput = document.getElementById("comment");
 const charCount = document.getElementById("charCount");
+const submitBtn = document.getElementById("submitBtn");
+const successOverlay = document.getElementById("successOverlay");
+
+const ratingMessages = {
+    1: "Très insatisfait", 2: "Insatisfait", 3: "Moyen",
+    4: "Satisfait", 5: "Excellent !"
+};
+
+function selectRating(value) {
+    selectedRating = value;
+    stars.forEach(star => {
+        star.classList.toggle("active", Number(star.dataset.rating) <= value);
+    });
+    ratingLabel.textContent = ratingMessages[value];
+}
+
+stars.forEach(star => {
+    star.addEventListener("click", () =>
+        selectRating(Number(star.dataset.rating))
+    );
+});
 
 commentInput.addEventListener("input", () => {
     charCount.textContent = commentInput.value.length;
 });
 
-// APERÇU DE LA PHOTO
+// Chargement de la vraie commande et du commerçant
+async function loadReviewOrder() {
+    if (!clientId || !orderId) {
+        alert("Commande ou session client introuvable. Ouvrez l'évaluation depuis une commande livrée.");
+        submitBtn.disabled = true;
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API}/reviews/order?client_id=${encodeURIComponent(clientId)}&order_id=${encodeURIComponent(orderId)}`
+        );
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Commande non disponible.");
+        }
+
+        const sellerName = document.querySelector(".seller-info h2");
+        if (sellerName) sellerName.textContent = data.merchantName;
+
+        const orderTitle = document.querySelector(".order-number");
+        if (orderTitle) orderTitle.textContent = `Commande #${data.orderNumber}`;
+
+        if (data.alreadyReviewed) {
+            selectRating(Number(data.rating));
+            commentInput.value = data.comment || "";
+            charCount.textContent = commentInput.value.length;
+            commentInput.disabled = true;
+            stars.forEach(star => star.disabled = true);
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Commande déjà évaluée";
+            alert("Cette commande possède déjà une évaluation.");
+        }
+    } catch (error) {
+        alert(error.message);
+        submitBtn.disabled = true;
+    }
+}
+
+loadReviewOrder();
+
+// Aperçu photo (non enregistré dans la table reviews)
 const photoInput = document.getElementById("photoInput");
 const photoPreview = document.getElementById("photoPreview");
 const previewImage = document.getElementById("previewImage");
 
 photoInput.addEventListener("change", () => {
-
     const file = photoInput.files[0];
-
     if (!file) return;
-
     if (!file.type.startsWith("image/")) {
         alert("Veuillez sélectionner une image valide.");
         photoInput.value = "";
         return;
     }
-
     const reader = new FileReader();
-
     reader.onload = event => {
         previewImage.src = event.target.result;
         photoPreview.style.display = "block";
     };
-
     reader.readAsDataURL(file);
-
 });
 
-// SUPPRIMER LA PHOTO
 document.getElementById("removePhoto").addEventListener("click", () => {
     photoInput.value = "";
     previewImage.src = "";
     photoPreview.style.display = "none";
 });
 
-// ENVOYER L'ÉVALUATION
-document.getElementById("submitBtn").addEventListener("click", () => {
+// Enregistrement réel
+submitBtn.addEventListener("click", async (event) => {
+    event.preventDefault();
+    console.log("Envoi évaluation", {clientId, orderId, selectedRating});
 
-    if (selectedRating === 0) {
-        alert("Veuillez sélectionner une note entre 1 et 5 étoiles.");
+    if (!clientId || !orderId) {
+        alert("Identifiant client ou commande manquant.");
+        return;
+    }
+    if (!selectedRating) {
+        alert("Veuillez sélectionner une note.");
         return;
     }
 
     const comment = commentInput.value.trim();
-
     if (comment.length < 5) {
-        alert("Veuillez écrire un commentaire d'au moins 5 caractères.");
+        alert("Veuillez écrire au moins 5 caractères.");
         commentInput.focus();
         return;
     }
 
-    document.getElementById("successOverlay").classList.add("show");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enregistrement...";
 
+    try {
+        const response = await fetch(`${API}/reviews`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                client_id: Number(clientId),
+                order_id: Number(orderId),
+                rating: selectedRating,
+                comment
+            })
+        });
+
+        const data = await response.json();
+        console.log("Réponse API évaluation :", response.status, data);
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Échec de l'enregistrement.");
+        }
+
+        successOverlay.classList.add("show");
+    } catch (error) {
+        alert(error.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer mon évaluation →";
+    }
 });
 
-// RETOUR AUX COMMANDES
 document.getElementById("successBtn").addEventListener("click", () => {
     window.location.href = "historique-commandes.html";
 });
+
 </script>
 
 </body>

@@ -25,3 +25,11 @@ Desktop.ini
 .vscode/
 .idea/
 build-linux/
+
+# Sauvegardes et fichiers temporaires
+*.bak
+*.bak*
+*avant_modification*
+
+# Images téléversées par les utilisateurs
+backend/uploads/

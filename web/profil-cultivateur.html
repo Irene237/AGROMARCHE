@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -37,8 +36,6 @@ body {
     padding-bottom: 90px;
 }
 
-/* HEADER */
-
 .header {
     background: white;
     padding: 19px;
@@ -57,8 +54,6 @@ body {
     font-size: 23px;
 }
 
-/* PROFIL */
-
 .profile {
     background: linear-gradient(135deg, #075b35, #0d7847);
     padding: 28px 18px;
@@ -69,6 +64,7 @@ body {
 .avatar-container {
     position: relative;
     width: 95px;
+    height: 95px;
     margin: auto;
 }
 
@@ -78,6 +74,7 @@ body {
     border-radius: 50%;
     border: 4px solid white;
     object-fit: cover;
+    background: #e4f1d5;
 }
 
 .edit-avatar {
@@ -115,8 +112,6 @@ body {
     font-weight: 700;
 }
 
-/* STATISTIQUES */
-
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -149,8 +144,6 @@ body {
     margin-top: 5px;
 }
 
-/* SECTIONS */
-
 .section {
     margin: 0 15px 20px;
 }
@@ -174,8 +167,6 @@ body {
     color: var(--green);
 }
 
-/* INFORMATIONS */
-
 .info-card {
     background: white;
     border-radius: 14px;
@@ -197,113 +188,46 @@ body {
 
 .info-row span {
     color: #718075;
+    flex-shrink: 0;
 }
 
 .info-row strong {
     text-align: right;
     color: var(--text);
+    overflow-wrap: anywhere;
 }
 
-/* PRODUITS */
-
-.products {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-}
-
-.product {
-    min-width: 125px;
-    width: 125px;
-    background: white;
-    border-radius: 13px;
-    overflow: hidden;
-}
-
-.product img {
-    width: 100%;
-    height: 90px;
-    object-fit: cover;
-}
-
-.product-info {
-    padding: 9px;
-}
-
-.product-info strong {
-    font-size: 11px;
-    display: block;
-}
-
-.product-info small {
-    display: block;
-    font-size: 9px;
-    color: #738075;
-    margin-top: 5px;
-}
-
-/* AVIS */
-
-.rating-card {
+.description {
     background: white;
     border-radius: 14px;
     padding: 15px;
-}
-
-.rating-summary {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #edf0e8;
-}
-
-.rating-number {
-    font-size: 36px;
-    font-weight: 800;
-    color: var(--green);
-}
-
-.stars {
-    color: #e7ad16;
-    font-size: 17px;
-    letter-spacing: 2px;
-}
-
-.rating-summary small {
-    display: block;
-    color: #758276;
-    font-size: 9px;
-    margin-top: 5px;
-}
-
-.review {
-    padding-top: 14px;
-}
-
-.review-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.review-header strong {
-    font-size: 10px;
-}
-
-.review p {
-    font-size: 10px;
-    line-height: 1.6;
+    font-size: 11px;
+    line-height: 1.7;
     color: #647368;
-    margin-top: 8px;
 }
 
-.review small {
-    font-size: 9px;
-    color: #89948b;
+.empty-state {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 15px;
+    text-align: center;
+    color: #758276;
+    font-size: 11px;
+    line-height: 1.7;
 }
 
-/* PARAMÈTRES */
+.empty-state .icon {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.empty-state a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: none;
+}
 
 .menu-card {
     background: white;
@@ -335,8 +259,6 @@ body {
     color: #89948b;
 }
 
-/* DÉCONNEXION */
-
 .logout {
     margin: 0 15px 20px;
     width: calc(100% - 30px);
@@ -350,8 +272,6 @@ body {
     font-weight: 700;
     cursor: pointer;
 }
-
-/* NAVIGATION */
 
 .bottom-nav {
     position: fixed;
@@ -388,6 +308,24 @@ body {
     font-weight: 800;
 }
 
+.loading {
+    text-align: center;
+    padding: 25px;
+    font-size: 11px;
+    color: #758276;
+}
+
+.error {
+    margin: 15px;
+    padding: 13px;
+    background: #fff0ed;
+    color: #b83227;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    display: none;
+}
+
 @media (min-width: 500px) {
     .app {
         box-shadow: 0 0 25px #00000020;
@@ -400,18 +338,18 @@ body {
 
 <div class="app">
 
-    <!-- EN-TÊTE -->
     <header class="header">
         <h1>Mon profil</h1>
         <a href="parametres.html" class="settings">⚙️</a>
     </header>
 
-    <!-- PROFIL -->
+    <div id="errorMessage" class="error"></div>
+
     <div class="profile">
 
         <div class="avatar-container">
-            <img class="avatar"
-                 src="https://i.pravatar.cc/200?img=12"
+            <img class="avatar" id="avatar"
+                 src=""
                  alt="Photo du cultivateur">
 
             <button class="edit-avatar"
@@ -424,33 +362,31 @@ body {
                    onchange="changeAvatar(event)">
         </div>
 
-        <h2>Jean Dupont</h2>
-        <p>🌿 Cultivateur • Bafia, Centre</p>
-        <span class="verified">✓ Profil vérifié</span>
+        <h2 id="fullName">Chargement...</h2>
+        <p id="profileLocation">🌿 Cultivateur</p>
+        <span class="verified">✓ Compte cultivateur</span>
 
     </div>
 
-    <!-- STATISTIQUES -->
     <div class="stats">
 
         <div class="stat">
-            <strong>12</strong>
+            <strong id="totalCrops">—</strong>
             <span>Cultures</span>
         </div>
 
         <div class="stat">
-            <strong>28</strong>
-            <span>Récoltes</span>
+            <strong id="harvestedCrops">—</strong>
+            <span>Récoltées</span>
         </div>
 
         <div class="stat">
-            <strong>4.8</strong>
-            <span>Note moyenne</span>
+            <strong id="farmNameStat">—</strong>
+            <span>Exploitation</span>
         </div>
 
     </div>
 
-    <!-- INFORMATIONS PERSONNELLES -->
     <section class="section">
 
         <div class="section-header">
@@ -462,126 +398,64 @@ body {
 
             <div class="info-row">
                 <span>👤 Nom complet</span>
-                <strong>Jean Dupont</strong>
+                <strong id="infoName">—</strong>
             </div>
 
             <div class="info-row">
                 <span>📞 Téléphone</span>
-                <strong>+237 6XX XXX XXX</strong>
+                <strong id="infoPhone">—</strong>
             </div>
 
             <div class="info-row">
                 <span>✉️ Email</span>
-                <strong>jean@email.com</strong>
+                <strong id="infoEmail">—</strong>
             </div>
 
             <div class="info-row">
                 <span>📍 Localisation</span>
-                <strong>Bafia, Centre</strong>
+                <strong id="infoLocation">—</strong>
             </div>
 
             <div class="info-row">
                 <span>🌾 Exploitation</span>
-                <strong>Ferme Dupont</strong>
+                <strong id="infoFarm">—</strong>
             </div>
 
         </div>
 
     </section>
 
-    <!-- PRODUITS -->
     <section class="section">
 
         <div class="section-header">
-            <h3>Mes produits</h3>
+            <h3>À propos de mon exploitation</h3>
+        </div>
+
+        <div class="description" id="farmDescription">
+            Chargement de la description...
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-header">
+            <h3>Mes cultures</h3>
             <a href="mes-cultures.html">Voir tout →</a>
         </div>
 
-        <div class="products">
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300" alt="Tomates">
-                <div class="product-info">
-                    <strong>Tomates</strong>
-                    <small>500 kg disponibles</small>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300" alt="Maïs">
-                <div class="product-info">
-                    <strong>Maïs</strong>
-                    <small>800 kg en croissance</small>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300" alt="Manioc">
-                <div class="product-info">
-                    <strong>Manioc</strong>
-                    <small>600 kg en croissance</small>
-                </div>
-            </div>
-
+        <div class="empty-state">
+            <div class="icon">🌱</div>
+            <p>
+                Retrouvez la gestion de vos cultures,
+                leur évolution et vos signalements dans
+                la rubrique Mes cultures.
+            </p>
+            <a href="mes-cultures.html">Consulter mes cultures →</a>
         </div>
 
     </section>
 
-    <!-- AVIS -->
-    <section class="section">
-
-        <div class="section-header">
-            <h3>Avis des commerçants</h3>
-            <a href="#" onclick="showAllReviews(event)">Voir tout →</a>
-        </div>
-
-        <div class="rating-card">
-
-            <div class="rating-summary">
-                <div class="rating-number">4.8</div>
-
-                <div>
-                    <div class="stars">★★★★★</div>
-                    <small>Note moyenne sur 18 avis</small>
-                </div>
-            </div>
-
-            <div class="review">
-
-                <div class="review-header">
-                    <strong>M. Ibrahim</strong>
-                    <span class="stars">★★★★★</span>
-                </div>
-
-                <p>
-                    Très bons produits, tomates fraîches et livraison
-                    respectée. Je recommande ce cultivateur.
-                </p>
-
-                <small>Commerçant • 10 décembre 2026</small>
-
-            </div>
-
-            <div class="review">
-
-                <div class="review-header">
-                    <strong>Mme Sali</strong>
-                    <span class="stars">★★★★☆</span>
-                </div>
-
-                <p>
-                    Bonne qualité des produits et très bon accueil.
-                </p>
-
-                <small>Commerçante • 5 décembre 2026</small>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PARAMÈTRES -->
     <section class="section">
 
         <div class="section-header">
@@ -616,7 +490,6 @@ body {
         ↪ Déconnexion
     </button>
 
-    <!-- NAVIGATION -->
     <nav class="bottom-nav">
 
         <a href="accueil-cultivateur.html" class="nav-item">
@@ -649,30 +522,163 @@ body {
 </div>
 
 <script>
+const API_BASE = "http://localhost:8081/api";
+
+function getCurrentUser() {
+    const storedUser =
+        localStorage.getItem("agromarche_user") ||
+        sessionStorage.getItem("agromarche_user");
+
+    if (!storedUser) {
+        window.location.href = "connexion.html";
+        return null;
+    }
+
+    try {
+        return JSON.parse(storedUser);
+    } catch (error) {
+        localStorage.removeItem("agromarche_user");
+        sessionStorage.removeItem("agromarche_user");
+        window.location.href = "connexion.html";
+        return null;
+    }
+}
+
+function displayValue(value) {
+    return value && String(value).trim() !== ""
+        ? value
+        : "Non renseigné";
+}
+
+function showError(message) {
+    const errorBox = document.getElementById("errorMessage");
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
+
+async function loadCultivatorProfile() {
+    const user = getCurrentUser();
+
+    if (!user) return;
+
+    if (user.role !== "cultivateur") {
+        showError("Ce profil est réservé aux comptes cultivateurs.");
+        return;
+    }
+
+    if (!user.id) {
+        showError("Identifiant utilisateur introuvable. Veuillez vous reconnecter.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/cultivator/profile?cultivator_id=${encodeURIComponent(user.id)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Impossible de charger votre profil."
+            );
+        }
+
+        const profile = result.profile;
+
+        document.getElementById("fullName").textContent =
+            displayValue(profile.full_name);
+
+        document.getElementById("profileLocation").textContent =
+            "🌿 Cultivateur • " + displayValue(profile.location);
+
+        document.getElementById("infoName").textContent =
+            displayValue(profile.full_name);
+
+        document.getElementById("infoPhone").textContent =
+            displayValue(profile.phone);
+
+        document.getElementById("infoEmail").textContent =
+            displayValue(profile.email);
+
+        document.getElementById("infoLocation").textContent =
+            displayValue(profile.location);
+
+        document.getElementById("infoFarm").textContent =
+            displayValue(profile.farm_name);
+
+        document.getElementById("totalCrops").textContent =
+            profile.total_crops ?? 0;
+
+        document.getElementById("harvestedCrops").textContent =
+            profile.harvested_crops ?? 0;
+
+        document.getElementById("farmNameStat").textContent =
+            profile.farm_name && profile.farm_name.trim() !== ""
+                ? profile.farm_name
+                : "—";
+
+        document.getElementById("farmDescription").textContent =
+            displayValue(profile.description);
+
+        if (profile.profile_photo) {
+            let photoUrl = profile.profile_photo;
+
+            if (!photoUrl.startsWith("http") &&
+                !photoUrl.startsWith("/")) {
+                photoUrl = "../" + photoUrl;
+            }
+
+            document.getElementById("avatar").src = photoUrl;
+        } else {
+            document.getElementById("avatar").src =
+                "https://ui-avatars.com/api/?name=" +
+                encodeURIComponent(profile.full_name || "Cultivateur") +
+                "&background=e4f1d5&color=075b35&size=200";
+        }
+
+    } catch (error) {
+        console.error("Erreur profil :", error);
+
+        showError(
+            error.message +
+            " Vérifiez que le serveur AgroMarché est démarré."
+        );
+
+        document.getElementById("fullName").textContent =
+            "Profil indisponible";
+    }
+}
+
 function changeAvatar(event) {
     const file = event.target.files[0];
 
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-        alert('Veuillez choisir une image.');
+    if (!file.type.startsWith("image/")) {
+        alert("Veuillez choisir une image.");
         return;
     }
 
-    document.querySelector('.avatar').src =
+    document.getElementById("avatar").src =
         URL.createObjectURL(file);
-}
 
-function showAllReviews(event) {
-    event.preventDefault();
-    alert('La liste complète des avis sera disponible après connexion à la base de données.');
+    alert(
+        "Aperçu de la photo modifié. " +
+        "L'enregistrement permanent de la photo sera ajouté ultérieurement."
+    );
 }
 
 function logout() {
-    if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
-        window.location.href = 'connexion.html';
+    if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
+        localStorage.removeItem("agromarche_user");
+        sessionStorage.removeItem("agromarche_user");
+
+        window.location.href = "connexion.html";
     }
 }
+
+document.addEventListener("DOMContentLoaded", loadCultivatorProfile);
 </script>
 
 </body>
